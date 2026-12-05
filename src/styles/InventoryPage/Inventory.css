@@ -1,0 +1,165 @@
+.inventory-page {
+    padding: 25px 24px;
+    min-height: calc(100vh - 65px);
+    background: #f3f7fd;
+    color: #102344;
+}
+
+.inventory-page *,
+.inventory-modal-overlay * {
+    box-sizing: border-box;
+}
+
+.inventory-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #647895;
+    margin-bottom: 14px;
+}
+
+.inventory-breadcrumb a {
+    color: #526887;
+    text-decoration: none;
+}
+
+.inventory-breadcrumb a:hover {
+    color: #0879ed;
+}
+
+.inventory-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.inventory-page-heading h1 {
+    margin: 0 0 6px;
+    font-size: 29px;
+    font-weight: 750;
+    color: #102344;
+}
+
+.inventory-page-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: #647895;
+}
+
+.inventory-add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #0879ed;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.inventory-add-button:hover {
+    background: #0565c9;
+}
+
+.inventory-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.inventory-layout.with-details {
+    grid-template-columns: minmax(0, 1fr) 315px;
+}
+
+.inventory-main-content {
+    min-width: 0;
+}
+
+.inventory-table-panel {
+    background: white;
+    border: 1px solid #e3eaf4;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(20, 45, 80, 0.025);
+}
+
+.inventory-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 0 4px;
+}
+
+.inventory-pagination p {
+    margin: 0;
+    color: #647895;
+    font-size: 12px;
+}
+
+.inventory-pagination-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.inventory-pagination-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e3eaf4;
+    border-radius: 6px;
+    background: white;
+    color: #526887;
+    cursor: pointer;
+}
+
+.inventory-pagination-buttons button.active {
+    background: #0879ed;
+    color: white;
+    border-color: #0879ed;
+}
+
+.inventory-pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1250px) {
+    .inventory-layout.with-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .inventory-page {
+        padding: 18px 12px;
+    }
+
+    .inventory-page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .inventory-add-button {
+        width: 100%;
+    }
+
+    .inventory-table-panel {
+        padding: 10px;
+    }
+
+    .inventory-pagination {
+        flex-wrap: wrap;
+    }
+}

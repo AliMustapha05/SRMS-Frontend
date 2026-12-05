@@ -1,57 +1,95 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
-import { Package } from "lucide-react";
-import "../../styles/AdminDashboard/Tables.css";
 
-function LowStockParts({ parts }) {
-  const lowStock = parts.filter(
-    (part) => part.stock < part.minimum
-  );
+import {
+  Package,
+  TriangleAlert,
+  ChevronRight
+} from "lucide-react";
+
+import {
+  getStockStatus,
+  getStockStatusClass
+} from "../../data/inventoryData";
+
+import "../../styles/AdminDashboard/LowStockParts.css";
+
+function LowStockParts({ parts = [] }) {
+
+  const lowStockParts = parts
+    .filter((part) => getStockStatus(part) !== "In Stock")
+    .sort((a, b) => a.quantity - b.quantity);
 
   return (
-    <div className="admin-panel admin-table-panel">
-      <div className="admin-panel-heading">
-        <h3>Low Stock Parts</h3>
-        <Link to="/admin/inventory" className="admin-view-all">
-          View All →
-        </Link>
+    <section className="admin-panel low-stock-panel">
+
+      <div className="low-stock-header">
+
+        <div className="low-stock-title">
+          <TriangleAlert size={19} />
+          <h3>Low Stock Parts</h3>
+        </div>
+
+        <span className="low-stock-count">
+          {lowStockParts.length}
+        </span>
+
       </div>
 
-      <div className="admin-table-scroll">
-        <table className="admin-data-table">
-          <thead>
-            <tr>
-              <th>Part Name</th>
-              <th>Current Stock</th>
-              <th>Min. Stock</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lowStock.map((part) => (
-              <tr key={part.id}>
-                <td>
-                  <span className="admin-part-name">
-                    <Package size={16} />
-                    {part.name}
-                  </span>
-                </td>
-                <td>
-                  <span className="admin-low-stock">
-                    {part.stock}
-                  </span>
-                </td>
-                <td>{part.minimum}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="low-stock-list">
 
-        {lowStock.length === 0 && (
-          <p className="admin-empty">All parts are sufficiently stocked.</p>
+        {lowStockParts.slice(0, 5).map((part) => (
+
+          <div
+            className="low-stock-item"
+            key={part.id}
+          >
+
+            <div className="low-stock-icon">
+              <Package size={20} />
+            </div>
+
+            <div className="low-stock-info">
+
+              <strong>{part.name}</strong>
+
+              <p>
+                {part.quantity} remaining · Min: {part.minimumStock}
+              </p>
+
+            </div>
+
+            <span
+              className={`low-stock-status ${
+                getStockStatusClass(part)
+              }`}
+            >
+              {getStockStatus(part)}
+            </span>
+
+          </div>
+
+        ))}
+
+        {lowStockParts.length === 0 && (
+
+          <p className="low-stock-empty">
+            All inventory parts have sufficient stock.
+          </p>
+
         )}
+
       </div>
-    </div>
+
+      <Link
+        to="/admin/inventory"
+        className="low-stock-view-all"
+      >
+        View Inventory
+        <ChevronRight size={16} />
+      </Link>
+
+    </section>
   );
 }
 
