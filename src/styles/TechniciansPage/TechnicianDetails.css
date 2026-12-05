@@ -1,0 +1,289 @@
+.technician-details-panel {
+    min-width: 0;
+    background: white;
+    padding: 20px 17px;
+    border: 1px solid #e3eaf4;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(20, 45, 80, 0.025);
+}
+
+.technician-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.technician-details-header h3 {
+    margin: 0;
+    color: #102344;
+    font-size: 15px;
+}
+
+.technician-details-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.technician-details-edit {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 9px;
+    background: #edf5ff;
+    color: #0879ed;
+    border: none;
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.technician-details-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #71839f;
+    border: none;
+    cursor: pointer;
+    padding: 3px;
+}
+
+.technician-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 23px;
+}
+
+.technician-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.technician-profile-info h3 {
+    margin: 3px 0 8px;
+    font-size: 17px;
+    color: #102344;
+}
+
+.technician-profile-info > span {
+    display: table;
+    margin-bottom: 6px;
+}
+
+.technician-profile-info p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #526887;
+    margin: 14px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.technician-profile-info p svg {
+    flex-shrink: 0;
+}
+
+.technician-details-section {
+    border-top: 1px solid #edf1f6;
+    padding: 20px 0;
+}
+
+.technician-details-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #102344;
+    margin: 0 0 17px;
+}
+
+.technician-permissions {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.technician-permission-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: #edf4ff;
+    color: #304665;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.technician-permissions strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: #304665;
+}
+
+.technician-permissions p {
+    font-size: 11px;
+    color: #71839f;
+    line-height: 1.8;
+    margin: 7px 0 0;
+}
+
+.technician-workload-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.technician-workload-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.technician-workload-circle > div {
+    width: 66px;
+    height: 66px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.technician-workload-circle strong {
+    font-size: 17px;
+    color: #102344;
+}
+
+.technician-workload-summary {
+    flex: 1;
+    min-width: 0;
+}
+
+.technician-workload-summary strong {
+    font-size: 14px;
+    color: #102344;
+}
+
+.technician-workload-summary p {
+    font-size: 11px;
+    color: #71839f;
+    margin: 7px 0 10px;
+}
+
+.technician-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.technician-section-heading h4 {
+    margin: 0;
+}
+
+.technician-section-heading button {
+    border: none;
+    background: transparent;
+    color: #0879ed;
+    font-size: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.technician-repair-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+.technician-repair-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.technician-repair-info strong {
+    font-size: 11px;
+    color: #102344;
+    overflow-wrap: anywhere;
+}
+
+.technician-repair-info p {
+    font-size: 10px;
+    color: #71839f;
+    line-height: 1.5;
+    margin: 5px 0 0;
+}
+
+.technician-repair-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #edf1f7;
+    color: #526887;
+}
+
+.technician-repair-status.in-progress,
+.technician-repair-status.in-repair,
+.technician-repair-status.pending-inspection {
+    background: #e0edff;
+    color: #0879ed;
+}
+
+.technician-repair-status.ready-for-pickup {
+    background: #eee5ff;
+    color: #7c3aed;
+}
+
+.technician-repair-status.waiting-for-parts {
+    background: #fff0d9;
+    color: #d97706;
+}
+
+.technician-repair-status.received {
+    background: #dcf8eb;
+    color: #059669;
+}
+
+.technician-no-repairs {
+    color: #71839f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.technician-workload-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #eaf4ff;
+    border: 1px solid #e0edff;
+    border-radius: 6px;
+    padding: 14px 12px;
+    color: #0879ed;
+}
+
+.technician-workload-note svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.technician-workload-note p {
+    color: #526887;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 0;
+}

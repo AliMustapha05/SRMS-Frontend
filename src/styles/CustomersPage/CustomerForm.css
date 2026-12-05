@@ -1,0 +1,229 @@
+.customer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 27, 48, 0.55);
+    backdrop-filter: blur(3px);
+    animation: customerFadeIn 0.2s ease;
+}
+
+.customer-form-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 13px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: customerSlideIn 0.25s ease;
+}
+
+.customer-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px;
+    border-bottom: 1px solid #e3ebf6;
+}
+
+.customer-form-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.customer-form-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #e4efff;
+    color: #1677ff;
+}
+
+.customer-form-title h2 {
+    font-size: 20px;
+    font-weight: 750;
+    color: #102344;
+    margin: 0 0 5px;
+}
+
+.customer-form-title p {
+    font-size: 12px;
+    color: #7890ae;
+    margin: 0;
+}
+
+.customer-form-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #6583aa;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.customer-form-close:hover {
+    background: #edf3fb;
+    color: #102344;
+}
+
+.customer-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+}
+
+.customer-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.customer-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #29496f;
+}
+
+.customer-form-group label span {
+    color: #ef4444;
+}
+
+.customer-form-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 45px;
+    padding: 0 13px;
+    border: 1px solid #dbe6f5;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #7894b8;
+    transition: 0.2s;
+}
+
+.customer-form-input:focus-within {
+    border-color: #1677ff;
+    box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.09);
+}
+
+.customer-form-input svg {
+    flex-shrink: 0;
+}
+
+.customer-form-input input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #102344;
+}
+
+.customer-form-input input::placeholder {
+    color: #91a5bf;
+}
+
+.customer-form-demo-notice {
+    margin: 0;
+    font-size: 11px;
+    color: #7890ae;
+    line-height: 1.5;
+}
+
+.customer-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 25px;
+    background: #f8faff;
+    border-top: 1px solid #e3ebf6;
+    border-radius: 0 0 13px 13px;
+}
+
+.customer-cancel-button,
+.customer-save-button {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.customer-cancel-button {
+    border: 1px solid #dbe6f5;
+    background: #ffffff;
+    color: #29496f;
+    cursor: pointer;
+}
+
+.customer-cancel-button:hover {
+    background: #edf3fb;
+}
+
+.customer-save-button {
+    border: 1px solid #1677ff;
+    background: #1677ff;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.customer-save-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@keyframes customerFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes customerSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .customer-modal-overlay {
+        padding: 12px;
+    }
+
+    .customer-form-header,
+    .customer-form-body,
+    .customer-form-footer {
+        padding: 18px;
+    }
+
+    .customer-form-title h2 {
+        font-size: 17px;
+    }
+
+    .customer-form-title-icon {
+        display: none;
+    }
+}

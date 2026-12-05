@@ -1,0 +1,245 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Plus, ChevronRight } from "lucide-react";
+
+// Shared Admin Components
+import Sidebar from "../components/AdminDashboard/Sidebar";
+import Header from "../components/AdminDashboard/Header";
+
+// Customer Components
+import CustomerStats from "../components/CustomersPage/CustomerStats";
+import CustomerFilters from "../components/CustomersPage/CustomerFilters";
+import CustomerTable from "../components/CustomersPage/CustomerTable";
+import CustomerDetails from "../components/CustomersPage/CustomerDetails";
+import CustomerForm from "../components/CustomersPage/CustomerForm";
+import CustomerPagination from "../components/CustomersPage/CustomerPagination";
+
+// Mock Data
+import {
+  adminInfo,
+  dashboardNavigation
+} from "../data/adminDashboardData";
+
+import { customersData } from "../data/customersData";
+
+// CSS
+import "../styles/AdminDashboard/AdminDashboard.css";
+import "../styles/CustomersPage/Customers.css";
+
+function Customers() {
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Search and filters
+  const [search, setSearch] = useState("");
+  const [whatsappFilter, setWhatsappFilter] = useState("all");
+  const [emailFilter, setEmailFilter] = useState("all");
+
+  // Pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
+
+  // Customer details panel
+  const [selectedCustomer, setSelectedCustomer] = useState(
+    customersData[0] || null
+  );
+
+  // Add and Edit form
+  const [showForm, setShowForm] = useState(false);
+  const [formMode, setFormMode] = useState("add");
+  const [editingCustomer, setEditingCustomer] = useState(null);
+
+  // Open Add Customer form
+  const handleAddCustomer = () => {
+    setEditingCustomer(null);
+    setFormMode("add");
+    setShowForm(true);
+  };
+
+  // Open Edit Customer form
+  const handleEditCustomer = (customer) => {
+    setEditingCustomer(customer);
+    setFormMode("edit");
+    setShowForm(true);
+  };
+
+  // Open customer details
+  const handleViewCustomer = (customer) => {
+    setSelectedCustomer(customer);
+  };
+
+  // Search
+  const handleSearchChange = (value) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
+
+  // WhatsApp filter
+  const handleWhatsappChange = (value) => {
+    setWhatsappFilter(value);
+    setCurrentPage(1);
+  };
+
+  // Email filter
+  const handleEmailChange = (value) => {
+    setEmailFilter(value);
+    setCurrentPage(1);
+  };
+
+  // Reset all filters
+  const handleReset = () => {
+    setSearch("");
+    setWhatsappFilter("all");
+    setEmailFilter("all");
+    setCurrentPage(1);
+  };
+
+  // Filter customer data
+  const filteredCustomers = customersData.filter((customer) => {
+
+    const query = search.trim().toLowerCase();
+
+    const matchesSearch = [
+      customer.id,
+      customer.name,
+      customer.phone,
+      customer.email
+    ].some((value) =>
+      String(value || "").toLowerCase().includes(query)
+    );
+
+    const matchesWhatsapp =
+      whatsappFilter === "all" ||
+      (whatsappFilter === "sent" && customer.whatsappSent) ||
+      (whatsappFilter === "not-sent" && !customer.whatsappSent);
+
+    const matchesEmail =
+      emailFilter === "all" ||
+      (emailFilter === "sent" && customer.emailSent) ||
+      (emailFilter === "not-sent" && !customer.emailSent);
+
+    return matchesSearch && matchesWhatsapp && matchesEmail;
+  });
+
+  // Get customers for current page
+  const startIndex = (currentPage - 1) * pageSize;
+
+  const displayedCustomers = filteredCustomers.slice(
+    startIndex,
+    startIndex + pageSize
+  );
+
+  return (
+    <div className="admin-dashboard">
+
+      <Sidebar
+        navigation={dashboardNavigation}
+        open={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+      />
+
+      <div className="admin-main">
+
+        <Header
+          admin={adminInfo}
+          onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+          search={search}
+          onSearchChange={handleSearchChange}
+        />
+
+        <main className="customers-page">
+
+          {/* Breadcrumb */}
+          <div className="customers-breadcrumb">
+            <Link to="/admin">Dashboard</Link>
+            <ChevronRight size={15} />
+            <span>Customers</span>
+          </div>
+
+          {/* Page Heading */}
+          <div className="customers-page-heading">
+
+            <div>
+              <h1>Customers</h1>
+              <p>Manage your customers and their information.</p>
+            </div>
+
+            <button
+              className="add-customer-button"
+              onClick={handleAddCustomer}
+            >
+              <Plus size={19} />
+              Add Customer
+            </button>
+
+          </div>
+
+          {/* Main Layout */}
+          <div className={`customers-layout ${
+            selectedCustomer ? "with-details" : ""
+          }`}>
+
+            <div className="customers-main-content">
+
+              <CustomerStats customers={customersData} />
+
+              <div className="customers-directory">
+
+                <CustomerFilters
+                  search={search}
+                  onSearchChange={handleSearchChange}
+                  whatsappFilter={whatsappFilter}
+                  onWhatsappChange={handleWhatsappChange}
+                  emailFilter={emailFilter}
+                  onEmailChange={handleEmailChange}
+                  onReset={handleReset}
+                />
+
+                <CustomerTable
+                  customers={displayedCustomers}
+                  startIndex={startIndex}
+                  selectedId={selectedCustomer?.id}
+                  onView={handleViewCustomer}
+                  onEdit={handleEditCustomer}
+                />
+
+                <CustomerPagination
+                  currentPage={currentPage}
+                  totalCustomers={filteredCustomers.length}
+                  pageSize={pageSize}
+                  onPageChange={setCurrentPage}
+                />
+
+              </div>
+
+            </div>
+
+            {/* Right-side Details */}
+            {selectedCustomer && (
+              <CustomerDetails
+                customer={selectedCustomer}
+                onClose={() => setSelectedCustomer(null)}
+                onEdit={handleEditCustomer}
+              />
+            )}
+
+          </div>
+
+        </main>
+
+      </div>
+
+      {/* Add and Edit Modal */}
+      {showForm && (
+        <CustomerForm
+          mode={formMode}
+          customer={editingCustomer}
+          onClose={() => setShowForm(false)}
+        />
+      )}
+
+    </div>
+  );
+}
+
+export default Customers;

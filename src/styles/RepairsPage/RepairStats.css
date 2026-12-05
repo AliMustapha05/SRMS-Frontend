@@ -1,0 +1,107 @@
+.repair-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.repair-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    min-height: 115px;
+    padding: 15px;
+    background: white;
+    border: 1px solid #dce8f7;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(20, 45, 80, 0.025);
+    transition: 0.2s;
+}
+
+.repair-stat-card:hover {
+    border-color: #b6d6ff;
+    transform: translateY(-2px);
+}
+
+.repair-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.repair-stat-icon.blue {
+    background: #e4efff;
+    color: #0877ed;
+}
+
+.repair-stat-icon.green {
+    background: #dcf8eb;
+    color: #059669;
+}
+
+.repair-stat-icon.red {
+    background: #ffe3e9;
+    color: #dc2626;
+}
+
+.repair-stat-info {
+    min-width: 0;
+}
+
+.repair-stat-info p {
+    font-size: 11px;
+    color: #45658e;
+    font-weight: 500;
+}
+
+.repair-stat-info h2 {
+    margin: 8px 0;
+    font-size: 24px;
+    color: #102344;
+    font-weight: 750;
+}
+
+.repair-stat-info small {
+    font-size: 10px;
+    color: #7894b8;
+}
+
+@media (max-width: 1450px) {
+    .repair-stat-card {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .repair-stat-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .repair-stat-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (max-width: 1250px) {
+    .repair-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .repair-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .repair-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
