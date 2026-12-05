@@ -1,0 +1,205 @@
+import React, { useState } from "react";
+import {
+  X,
+  UserRound,
+  Phone,
+  Mail,
+  MapPin,
+  UserPlus,
+  Pencil
+} from "lucide-react";
+
+import "../../styles/CustomersPage/CustomerForm.css";
+
+function CustomerForm({ mode, customer, onClose }) {
+
+  const isEdit = mode === "edit";
+
+  const [formData, setFormData] = useState({
+    name: customer?.name || "",
+    phone: customer?.phone || "",
+    email: customer?.email || "",
+    address: customer?.address || ""
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value
+    }));
+  };
+
+  return (
+    <div
+      className="customer-modal-overlay"
+      onClick={onClose}
+    >
+
+      <div
+        className="customer-form-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="customer-form-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+
+        <div className="customer-form-header">
+
+          <div className="customer-form-title">
+
+            <div className="customer-form-title-icon">
+              {isEdit ? <Pencil size={24} /> : <UserPlus size={24} />}
+            </div>
+
+            <div>
+              <h2 id="customer-form-title">
+                {isEdit ? "Edit Customer" : "Add New Customer"}
+              </h2>
+
+              <p>
+                {isEdit
+                  ? "Update the customer's information."
+                  : "Enter the new customer's information."}
+              </p>
+            </div>
+
+          </div>
+
+          <button
+            className="customer-form-close"
+            onClick={onClose}
+            aria-label="Close form"
+          >
+            <X size={22} />
+          </button>
+
+        </div>
+
+        <form onSubmit={(e) => e.preventDefault()}>
+
+          <div className="customer-form-body">
+
+            <div className="customer-form-group">
+
+              <label htmlFor="customer-name">
+                Full Name <span>*</span>
+              </label>
+
+              <div className="customer-form-input">
+                <UserRound size={18} />
+
+                <input
+                  id="customer-name"
+                  type="text"
+                  name="name"
+                  placeholder="Enter full name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  autoFocus
+                />
+              </div>
+
+            </div>
+
+            <div className="customer-form-group">
+
+              <label htmlFor="customer-phone">
+                Phone Number <span>*</span>
+              </label>
+
+              <div className="customer-form-input">
+                <Phone size={18} />
+
+                <input
+                  id="customer-phone"
+                  type="tel"
+                  name="phone"
+                  placeholder="+961 XX XXX XXX"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+            </div>
+
+            <div className="customer-form-group">
+
+              <label htmlFor="customer-email">
+                Email Address
+              </label>
+
+              <div className="customer-form-input">
+                <Mail size={18} />
+
+                <input
+                  id="customer-email"
+                  type="email"
+                  name="email"
+                  placeholder="customer@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                />
+              </div>
+
+            </div>
+
+            <div className="customer-form-group">
+
+              <label htmlFor="customer-address">
+                Address
+              </label>
+
+              <div className="customer-form-input">
+                <MapPin size={18} />
+
+                <input
+                  id="customer-address"
+                  type="text"
+                  name="address"
+                  placeholder="Enter customer address"
+                  value={formData.address}
+                  onChange={handleChange}
+                />
+              </div>
+
+            </div>
+
+            <p className="customer-form-demo-notice">
+              Saving will be available after the backend is connected.
+            </p>
+
+          </div>
+
+          <div className="customer-form-footer">
+
+            <button
+              type="button"
+              className="customer-cancel-button"
+              onClick={onClose}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              className="customer-save-button"
+              disabled
+            >
+              {isEdit ? "Save Changes" : "Add Customer"}
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default CustomerForm;

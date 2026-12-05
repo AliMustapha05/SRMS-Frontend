@@ -1,0 +1,59 @@
+.repair-ai-card {
+    padding: 12px;
+    background: #edf6ff;
+    border: 1px solid #dcecff;
+    border-radius: 7px;
+    color: #31557f;
+}
+
+.repair-ai-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: #0877ed;
+}
+
+.repair-ai-heading h4 {
+    flex: 1;
+    color: #0877ed;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.repair-ai-heading span {
+    padding: 3px 5px;
+    background: #dcecff;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.repair-ai-card > strong {
+    font-size: 11px;
+    color: #173b68;
+}
+
+.repair-ai-card ul {
+    margin: 7px 0 12px;
+    padding-left: 16px;
+}
+
+.repair-ai-card li {
+    margin-bottom: 5px;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.repair-ai-card p {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.repair-ai-card > small {
+    display: block;
+    margin-top: 12px;
+    font-size: 9px;
+    line-height: 1.6;
+    color: #7894b8;
+}

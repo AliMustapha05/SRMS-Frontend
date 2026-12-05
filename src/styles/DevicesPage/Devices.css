@@ -1,0 +1,125 @@
+.devices-page {
+    padding: 20px 25px 30px;
+    max-width: 1900px;
+    margin: 0 auto;
+    color: #102344;
+}
+
+.devices-page h1,
+.devices-page h2,
+.devices-page h3,
+.devices-page h4,
+.devices-page p {
+    margin: 0;
+}
+
+.devices-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #58749a;
+    margin-bottom: 10px;
+}
+
+.devices-breadcrumb a {
+    text-decoration: none;
+    color: #58749a;
+}
+
+.devices-breadcrumb a:hover {
+    color: #1677ff;
+}
+
+.devices-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.devices-page-heading h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.devices-page-heading p {
+    font-size: 14px;
+    color: #58749a;
+    margin-top: 5px;
+}
+
+.add-device-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background: #0877ed;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.add-device-button:hover {
+    background: #0562cc;
+}
+
+.devices-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.devices-layout.with-details {
+    grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.devices-directory {
+    min-width: 0;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #dfe9f6;
+    border-radius: 9px;
+    box-shadow: 0 3px 15px rgba(20, 45, 80, 0.025);
+}
+
+@media (max-width: 1250px) {
+    .devices-layout.with-details {
+        grid-template-columns: minmax(0, 1fr) 290px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .devices-layout.with-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .devices-page {
+        padding: 16px 12px;
+    }
+
+    .devices-page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .add-device-button {
+        width: 100%;
+    }
+
+    .devices-directory {
+        padding: 10px;
+    }
+}

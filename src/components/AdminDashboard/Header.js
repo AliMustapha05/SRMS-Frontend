@@ -52,7 +52,7 @@ function Header({
 
           <input
             type="search"
-            placeholder={placeholder}
+            placeholder="Search repairs, customers, or devices..."
             value={search}
             onChange={(e) =>
               onSearchChange(e.target.value)

@@ -1,0 +1,60 @@
+.repair-updates h4 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #173b68;
+}
+
+.repair-updates-list {
+    margin-top: 15px;
+}
+
+.repair-update-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding-bottom: 17px;
+}
+
+.repair-update-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    bottom: -3px;
+    left: 4px;
+    width: 1px;
+    background: #b6d6ff;
+}
+
+.repair-update-dot {
+    position: relative;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    border: 2px solid #1677ff;
+    border-radius: 50%;
+    background: white;
+}
+
+.repair-update-content strong {
+    font-size: 10px;
+    font-weight: 600;
+    color: #31557f;
+}
+
+.repair-update-content p {
+    margin-top: 5px;
+    font-size: 9px;
+    color: #7894b8;
+}
+
+.repair-update-content small {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    color: #7894b8;
+}

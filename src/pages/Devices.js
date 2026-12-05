@@ -1,0 +1,258 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Plus, ChevronRight } from "lucide-react";
+
+// Shared Admin Components
+import Sidebar from "../components/AdminDashboard/Sidebar";
+import Header from "../components/AdminDashboard/Header";
+
+// Device Components
+import DeviceStats from "../components/DevicesPage/DeviceStats";
+import DeviceFilters from "../components/DevicesPage/DeviceFilters";
+import DeviceTable from "../components/DevicesPage/DeviceTable";
+import DeviceDetails from "../components/DevicesPage/DeviceDetails";
+import DeviceForm from "../components/DevicesPage/DeviceForm";
+import DevicePagination from "../components/DevicesPage/DevicePagination";
+
+// Mock Data
+import {
+  adminInfo,
+  dashboardNavigation
+} from "../data/adminDashboardData";
+
+import { customersData } from "../data/customersData";
+import { devicesData } from "../data/devicesData";
+
+// CSS
+import "../styles/AdminDashboard/AdminDashboard.css";
+import "../styles/DevicesPage/Devices.css";
+
+const initialFilters = {
+  search: "",
+  type: "all",
+  brand: "all",
+  customer: "all"
+};
+
+function Devices() {
+
+  // Sidebar
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Filters
+  const [filters, setFilters] = useState(initialFilters);
+
+  // Pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
+
+  // Device Details
+  const [selectedDevice, setSelectedDevice] = useState(
+    devicesData[0] || null
+  );
+
+  // Add and Edit Form
+  const [showForm, setShowForm] = useState(false);
+  const [formMode, setFormMode] = useState("add");
+  const [editingDevice, setEditingDevice] = useState(null);
+
+  // Open Add Device Form
+  const handleAddDevice = () => {
+    setEditingDevice(null);
+    setFormMode("add");
+    setShowForm(true);
+  };
+
+  // Open Edit Device Form
+  const handleEditDevice = (device) => {
+    setEditingDevice(device);
+    setFormMode("edit");
+    setShowForm(true);
+  };
+
+  // View Device Details
+  const handleViewDevice = (device) => {
+    setSelectedDevice(device);
+  };
+
+  // Change Filters
+  const handleFilterChange = (name, value) => {
+    setFilters((previous) => ({
+      ...previous,
+      [name]: value
+    }));
+
+    setCurrentPage(1);
+  };
+
+  // Reset Filters
+  const handleReset = () => {
+    setFilters(initialFilters);
+    setCurrentPage(1);
+  };
+
+  // Filter Devices
+  const filteredDevices = devicesData.filter((device) => {
+
+    const customer = customersData.find(
+      (c) => c.id === device.customerId
+    );
+
+    const query = filters.search.trim().toLowerCase();
+
+    const matchesSearch = [
+      device.id,
+      device.type,
+      device.brand,
+      device.model,
+      device.serialNumber,
+      device.imei,
+      customer?.name,
+      customer?.phone
+    ].some((value) =>
+      String(value || "").toLowerCase().includes(query)
+    );
+
+    const matchesType =
+      filters.type === "all" ||
+      device.type === filters.type;
+
+    const matchesBrand =
+      filters.brand === "all" ||
+      device.brand === filters.brand;
+
+    const matchesCustomer =
+      filters.customer === "all" ||
+      device.customerId === filters.customer;
+
+    return (
+      matchesSearch &&
+      matchesType &&
+      matchesBrand &&
+      matchesCustomer
+    );
+  });
+
+  // Pagination
+  const startIndex = (currentPage - 1) * pageSize;
+
+  const displayedDevices = filteredDevices.slice(
+    startIndex,
+    startIndex + pageSize
+  );
+
+  return (
+    <div className="admin-dashboard">
+
+      <Sidebar
+        navigation={dashboardNavigation}
+        open={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+      />
+
+      <div className="admin-main">
+
+        <Header
+          admin={adminInfo}
+          onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+          search={filters.search}
+          onSearchChange={(value) =>
+            handleFilterChange("search", value)
+          }
+          placeholder="Search devices..."
+        />
+
+        <main className="devices-page">
+
+          {/* Breadcrumb */}
+          <div className="devices-breadcrumb">
+            <Link to="/admin">Dashboard</Link>
+            <ChevronRight size={15} />
+            <span>Devices</span>
+          </div>
+
+          {/* Page Heading */}
+          <div className="devices-page-heading">
+
+            <div>
+              <h1>Devices</h1>
+              <p>Manage all devices in the system.</p>
+            </div>
+
+            <button
+              className="add-device-button"
+              onClick={handleAddDevice}
+            >
+              <Plus size={19} />
+              Add Device
+            </button>
+
+          </div>
+
+          {/* Statistics */}
+          <DeviceStats devices={devicesData} />
+
+          {/* Devices Layout */}
+          <div className={`devices-layout ${
+            selectedDevice ? "with-details" : ""
+          }`}>
+
+            <div className="devices-directory">
+
+              <DeviceFilters
+                devices={devicesData}
+                customers={customersData}
+                filters={filters}
+                onFilterChange={handleFilterChange}
+                onReset={handleReset}
+              />
+
+              <DeviceTable
+                devices={displayedDevices}
+                customers={customersData}
+                selectedId={selectedDevice?.id}
+                onView={handleViewDevice}
+                onEdit={handleEditDevice}
+              />
+
+              <DevicePagination
+                currentPage={currentPage}
+                totalDevices={filteredDevices.length}
+                pageSize={pageSize}
+                onPageChange={setCurrentPage}
+              />
+
+            </div>
+
+            {/* Right-side Details Panel */}
+            {selectedDevice && (
+              <DeviceDetails
+                key={selectedDevice.id}
+                device={selectedDevice}
+                customers={customersData}
+                onClose={() => setSelectedDevice(null)}
+                onEdit={handleEditDevice}
+              />
+            )}
+
+          </div>
+
+        </main>
+
+      </div>
+
+      {/* Add and Edit Device Modal */}
+      {showForm && (
+        <DeviceForm
+          mode={formMode}
+          device={editingDevice}
+          customers={customersData}
+          onClose={() => setShowForm(false)}
+        />
+      )}
+
+    </div>
+  );
+}
+
+export default Devices;

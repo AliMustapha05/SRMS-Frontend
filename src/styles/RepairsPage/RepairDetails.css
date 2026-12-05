@@ -1,0 +1,136 @@
+.repair-details-panel {
+    min-width: 0;
+    padding: 16px;
+    background: white;
+    border: 1px solid #dfe9f6;
+    border-radius: 9px;
+    box-shadow: 0 3px 15px rgba(20, 45, 80, 0.025);
+}
+
+.repair-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.repair-details-header h3 {
+    font-size: 14px;
+    font-weight: 750;
+    color: #102344;
+}
+
+.repair-details-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #6583aa;
+    cursor: pointer;
+}
+
+.repair-details-header button:hover {
+    color: #1677ff;
+}
+
+.repair-details-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+}
+
+.repair-details-device-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: #edf4ff;
+    border: 1px solid #e0eaf8;
+    color: #234e81;
+}
+
+.repair-details-profile-info {
+    min-width: 0;
+}
+
+.repair-details-profile-info h3 {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #102344;
+    overflow-wrap: anywhere;
+}
+
+.repair-details-priority {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.repair-details-priority small {
+    font-size: 10px;
+    color: #7894b8;
+}
+
+.repair-information {
+    padding-bottom: 16px;
+}
+
+.repair-information-row {
+    display: grid;
+    grid-template-columns: 16px 65px minmax(0, 1fr);
+    align-items: start;
+    gap: 7px;
+    padding: 8px 0;
+    font-size: 10px;
+}
+
+.repair-information-row svg {
+    color: #31557f;
+}
+
+.repair-information-row span {
+    color: #7894b8;
+}
+
+.repair-information-row strong {
+    font-weight: 500;
+    color: #31557f;
+    overflow-wrap: anywhere;
+}
+
+.repair-details-section {
+    padding: 16px 0;
+    border-top: 1px solid #e3ebf6;
+}
+
+.repair-details-section h4 {
+    font-size: 12px;
+    color: #173b68;
+    font-weight: 700;
+}
+
+.repair-full-details-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #1677ff;
+    border-radius: 6px;
+    background: white;
+    color: #1677ff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.repair-full-details-button:hover {
+    background: #edf5ff;
+}
