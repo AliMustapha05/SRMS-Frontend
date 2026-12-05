@@ -1,0 +1,99 @@
+.device-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.device-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    min-width: 150px;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #dbe7f7;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #7896be;
+}
+
+.device-search:focus-within {
+    border-color: #1677ff;
+}
+
+.device-search svg {
+    flex-shrink: 0;
+}
+
+.device-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 11px;
+    color: #183353;
+}
+
+.device-search input::placeholder {
+    color: #7896be;
+}
+
+.device-filters select {
+    height: 38px;
+    max-width: 145px;
+    padding: 0 10px;
+    background: #ffffff;
+    border: 1px solid #dbe7f7;
+    border-radius: 6px;
+    color: #29496f;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.device-filters select:focus {
+    border-color: #1677ff;
+}
+
+.device-reset-button {
+    height: 38px;
+    padding: 0 15px;
+    background: #ffffff;
+    border: 1px solid #dbe7f7;
+    border-radius: 6px;
+    color: #31557f;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.device-reset-button:hover {
+    background: #edf5ff;
+}
+
+@media (max-width: 1450px) {
+    .device-filters {
+        flex-wrap: wrap;
+    }
+
+    .device-search {
+        flex-basis: 100%;
+    }
+
+    .device-filters select {
+        flex: 1;
+        max-width: none;
+    }
+}
+
+@media (max-width: 550px) {
+    .device-filters select {
+        flex-basis: 100%;
+    }
+
+    .device-reset-button {
+        width: 100%;
+    }
+}

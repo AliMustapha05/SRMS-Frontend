@@ -1,0 +1,227 @@
+.device-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 27, 48, 0.55);
+    backdrop-filter: blur(3px);
+    animation: deviceFadeIn 0.2s ease;
+}
+
+.device-form-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 13px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: deviceSlideIn 0.25s ease;
+}
+
+.device-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px;
+    border-bottom: 1px solid #e3ebf6;
+}
+
+.device-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.device-form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #e4efff;
+    color: #1677ff;
+}
+
+.device-form-heading h2 {
+    margin: 0 0 5px;
+    color: #102344;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.device-form-heading p {
+    margin: 0;
+    color: #7890ae;
+    font-size: 12px;
+}
+
+.device-form-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: #6583aa;
+    cursor: pointer;
+}
+
+.device-form-close:hover {
+    background: #edf3fb;
+    color: #102344;
+}
+
+.device-form-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px;
+}
+
+.device-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.device-form-body .full-width {
+    grid-column: 1 / -1;
+}
+
+.device-form-group label {
+    color: #29496f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.device-form-group label span {
+    color: #ef4444;
+}
+
+.device-form-group input,
+.device-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #dbe6f5;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #102344;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.device-form-group input::placeholder {
+    color: #91a5bf;
+}
+
+.device-form-group input:focus,
+.device-form-group select:focus {
+    border-color: #1677ff;
+    box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.09);
+}
+
+.device-form-notice {
+    margin: 0;
+    color: #7890ae;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.device-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 25px;
+    background: #f8faff;
+    border-top: 1px solid #e3ebf6;
+    border-radius: 0 0 13px 13px;
+}
+
+.device-cancel-button,
+.device-save-button {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.device-cancel-button {
+    background: #ffffff;
+    border: 1px solid #dbe6f5;
+    color: #29496f;
+    cursor: pointer;
+}
+
+.device-cancel-button:hover {
+    background: #edf3fb;
+}
+
+.device-save-button {
+    background: #1677ff;
+    border: 1px solid #1677ff;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.device-save-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@keyframes deviceFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes deviceSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 550px) {
+    .device-modal-overlay {
+        padding: 12px;
+    }
+
+    .device-form-body {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px;
+    }
+
+    .device-form-header,
+    .device-form-footer {
+        padding: 18px;
+    }
+
+    .device-form-heading h2 {
+        font-size: 17px;
+    }
+
+    .device-form-heading-icon {
+        display: none;
+    }
+}

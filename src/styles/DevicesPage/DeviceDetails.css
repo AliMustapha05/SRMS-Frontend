@@ -1,0 +1,254 @@
+.device-details-panel {
+    min-width: 0;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #dfe9f6;
+    border-radius: 9px;
+    box-shadow: 0 3px 15px rgba(20, 45, 80, 0.025);
+}
+
+.device-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.device-details-header h3 {
+    font-size: 15px;
+    font-weight: 750;
+    color: #102344;
+}
+
+.device-details-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #6583aa;
+    cursor: pointer;
+}
+
+.device-details-header button:hover {
+    color: #1677ff;
+}
+
+.device-details-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+}
+
+.device-details-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 95px;
+    flex-shrink: 0;
+    background: #edf4ff;
+    border: 1px solid #e0eaf8;
+    border-radius: 9px;
+    color: #234e81;
+}
+
+.device-details-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.device-details-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.device-details-title h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #102344;
+}
+
+.device-details-title > span {
+    padding: 4px 6px;
+    background: #edf3fa;
+    border-radius: 5px;
+    color: #31557f;
+    font-size: 9px;
+}
+
+.device-details-profile-info p {
+    margin: 6px 0 10px;
+    font-size: 12px;
+    color: #7894b8;
+}
+
+.device-type-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #e0edff;
+    color: #0877ed;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.device-information {
+    padding: 8px 0 18px;
+}
+
+.device-information-row {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 11px;
+}
+
+.device-information-row > span {
+    color: #58749a;
+}
+
+.device-information-row strong {
+    font-weight: 500;
+    color: #29496f;
+    overflow-wrap: anywhere;
+}
+
+.device-information-row .device-customer-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #1677ff;
+}
+
+.device-customer-info svg {
+    flex-shrink: 0;
+}
+
+.device-details-section {
+    padding: 18px 0;
+    border-top: 1px solid #e3ebf6;
+}
+
+.device-details-section h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #173b68;
+}
+
+.device-current-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.device-last-updated {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    color: #7894b8;
+    font-size: 10px;
+}
+
+.device-last-updated svg {
+    flex-shrink: 0;
+}
+
+.device-repair-card {
+    padding: 13px;
+    margin-top: 13px;
+    border: 1px solid #e3ebf6;
+    border-radius: 7px;
+    background: #ffffff;
+}
+
+.device-repair-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.device-repair-heading strong {
+    color: #183b68;
+    font-size: 10px;
+}
+
+.device-repair-card p {
+    margin-top: 9px;
+    color: #7894b8;
+    font-size: 11px;
+}
+
+.device-no-repairs {
+    padding: 15px 0;
+    font-size: 11px;
+    color: #7894b8;
+}
+
+.device-history-button,
+.device-details-edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    border: 1px solid #dbe7f7;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1677ff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.device-details-edit {
+    border-color: #1677ff;
+}
+
+.device-history-button:hover,
+.device-details-edit:hover {
+    background: #edf5ff;
+}
+.device-status.registered {
+    background: #edf1f7;
+    color: #526d94;
+}
+
+.device-status.received,
+.device-status.completed {
+    background: #dcf8eb;
+    color: #059669;
+}
+
+.device-status.in-progress,
+.device-status.pending-inspection,
+.device-status.in-repair {
+    background: #e0edff;
+    color: #0877ed;
+}
+
+.device-status.waiting-for-parts {
+    background: #fff0d9;
+    color: #d97706;
+}
+
+.device-status.ready-for-pickup {
+    background: #eee5ff;
+    color: #7c3aed;
+}
+
+.device-status.cancelled {
+    background: #ffe3e9;
+    color: #dc2626;
+}

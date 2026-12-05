@@ -1,0 +1,61 @@
+.device-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.device-pagination p {
+    font-size: 11px;
+    color: #58749a;
+}
+
+.device-pagination-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.device-pagination-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 29px;
+    height: 29px;
+    padding: 0 7px;
+    border: 1px solid #dfe9f6;
+    border-radius: 6px;
+    background: #f3f7fc;
+    color: #31557f;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.device-pagination-buttons button:hover:not(:disabled) {
+    background: #e1edff;
+}
+
+.device-pagination-buttons button.active {
+    background: #0877ed;
+    border-color: #0877ed;
+    color: #ffffff;
+}
+
+.device-pagination-buttons button.active:hover {
+    background: #0562cc;
+}
+
+.device-pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 550px) {
+    .device-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

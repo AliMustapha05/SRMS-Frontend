@@ -1,0 +1,90 @@
+.technician-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.technician-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: white;
+    padding: 20px 15px;
+    min-height: 125px;
+    border: 1px solid #e3eaf4;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(20, 45, 80, 0.025);
+}
+
+.technician-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.technician-stat-icon.blue {
+    color: #0879ed;
+    background: #e6f1ff;
+}
+
+.technician-stat-icon.green {
+    color: #059669;
+    background: #e1f8ee;
+}
+
+.technician-stat-info {
+    min-width: 0;
+}
+
+.technician-stat-info p {
+    font-size: 11px;
+    font-weight: 500;
+    color: #526887;
+    margin: 3px 0 9px;
+}
+
+.technician-stat-info h2 {
+    font-size: 24px;
+    color: #102344;
+    font-weight: 750;
+    margin: 0 0 10px;
+}
+
+.technician-stat-info span {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #72839c;
+}
+
+@media (max-width: 1450px) {
+    .technician-stat-card {
+        padding: 15px 12px;
+        gap: 9px;
+    }
+
+    .technician-stat-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .technician-stat-info h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .technician-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .technician-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

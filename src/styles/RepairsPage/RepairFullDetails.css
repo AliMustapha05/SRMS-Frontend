@@ -1,0 +1,98 @@
+.repair-full-modal {
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: repairSlideIn 0.25s ease;
+}
+
+.repair-full-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid #e3ebf6;
+}
+
+.repair-full-header h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    color: #102344;
+}
+
+.repair-full-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #7894b8;
+}
+
+.repair-full-body {
+    padding: 25px;
+    color: #31557f;
+}
+
+.repair-full-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.repair-full-section {
+    padding: 18px 0;
+    border-top: 1px solid #e3ebf6;
+}
+
+.repair-full-section h3 {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: #173b68;
+}
+
+.repair-full-section p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.repair-full-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.repair-full-information small {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: #7894b8;
+}
+
+.repair-full-information strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #29496f;
+    overflow-wrap: anywhere;
+}
+
+.repair-full-body .repair-ai-card {
+    margin: 15px 0;
+}
+
+@media (max-width: 550px) {
+    .repair-full-information {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .repair-full-header,
+    .repair-full-body {
+        padding: 18px;
+    }
+
+    .repair-full-header h2 {
+        font-size: 17px;
+    }
+}

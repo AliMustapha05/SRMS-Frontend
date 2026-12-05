@@ -1,0 +1,254 @@
+.repair-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 27, 48, 0.55);
+    backdrop-filter: blur(3px);
+    animation: repairFadeIn 0.2s ease;
+}
+
+.repair-form-modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: repairSlideIn 0.25s ease;
+}
+
+.repair-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px;
+    border-bottom: 1px solid #e3ebf6;
+}
+
+.repair-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.repair-form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #e4efff;
+    color: #1677ff;
+}
+
+.repair-form-heading h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+    color: #102344;
+}
+
+.repair-form-heading p {
+    margin: 0;
+    color: #7890ae;
+    font-size: 12px;
+}
+
+.repair-form-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: #6583aa;
+    cursor: pointer;
+}
+
+.repair-form-close:hover {
+    background: #edf3fb;
+    color: #102344;
+}
+
+.repair-form-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px;
+}
+
+.repair-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.repair-form-body .full-width {
+    grid-column: 1 / -1;
+}
+
+.repair-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #29496f;
+}
+
+.repair-form-group label span {
+    color: #ef4444;
+}
+
+.repair-form-group select,
+.repair-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #dbe6f5;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #102344;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.repair-form-group select {
+    min-height: 44px;
+}
+
+.repair-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.repair-form-group select:focus,
+.repair-form-group textarea:focus {
+    border-color: #1677ff;
+    box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.09);
+}
+
+.repair-form-group select:disabled {
+    background: #f1f5fb;
+    color: #7894b8;
+    cursor: not-allowed;
+}
+
+.repair-form-warning {
+    color: #d97706;
+    font-size: 11px;
+}
+
+.repair-initial-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px;
+    background: #f3f7fd;
+    border-radius: 7px;
+    color: #31557f;
+    font-size: 12px;
+}
+
+.repair-form-notice {
+    margin: 0;
+    font-size: 11px;
+    color: #7890ae;
+    line-height: 1.6;
+}
+
+.repair-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 25px;
+    background: #f8faff;
+    border-top: 1px solid #e3ebf6;
+}
+
+.repair-cancel-button,
+.repair-save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.repair-cancel-button {
+    background: white;
+    border: 1px solid #dbe6f5;
+    color: #29496f;
+}
+
+.repair-cancel-button:hover {
+    background: #edf3fb;
+}
+
+.repair-save-button {
+    background: #1677ff;
+    border: 1px solid #1677ff;
+    color: white;
+}
+
+.repair-save-button:hover:not(:disabled) {
+    background: #0562cc;
+}
+
+.repair-save-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@keyframes repairFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes repairSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 550px) {
+    .repair-modal-overlay {
+        padding: 12px;
+    }
+
+    .repair-form-body {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px;
+    }
+
+    .repair-form-header,
+    .repair-form-footer {
+        padding: 18px;
+    }
+
+    .repair-form-heading-icon {
+        display: none;
+    }
+
+    .repair-form-heading h2 {
+        font-size: 17px;
+    }
+}

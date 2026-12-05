@@ -1,0 +1,206 @@
+.technician-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 25, 45, 0.55);
+    backdrop-filter: blur(3px);
+    padding: 20px;
+}
+
+.technician-form-modal {
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 20px 60px rgba(10, 25, 45, 0.2);
+    padding: 26px;
+    color: #102344;
+}
+
+.technician-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e3eaf4;
+}
+
+.technician-form-header h2 {
+    margin: 0 0 7px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.technician-form-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #71839f;
+    line-height: 1.6;
+}
+
+.technician-form-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #526887;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.technician-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+}
+
+.technician-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.technician-form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.technician-form-field label {
+    font-size: 13px;
+    color: #304665;
+    font-weight: 600;
+}
+
+.technician-form-field input,
+.technician-form-field select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #dce5f0;
+    border-radius: 7px;
+    background: white;
+    color: #102344;
+    font-size: 13px;
+    outline: none;
+}
+
+.technician-form-field input:focus,
+.technician-form-field select:focus {
+    border-color: #0879ed;
+    box-shadow: 0 0 0 3px rgba(8, 121, 237, 0.08);
+}
+
+.technician-form-field input::placeholder {
+    color: #96a3b7;
+}
+
+.technician-password-field {
+    position: relative;
+}
+
+.technician-password-field input {
+    padding-right: 44px;
+}
+
+.technician-password-field button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #71839f;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.technician-form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #304665;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.technician-form-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #0879ed;
+}
+
+.technician-form-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #eaf4ff;
+    border-radius: 7px;
+    color: #1763b0;
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 12px;
+    margin-top: 20px;
+}
+
+.technician-form-message svg {
+    flex-shrink: 0;
+}
+
+.technician-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #e3eaf4;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.technician-cancel-button,
+.technician-save-button {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.technician-cancel-button {
+    background: white;
+    border: 1px solid #dce5f0;
+    color: #304665;
+}
+
+.technician-save-button {
+    background: #0879ed;
+    border: 1px solid #0879ed;
+    color: white;
+}
+
+.technician-cancel-button:hover {
+    background: #f3f7fd;
+}
+
+.technician-save-button:hover {
+    background: #0565c9;
+}
+
+@media (max-width: 500px) {
+    .technician-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technician-form-modal {
+        padding: 20px;
+    }
+}

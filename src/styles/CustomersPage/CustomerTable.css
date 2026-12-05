@@ -1,0 +1,106 @@
+.customer-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2ebf7;
+    border-radius: 7px;
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: left;
+    font-size: 11px;
+}
+
+.customer-table thead {
+    background: #f1f5fb;
+}
+
+.customer-table th {
+    padding: 14px 11px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #274b7c;
+}
+
+.customer-table td {
+    padding: 15px 11px;
+    border-bottom: 1px solid #e6edf7;
+    color: #45658e;
+}
+
+.customer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.customer-table tbody tr:hover {
+    background: #f7faff;
+}
+
+.customer-table tbody tr.selected {
+    background: #f2f7ff;
+}
+
+.customer-table .customer-name-cell {
+    font-weight: 600;
+    color: #183b68;
+}
+
+.customer-table .customer-email-cell {
+    color: #6a89b3;
+}
+
+.customer-notification-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    color: #ffffff;
+}
+
+.customer-notification-indicator.sent {
+    background: #0aa66b;
+}
+
+.customer-notification-indicator.not-sent {
+    background: #ff5263;
+}
+
+.customer-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.customer-table-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #315b90;
+    background: transparent;
+    transition: 0.2s;
+}
+
+.customer-table-actions .customer-view-button {
+    background: #eaf1fb;
+}
+
+.customer-table-actions button:hover {
+    color: #0877ed;
+    background: #dcecff;
+}
+
+.customer-table .customer-empty-table {
+    padding: 40px 15px;
+    text-align: center;
+    color: #7893b5;
+    font-size: 13px;
+}

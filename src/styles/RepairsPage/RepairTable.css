@@ -1,0 +1,198 @@
+.repair-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2ebf7;
+    border-radius: 7px;
+}
+
+.repair-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: left;
+    font-size: 11px;
+}
+
+.repair-table thead {
+    background: #f1f5fb;
+}
+
+.repair-table th {
+    padding: 15px 10px;
+    color: #274b7c;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.repair-table td {
+    padding: 13px 10px;
+    color: #45658e;
+    border-bottom: 1px solid #e6edf7;
+}
+
+.repair-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.repair-table tbody tr:hover {
+    background: #f7faff;
+}
+
+.repair-table tbody tr.selected {
+    background: #f2f7ff;
+}
+
+.repair-table .repair-number-cell {
+    font-weight: 600;
+    color: #183b68;
+}
+
+.repair-device-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.repair-device-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: #eaf2ff;
+    color: #2563a9;
+}
+
+.repair-device-cell strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #29496f;
+}
+
+.repair-device-cell small {
+    display: block;
+    margin-top: 4px;
+    color: #7894b8;
+    font-size: 10px;
+}
+
+/* Repair Status and Priority */
+
+.repair-status,
+.repair-priority {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #edf1f7;
+    color: #526d94;
+}
+
+.repair-status.received,
+.repair-status.completed,
+.repair-priority.low {
+    background: #dcf8eb;
+    color: #059669;
+}
+
+.repair-status.in-progress,
+.repair-status.pending-inspection {
+    background: #e0edff;
+    color: #0877ed;
+}
+
+.repair-status.waiting-for-parts {
+    background: #fff0d9;
+    color: #d97706;
+}
+
+.repair-status.ready-for-pickup {
+    background: #eee5ff;
+    color: #7c3aed;
+}
+
+.repair-status.cancelled,
+.repair-priority.high {
+    background: #ffe3e9;
+    color: #dc2626;
+}
+
+.repair-priority.medium {
+    background: #fff3cd;
+    color: #b7791f;
+}
+
+/* Actions */
+
+.repair-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.repair-view-button,
+.repair-more-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #1677ff;
+    cursor: pointer;
+    padding: 6px;
+    font-size: 11px;
+}
+
+.repair-more-button {
+    color: #31557f;
+}
+
+.repair-view-button:hover,
+.repair-more-button:hover {
+    background: #e4efff;
+}
+
+.repair-action-menu {
+    display: flex;
+    flex-direction: column;
+    min-width: 125px;
+    padding: 5px;
+    margin-top: 5px;
+    background: white;
+    border: 1px solid #dfe9f6;
+    border-radius: 7px;
+    box-shadow: 0 5px 18px rgba(20, 45, 80, 0.1);
+}
+
+.repair-action-menu button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #31557f;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.repair-action-menu button:hover {
+    background: #edf5ff;
+    color: #1677ff;
+}
+
+.repair-table .repair-empty-table {
+    padding: 45px 15px;
+    text-align: center;
+    color: #7894b8;
+    font-size: 13px;
+}

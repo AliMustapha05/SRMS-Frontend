@@ -31,7 +31,7 @@ function Header({ admin, onMenuClick, search, onSearchChange }) {
           <Search size={19} />
           <input
             type="search"
-            placeholder="Search repairs, customers, or devices..."
+            placeholder="placeholder"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
           />
