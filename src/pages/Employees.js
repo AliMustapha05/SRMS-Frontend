@@ -18,10 +18,7 @@ import EmployeeForm from "../components/EmployeesPage/EmployeeForm";
 
 import TechnicianPagination from "../components/TechniciansPage/TechnicianPagination";
 
-import {
-  adminInfo,
-  dashboardNavigation
-} from "../data/adminDashboardData";
+import { useAuth } from "../context/AuthContext";
 
 import {
   employeesData
@@ -31,6 +28,14 @@ import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/EmployeesPage/Employees.css";
 
 function Employees() {
+
+  // Logged-in employee
+  const {
+    currentEmployee,
+    navigation,
+    dashboardPath
+  } = useAuth();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [employees, setEmployees] =
@@ -244,7 +249,7 @@ function Employees() {
     <div className="admin-dashboard">
 
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
@@ -252,7 +257,7 @@ function Employees() {
       <div className="admin-main">
 
         <Header
-          admin={adminInfo}
+          employee={currentEmployee}
           onMenuClick={() =>
             setSidebarOpen(!sidebarOpen)
           }
@@ -264,7 +269,7 @@ function Employees() {
         <main className="employees-page">
 
           <div className="employee-breadcrumb">
-            <Link to="/admin">Dashboard</Link>
+            <Link to={dashboardPath}>Dashboard</Link>
 
             <ChevronRight size={15} />
 

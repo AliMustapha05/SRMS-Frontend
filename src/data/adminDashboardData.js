@@ -23,56 +23,7 @@ export const adminInfo = {
 };
 
 // Sidebar navigation
-export const dashboardNavigation = [
-  {
-    id: 1,
-    label: "Dashboard",
-    icon: "LayoutDashboard",
-    path: "/admin"
-  },
-  {
-    id: 2,
-    label: "Customers",
-    icon: "Users",
-    path: "/admin/customers"
-  },
-  {
-    id: 3,
-    label: "Devices",
-    icon: "Smartphone",
-    path: "/admin/devices"
-  },
-  {
-    id: 4,
-    label: "Repairs",
-    icon: "Wrench",
-    path: "/admin/repairs"
-  },
-  {
-    id: 5,
-    label: "Inventory",
-    icon: "ShoppingCart",
-    path: "/admin/inventory"
-  },
-  {
-    id: 6,
-    label: "Billing",
-    icon: "ReceiptText",
-    path: "/admin/billing"
-  },
-  {
-    id: 7,
-    label: "Employees",
-    icon: "Users",
-    path: "/admin/employees"
-  },
-  {
-    id: 8,
-    label: "Settings",
-    icon: "Settings",
-    path: "/admin/settings"
-  }
-];
+export { adminNavigation as dashboardNavigation } from "./navigationData";
 
 // Repair status chart
 export const repairStatuses = [

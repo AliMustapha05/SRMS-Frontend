@@ -18,40 +18,68 @@ import InventoryForm from "../components/InventoryPage/InventoryForm";
 import RestockForm from "../components/InventoryPage/RestockForm";
 import InventoryPagination from "../components/InventoryPage/InventoryPagination";
 
-import {
-  adminInfo,
-  dashboardNavigation
-} from "../data/adminDashboardData";
+import { useAuth } from "../context/AuthContext";
 
 import {
   inventoryData,
   getStockStatus
 } from "../data/inventoryData";
 
+import {
+  hasPermission
+} from "../data/permissionsData";
+
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/InventoryPage/Inventory.css";
 
-function Inventory() {
+function Inventory({
+  role = "Admin"
+}) {
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // Role permissions
+  const canManageInventory = hasPermission(
+    role,
+    "manageInventory"
+  );
+
+  const canViewInventory = hasPermission(
+    role,
+    "viewInventory"
+  );
+
+  // Logged-in employee, navigation and dashboard route
+  const {
+    currentEmployee,
+    navigation: currentNavigation,
+    dashboardPath: currentDashboardPath
+  } = useAuth();
+
+  const [sidebarOpen, setSidebarOpen] =
+    useState(false);
 
   const [search, setSearch] = useState("");
 
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] =
+    useState("all");
 
-  const [status, setStatus] = useState("all");
+  const [status, setStatus] =
+    useState("all");
 
   const [selectedId, setSelectedId] = useState(
     inventoryData[0]?.id || null
   );
 
-  const [formOpen, setFormOpen] = useState(false);
+  const [formOpen, setFormOpen] =
+    useState(false);
 
-  const [editingPart, setEditingPart] = useState(null);
+  const [editingPart, setEditingPart] =
+    useState(null);
 
-  const [restockingPart, setRestockingPart] = useState(null);
+  const [restockingPart, setRestockingPart] =
+    useState(null);
 
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] =
+    useState(1);
 
   const pageSize = 10;
 
@@ -137,37 +165,74 @@ function Inventory() {
 
   // View part
   const handleView = (part) => {
+
+    if (!canViewInventory) return;
+
     setSelectedId(part.id);
+
   };
 
-  // Add part form
+  // Add part - Admin only
   const handleAdd = () => {
+
+    if (!canManageInventory) return;
+
     setEditingPart(null);
     setFormOpen(true);
+
   };
 
-  // Edit part form
+  // Edit part - Admin only
   const handleEdit = (part) => {
+
+    if (!canManageInventory) return;
+
     setEditingPart(part);
     setFormOpen(true);
+
   };
 
   // Close add/edit form
   const handleCloseForm = () => {
+
     setFormOpen(false);
     setEditingPart(null);
+
   };
 
-  // Open restock form
+  // Restock part - Admin only
   const handleRestock = (part) => {
+
+    if (!canManageInventory) return;
+
     setRestockingPart(part);
+
   };
+
+  // Prevent unauthorized page access
+  if (!canViewInventory) {
+    return (
+      <div className="inventory-page">
+
+        <h1>Access Denied</h1>
+
+        <p>
+          You do not have permission to view inventory.
+        </p>
+
+        <Link to={currentDashboardPath}>
+          Return to Dashboard
+        </Link>
+
+      </div>
+    );
+  }
 
   return (
     <div className="admin-dashboard">
 
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={currentNavigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
@@ -175,7 +240,7 @@ function Inventory() {
       <div className="admin-main">
 
         <Header
-          admin={adminInfo}
+          employee={currentEmployee}
           onMenuClick={() =>
             setSidebarOpen(!sidebarOpen)
           }
@@ -188,7 +253,9 @@ function Inventory() {
 
           <div className="inventory-breadcrumb">
 
-            <Link to="/admin">Dashboard</Link>
+            <Link to={currentDashboardPath}>
+              Dashboard
+            </Link>
 
             <ChevronRight size={15} />
 
@@ -203,19 +270,25 @@ function Inventory() {
               <h1>Inventory</h1>
 
               <p>
-                Manage spare parts, stock levels,
-                and inventory information.
+                {canManageInventory
+                  ? "Manage spare parts, stock levels, and inventory information."
+                  : "View available spare parts and current stock levels."}
               </p>
 
             </div>
 
-            <button
-              className="inventory-add-button"
-              onClick={handleAdd}
-            >
-              <Plus size={19} />
-              Add Part
-            </button>
+            {/* Add Part - Admin only */}
+
+            {canManageInventory && (
+              <button
+                type="button"
+                className="inventory-add-button"
+                onClick={handleAdd}
+              >
+                <Plus size={19} />
+                Add Part
+              </button>
+            )}
 
           </div>
 
@@ -245,6 +318,7 @@ function Inventory() {
                   onView={handleView}
                   onEdit={handleEdit}
                   onRestock={handleRestock}
+                  canManageInventory={canManageInventory}
                 />
 
                 <InventoryPagination
@@ -265,6 +339,7 @@ function Inventory() {
                 onClose={() => setSelectedId(null)}
                 onEdit={handleEdit}
                 onRestock={handleRestock}
+                canManageInventory={canManageInventory}
               />
 
             )}
@@ -275,7 +350,9 @@ function Inventory() {
 
       </div>
 
-      {formOpen && (
+      {/* Add/Edit Part - Admin only */}
+
+      {canManageInventory && formOpen && (
 
         <InventoryForm
           part={editingPart}
@@ -284,7 +361,9 @@ function Inventory() {
 
       )}
 
-      {restockingPart && (
+      {/* Restock Part - Admin only */}
+
+      {canManageInventory && restockingPart && (
 
         <RestockForm
           part={restockingPart}

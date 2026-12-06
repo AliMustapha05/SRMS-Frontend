@@ -133,3 +133,29 @@ export const formatInventoryDate = (date, includeTime = false) => {
 
   return parsedDate.toLocaleString("en-US", options);
 };
+// Parts that can be used in repairs
+export const getAvailableParts = (parts = inventoryData) => {
+  return parts.filter((part) => part.quantity > 0);
+};
+
+// Connect parts used in a repair with inventory information
+export const getRepairParts = (
+  partsUsed = [],
+  parts = inventoryData
+) => {
+  return partsUsed.map((item) => {
+    const part = parts.find(
+      (part) => part.id === item.partId
+    );
+
+    const unitPrice = part?.sellingPrice || 0;
+
+    return {
+      ...item,
+      name: part?.name || "Unknown Part",
+      category: part?.category || "—",
+      unitPrice,
+      total: unitPrice * item.quantity
+    };
+  });
+};

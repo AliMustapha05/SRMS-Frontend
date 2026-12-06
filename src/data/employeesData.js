@@ -4,6 +4,8 @@ export const employeeRoles = [
   "Technician"
 ];
 
+// Demo passwords are used for frontend authentication only.
+// Real password security will be implemented in the backend phase.
 export const employeesData = [
   {
     id: "EMP-001",
@@ -11,6 +13,7 @@ export const employeesData = [
     email: "admin@fixtech.com",
     phone: "+961 70 123 456",
     role: "Admin",
+    password: "Admin@2026",
     status: "Online",
     active: true
   },
@@ -20,6 +23,7 @@ export const employeesData = [
     email: "mohamed@fixtech.com",
     phone: "+961 71 123 456",
     role: "Cashier",
+    password: "Cashier@2026",
     status: "Online",
     active: true
   },
@@ -29,15 +33,17 @@ export const employeesData = [
     email: "nour@fixtech.com",
     phone: "+961 76 123 456",
     role: "Cashier",
+    password: "Cashier@2026",
     status: "Offline",
     active: true
   },
   {
     id: "TECH-001",
     name: "Omar Khaled",
-    email: "omar@example.com",
+    email: "omar@fixtech.com",
     phone: "+961 71 987 654",
     role: "Technician",
+    password: "Tech@2026",
     specialization: "Technician",
     status: "Online",
     active: true,
@@ -46,9 +52,10 @@ export const employeesData = [
   {
     id: "TECH-002",
     name: "Ali Rahman",
-    email: "ali@example.com",
+    email: "ali@fixtech.com",
     phone: "+961 76 555 777",
     role: "Technician",
+    password: "Tech@2026",
     specialization: "Senior Technician",
     status: "Online",
     active: true,
@@ -57,9 +64,10 @@ export const employeesData = [
   {
     id: "TECH-003",
     name: "Rami Haddad",
-    email: "rami@example.com",
+    email: "rami@fixtech.com",
     phone: "+961 70 222 333",
     role: "Technician",
+    password: "Tech@2026",
     specialization: "Technician",
     status: "Online",
     active: true,
@@ -68,9 +76,10 @@ export const employeesData = [
   {
     id: "TECH-004",
     name: "Sara Ibrahim",
-    email: "sara@example.com",
+    email: "sara@fixtech.com",
     phone: "+961 76 111 222",
     role: "Technician",
+    password: "Tech@2026",
     specialization: "Technician",
     status: "Offline",
     active: false,
@@ -79,9 +88,10 @@ export const employeesData = [
   {
     id: "TECH-005",
     name: "George Nassar",
-    email: "george@example.com",
+    email: "george@fixtech.com",
     phone: "+961 76 888 999",
     role: "Technician",
+    password: "Tech@2026",
     specialization: "Technician",
     status: "Online",
     active: true,
@@ -145,4 +155,12 @@ export const getEmployeeStats = (
       (employee) => !employee.active
     ).length
   };
+};
+// Retrieve employee by email
+export const getEmployeeByEmail = (email = "") => {
+  return employeesData.find(
+    (employee) =>
+      employee.email.toLowerCase() ===
+      email.trim().toLowerCase()
+  );
 };

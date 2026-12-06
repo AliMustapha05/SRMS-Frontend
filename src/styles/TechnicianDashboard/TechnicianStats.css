@@ -1,0 +1,101 @@
+.technician-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.technician-stat-card {
+  background: #ffffff;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.technician-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(16, 35, 68, 0.07);
+}
+
+.technician-stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.technician-stat-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.technician-stat-content p {
+  margin: 0 0 8px;
+  color: #637b9e;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.technician-stat-content h2 {
+  margin: 0 0 10px;
+  color: #102344;
+  font-size: 25px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.technician-stat-content small {
+  color: #8b9bb0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1550px) {
+  .technician-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .technician-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .technician-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Icon colors - also used on technician repair pages */
+
+.technician-stat-icon.blue {
+  background: #e7f1ff;
+  color: #0879ed;
+}
+
+.technician-stat-icon.purple {
+  background: #f0eaff;
+  color: #8057e8;
+}
+
+.technician-stat-icon.green {
+  background: #e4f8ef;
+  color: #159b68;
+}
+
+.technician-stat-icon.orange {
+  background: #fff2df;
+  color: #e89a20;
+}
+
+.technician-stat-icon.red {
+  background: #ffebee;
+  color: #e34d60;
+}

@@ -141,3 +141,9 @@ export const getTechnicianStats = (
     averageCompletionTime
   };
 };
+// Retrieve technician by ID
+export const getTechnicianById = (technicianId) => {
+  return techniciansData.find(
+    (technician) => technician.id === technicianId
+  );
+};

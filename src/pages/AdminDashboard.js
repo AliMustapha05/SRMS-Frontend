@@ -16,8 +16,6 @@ import TechnicianWorkload from "../components/AdminDashboard/TechnicianWorkload"
 import BottomStats from "../components/AdminDashboard/BottomStats";
 
 import {
-  adminInfo,
-  dashboardNavigation,
   repairStatuses,
   recentRepairs,
   inventoryParts,
@@ -28,9 +26,15 @@ import {
   businessMetrics
 } from "../data/adminDashboardData";
 
+import { useAuth } from "../context/AuthContext";
+
 import "../styles/AdminDashboard/AdminDashboard.css";
 
 function AdminDashboard() {
+
+  // Logged-in employee
+  const { currentEmployee, navigation } = useAuth();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -88,14 +92,14 @@ function AdminDashboard() {
   return (
     <div className="admin-dashboard">
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
 
       <div className="admin-main">
         <Header
-          admin={adminInfo}
+          employee={currentEmployee}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           search={search}
           onSearchChange={setSearch}
@@ -104,7 +108,7 @@ function AdminDashboard() {
         <main className="admin-content">
           <div className="admin-welcome">
             <div>
-              <h1>Welcome back, {adminInfo.name}</h1>
+              <h1>Welcome back, {currentEmployee?.name}</h1>
               <p>Here's what's happening with your repair shop today.</p>
             </div>
 

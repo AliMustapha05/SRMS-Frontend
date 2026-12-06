@@ -16,6 +16,7 @@ function RepairForm({
   devices,
   technicians,
   onClose,
+  onSave,
   canAssign = false,
   canUpdateStatus = false
 }) {
@@ -69,6 +70,17 @@ function RepairForm({
         ? { deviceId: "" }
         : {})
     }));
+  };
+
+  // Save repair ticket to the page state (demo data)
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!formData.deviceId || !formData.problem.trim()) {
+      return;
+    }
+
+    onSave?.(formData);
   };
 
   useEffect(() => {
@@ -140,7 +152,7 @@ function RepairForm({
 
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={handleSubmit}>
 
           <div className="repair-form-body">
 
@@ -374,8 +386,8 @@ function RepairForm({
             )}
 
             <p className="repair-form-notice full-width">
-              Saving will be available after the backend
-              is connected.
+              Demo mode: changes are kept until the page
+              is refreshed.
             </p>
 
           </div>
@@ -393,7 +405,10 @@ function RepairForm({
             <button
               type="submit"
               className="repair-save-button"
-              disabled
+              disabled={
+                !formData.deviceId ||
+                !formData.problem.trim()
+              }
             >
               {isEdit
                 ? "Save Changes"

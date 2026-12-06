@@ -11,7 +11,7 @@ import {
 
 import "../../styles/CustomersPage/CustomerForm.css";
 
-function CustomerForm({ mode, customer, onClose }) {
+function CustomerForm({ mode, customer, onClose, onSave }) {
 
   const isEdit = mode === "edit";
 
@@ -29,6 +29,18 @@ function CustomerForm({ mode, customer, onClose }) {
       ...previous,
       [name]: value
     }));
+  };
+
+  // Save customer to the page state (demo data)
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    onSave?.({
+      name: formData.name.trim(),
+      phone: formData.phone.trim(),
+      email: formData.email.trim(),
+      address: formData.address.trim()
+    });
   };
 
   return (
@@ -77,7 +89,7 @@ function CustomerForm({ mode, customer, onClose }) {
 
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={handleSubmit}>
 
           <div className="customer-form-body">
 
@@ -169,7 +181,7 @@ function CustomerForm({ mode, customer, onClose }) {
             </div>
 
             <p className="customer-form-demo-notice">
-              Saving will be available after the backend is connected.
+              Demo mode: changes are kept until the page is refreshed.
             </p>
 
           </div>
@@ -187,7 +199,6 @@ function CustomerForm({ mode, customer, onClose }) {
             <button
               type="submit"
               className="customer-save-button"
-              disabled
             >
               {isEdit ? "Save Changes" : "Add Customer"}
             </button>

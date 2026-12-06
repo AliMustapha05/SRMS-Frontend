@@ -14,7 +14,8 @@ function DeviceForm({
   mode,
   device,
   customers,
-  onClose
+  onClose,
+  onSave
 }) {
   const isEdit = mode === "edit";
 
@@ -35,6 +36,20 @@ function DeviceForm({
       ...previous,
       [name]: value
     }));
+  };
+
+  // Save device to the page state (demo data)
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    onSave?.({
+      ...formData,
+      brand: formData.brand.trim(),
+      model: formData.model.trim(),
+      serialNumber: formData.serialNumber.trim(),
+      imei: formData.imei.trim(),
+      color: formData.color.trim()
+    });
   };
 
   useEffect(() => {
@@ -99,7 +114,7 @@ function DeviceForm({
 
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={handleSubmit}>
 
           <div className="device-form-body">
 
@@ -244,8 +259,8 @@ function DeviceForm({
             )}
 
             <p className="device-form-notice full-width">
-              Saving will be available after the backend
-              is connected.
+              Demo mode: changes are kept until the page
+              is refreshed.
             </p>
 
           </div>
@@ -263,7 +278,6 @@ function DeviceForm({
             <button
               type="submit"
               className="device-save-button"
-              disabled
             >
               {isEdit ? "Save Changes" : "Add Device"}
             </button>

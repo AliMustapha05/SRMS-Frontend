@@ -15,50 +15,7 @@ export const cashierInfo = employeesData.find(
 );
 
 // Cashier sidebar navigation
-export const cashierNavigation = [
-  {
-    id: 1,
-    label: "Dashboard",
-    icon: "LayoutDashboard",
-    path: "/cashier"
-  },
-  {
-    id: 2,
-    label: "Customers",
-    icon: "Users",
-    path: "/cashier/customers"
-  },
-  {
-    id: 3,
-    label: "Devices",
-    icon: "Smartphone",
-    path: "/cashier/devices"
-  },
-  {
-    id: 4,
-    label: "Repairs",
-    icon: "Wrench",
-    path: "/cashier/repairs"
-  },
-  {
-    id: 5,
-    label: "Inventory",
-    icon: "ShoppingCart",
-    path: "/cashier/inventory"
-  },
-  {
-    id: 6,
-    label: "Billing",
-    icon: "ReceiptText",
-    path: "/cashier/billing"
-  },
-  {
-    id: 7,
-    label: "My Account",
-    icon: "UserRound",
-    path: "/cashier/account"
-  }
-];
+export { cashierNavigation } from "./navigationData";
 
 // Quick actions
 export const cashierQuickActions = [

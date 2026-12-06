@@ -130,3 +130,12 @@
     z-index: 1090;
   }
 }
+
+.admin-logout-button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}

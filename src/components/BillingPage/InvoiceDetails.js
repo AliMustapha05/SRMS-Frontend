@@ -27,7 +27,8 @@ function InvoiceDetails({
   payments,
   onClose,
   onPayment,
-  canManageBilling = false
+  canManageBilling = false,
+  canPrint = true
 }) {
 
   if (!invoice) return null;
@@ -270,14 +271,16 @@ function InvoiceDetails({
 
         {/* Print Invoice - Admin and Cashier */}
 
-        <button
-          type="button"
-          className="billing-secondary-button"
-          onClick={() => window.print()}
-        >
-          <Printer size={17} />
-          Print Invoice
-        </button>
+        {canPrint && (
+          <button
+            type="button"
+            className="billing-secondary-button"
+            onClick={() => window.print()}
+          >
+            <Printer size={17} />
+            Print Invoice
+          </button>
+        )}
 
       </div>
 

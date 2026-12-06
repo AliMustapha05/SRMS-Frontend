@@ -19,10 +19,7 @@ import NotificationSettings from "../components/SettingsPage/NotificationSetting
 import RepairSettings from "../components/SettingsPage/RepairSettings";
 import SecuritySettings from "../components/SettingsPage/SecuritySettings";
 
-import {
-  adminInfo,
-  dashboardNavigation
-} from "../data/adminDashboardData";
+import { useAuth } from "../context/AuthContext";
 
 import {
   settingsData,
@@ -33,6 +30,13 @@ import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/SettingsPage/Settings.css";
 
 function Settings() {
+
+  // Logged-in employee
+  const {
+    currentEmployee,
+    navigation,
+    dashboardPath
+  } = useAuth();
 
   const [sidebarOpen, setSidebarOpen] =
     useState(false);
@@ -246,7 +250,7 @@ function Settings() {
     <div className="admin-dashboard">
 
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() =>
           setSidebarOpen(false)
@@ -256,7 +260,7 @@ function Settings() {
       <div className="admin-main">
 
         <Header
-          admin={adminInfo}
+          employee={currentEmployee}
           onMenuClick={() =>
             setSidebarOpen(!sidebarOpen)
           }
@@ -271,7 +275,7 @@ function Settings() {
 
           <div className="settings-breadcrumb">
 
-            <Link to="/admin">
+            <Link to={dashboardPath}>
               Dashboard
             </Link>
 

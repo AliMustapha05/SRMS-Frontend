@@ -134,3 +134,13 @@
 .repair-full-details-button:hover {
     background: #edf5ff;
 }
+.repair-details-section .repair-details-text {
+    margin: 7px 0 12px;
+    color: #4d6788;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.repair-details-section .repair-details-text:last-child {
+    margin-bottom: 0;
+}

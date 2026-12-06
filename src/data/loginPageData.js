@@ -39,4 +39,30 @@ export const loginPageData = {
     helpText:
       "Employee accounts are managed by your administrator. Contact your admin if you need access.",
   },
+
+  // Demo accounts for testing the three employee interfaces
+  demoAccounts: {
+    title: "Demo accounts",
+    description: "Click an account to fill in its credentials.",
+    accounts: [
+      {
+        id: 1,
+        role: "Admin",
+        email: "admin@fixtech.com",
+        password: "Admin@2026"
+      },
+      {
+        id: 2,
+        role: "Cashier",
+        email: "mohamed@fixtech.com",
+        password: "Cashier@2026"
+      },
+      {
+        id: 3,
+        role: "Technician",
+        email: "omar@fixtech.com",
+        password: "Tech@2026"
+      }
+    ]
+  }
 };

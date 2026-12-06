@@ -12,20 +12,25 @@ import ReadyForPickup from "../components/CashierDashboard/ReadyForPickup";
 import RecentPayments from "../components/CashierDashboard/RecentPayments";
 
 import {
-  cashierInfo,
-  cashierNavigation,
   getCashierStats,
   getRecentCashierRepairs,
   getReadyForPickup,
   getRecentCashierPayments
 } from "../data/cashierDashboardData";
 
+import { useAuth } from "../context/AuthContext";
+
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/CashierDashboard/CashierDashboard.css";
 
-function CashierDashboard({
-  employee = cashierInfo
-}) {
+function CashierDashboard() {
+
+  // Logged-in cashier
+  const {
+    currentEmployee: employee,
+    navigation
+  } = useAuth();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -92,7 +97,7 @@ function CashierDashboard({
     <div className="admin-dashboard cashier-dashboard">
 
       <Sidebar
-        navigation={cashierNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
@@ -100,7 +105,7 @@ function CashierDashboard({
       <main className="admin-main">
 
         <Header
-          admin={employee}
+          employee={employee}
           onMenuClick={() => setSidebarOpen(true)}
           search={search}
           onSearchChange={setSearch}

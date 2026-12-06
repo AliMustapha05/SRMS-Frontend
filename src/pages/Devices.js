@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Plus, ChevronRight } from "lucide-react";
 
-// Shared Admin Components
+// Shared Layout Components
 import Sidebar from "../components/AdminDashboard/Sidebar";
 import Header from "../components/AdminDashboard/Header";
 
@@ -15,10 +15,7 @@ import DeviceForm from "../components/DevicesPage/DeviceForm";
 import DevicePagination from "../components/DevicesPage/DevicePagination";
 
 // Mock Data
-import {
-  adminInfo,
-  dashboardNavigation
-} from "../data/adminDashboardData";
+import { useAuth } from "../context/AuthContext";
 
 import { customersData } from "../data/customersData";
 import { devicesData } from "../data/devicesData";
@@ -43,6 +40,18 @@ function Devices({ role = "Admin" }) {
     "manageDevices"
   );
 
+  // Logged-in employee
+  const {
+    currentEmployee,
+    navigation,
+    dashboardPath
+  } = useAuth();
+
+  const location = useLocation();
+
+  // Devices for this session (mock data)
+  const [devices, setDevices] = useState(devicesData);
+
   // Sidebar
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -59,7 +68,10 @@ function Devices({ role = "Admin" }) {
   );
 
   // Add and Edit Form
-  const [showForm, setShowForm] = useState(false);
+  // Opened directly from the cashier quick actions
+  const [showForm, setShowForm] = useState(
+    canManageDevices && location.state?.action === "add"
+  );
   const [formMode, setFormMode] = useState("add");
   const [editingDevice, setEditingDevice] = useState(null);
 
@@ -79,6 +91,53 @@ function Devices({ role = "Admin" }) {
     setEditingDevice(device);
     setFormMode("edit");
     setShowForm(true);
+  };
+
+  // Save new or edited device
+  const handleSaveDevice = (formData) => {
+    if (!canManageDevices) return;
+
+    const now = new Date().toISOString();
+
+    if (formMode === "edit" && editingDevice) {
+      const updatedDevice = {
+        ...editingDevice,
+        ...formData,
+        updatedAt: now
+      };
+
+      setDevices((previous) =>
+        previous.map((device) =>
+          device.id === updatedDevice.id
+            ? updatedDevice
+            : device
+        )
+      );
+
+      setSelectedDevice(updatedDevice);
+    } else {
+      const maximumId = devices.reduce(
+        (maximum, device) =>
+          Math.max(
+            maximum,
+            Number(device.id.split("-").pop()) || 0
+          ),
+        0
+      );
+
+      const newDevice = {
+        ...formData,
+        id: `DEV-${String(maximumId + 1).padStart(3, "0")}`,
+        createdAt: now,
+        updatedAt: now
+      };
+
+      setDevices((previous) => [newDevice, ...previous]);
+      setSelectedDevice(newDevice);
+      handleReset();
+    }
+
+    setShowForm(false);
   };
 
   // View Device Details
@@ -103,7 +162,7 @@ function Devices({ role = "Admin" }) {
   };
 
   // Filter Devices
-  const filteredDevices = devicesData.filter((device) => {
+  const filteredDevices = devices.filter((device) => {
 
     const customer = customersData.find(
       (c) => c.id === device.customerId
@@ -156,7 +215,7 @@ function Devices({ role = "Admin" }) {
     <div className="admin-dashboard">
 
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
@@ -164,7 +223,7 @@ function Devices({ role = "Admin" }) {
       <div className="admin-main">
 
         <Header
-          admin={adminInfo}
+          employee={currentEmployee}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           search={filters.search}
           onSearchChange={(value) =>
@@ -177,7 +236,7 @@ function Devices({ role = "Admin" }) {
 
           {/* Breadcrumb */}
           <div className="devices-breadcrumb">
-            <Link to="/admin">Dashboard</Link>
+            <Link to={dashboardPath}>Dashboard</Link>
             <ChevronRight size={15} />
             <span>Devices</span>
           </div>
@@ -208,7 +267,7 @@ function Devices({ role = "Admin" }) {
           </div>
 
           {/* Statistics */}
-          <DeviceStats devices={devicesData} />
+          <DeviceStats devices={devices} />
 
           {/* Devices Layout */}
           <div className={`devices-layout ${
@@ -218,7 +277,7 @@ function Devices({ role = "Admin" }) {
             <div className="devices-directory">
 
               <DeviceFilters
-                devices={devicesData}
+                devices={devices}
                 customers={customersData}
                 filters={filters}
                 onFilterChange={handleFilterChange}
@@ -268,6 +327,7 @@ function Devices({ role = "Admin" }) {
           device={editingDevice}
           customers={customersData}
           onClose={() => setShowForm(false)}
+          onSave={handleSaveDevice}
         />
       )}
 

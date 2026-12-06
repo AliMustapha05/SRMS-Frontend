@@ -1,0 +1,151 @@
+.account-page {
+    padding: 20px 25px 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: #102344;
+}
+
+.account-page h1,
+.account-page h2,
+.account-page h3,
+.account-page h4,
+.account-page p {
+    margin: 0;
+}
+
+.account-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #58749a;
+    margin-bottom: 10px;
+}
+
+.account-breadcrumb a {
+    text-decoration: none;
+    color: #58749a;
+}
+
+.account-breadcrumb a:hover {
+    color: #1677ff;
+}
+
+.account-page-heading {
+    margin-bottom: 22px;
+}
+
+.account-page-heading h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.account-page-heading p {
+    font-size: 14px;
+    color: #58749a;
+    margin-top: 5px;
+}
+
+.account-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+/* Shared account card */
+
+.account-card {
+    min-width: 0;
+    padding: 22px;
+    background: white;
+    border: 1px solid #dfe9f6;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(20, 45, 80, 0.025);
+}
+
+.account-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.account-card-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.account-card-header p {
+    margin-top: 4px;
+    color: #7890ae;
+    font-size: 12px;
+}
+
+.account-save-button,
+.account-cancel-button {
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.account-save-button {
+    border: 1px solid #1677ff;
+    background: #1677ff;
+    color: white;
+}
+
+.account-save-button:hover {
+    background: #0562cc;
+}
+
+.account-cancel-button {
+    border: 1px solid #dbe6f5;
+    background: white;
+    color: #29496f;
+}
+
+.account-cancel-button:hover {
+    background: #f5f8fc;
+}
+
+.account-success {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px !important;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #e4f8ef;
+    color: #138557;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.account-form-hint {
+    color: #8496af;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+    .account-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .account-page {
+        padding: 16px 12px;
+    }
+
+    .account-card {
+        padding: 16px;
+    }
+}

@@ -45,6 +45,7 @@ function QuickActions() {
             <Link
               key={action.id}
               to={action.path}
+              state={{ action: "add" }}
               className="cashier-quick-action"
             >
 

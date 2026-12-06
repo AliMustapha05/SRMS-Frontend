@@ -7,7 +7,7 @@ import {
   Wallet
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import Sidebar from "../components/AdminDashboard/Sidebar";
 import Header from "../components/AdminDashboard/Header";
@@ -20,10 +20,7 @@ import InvoiceDetails from "../components/BillingPage/InvoiceDetails";
 import InvoiceForm from "../components/BillingPage/InvoiceForm";
 import PaymentForm from "../components/BillingPage/PaymentForm";
 
-import {
-  adminInfo,
-  dashboardNavigation
-} from "../data/adminDashboardData";
+import { useAuth } from "../context/AuthContext";
 
 import {
   invoicesData,
@@ -37,15 +34,28 @@ import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/BillingPage/Billing.css";
 
 function Billing({
-  role = "Admin",
-  employee = adminInfo
+  role = "Admin"
 }) {
+
+  // Logged-in employee
+  const {
+    currentEmployee: employee,
+    navigation,
+    dashboardPath
+  } = useAuth();
 
   // Permissions
   const canManageBilling = hasPermission(
     role,
     "manageBilling"
   );
+
+  const canPrintInvoices = hasPermission(
+    role,
+    "printInvoices"
+  );
+
+  const location = useLocation();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -60,7 +70,10 @@ function Billing({
     invoicesData[0]?.id || null
   );
 
-  const [invoiceFormOpen, setInvoiceFormOpen] = useState(false);
+  // Opened directly from the cashier quick actions
+  const [invoiceFormOpen, setInvoiceFormOpen] = useState(
+    canManageBilling && location.state?.action === "add"
+  );
 
   const [paymentInvoiceId, setPaymentInvoiceId] =
     useState(null);
@@ -199,7 +212,7 @@ function Billing({
     <div className="admin-dashboard">
 
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
@@ -207,7 +220,7 @@ function Billing({
       <div className="admin-main">
 
         <Header
-          admin={employee}
+          employee={employee}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           search={search}
           onSearchChange={setSearch}
@@ -217,7 +230,7 @@ function Billing({
         <main className="billing-page">
 
           <div className="billing-breadcrumb">
-            <Link to="/admin">Dashboard</Link>
+            <Link to={dashboardPath}>Dashboard</Link>
             <ChevronRight size={15} />
             <span>Billing</span>
           </div>
@@ -338,6 +351,7 @@ function Billing({
                 onClose={() => setSelectedId(null)}
                 onPayment={handlePayment}
                 canManageBilling={canManageBilling}
+                canPrint={canPrintInvoices}
               />
             )}
 
