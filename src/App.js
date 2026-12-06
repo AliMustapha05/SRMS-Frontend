@@ -7,8 +7,9 @@ import AdminDashboard from "./pages/AdminDashboard";
 import Customers from "./pages/Customers";
 import Devices from "./pages/Devices";
 import Repairs from "./pages/Repairs";
-import Technicians from "./pages/Technicians";
+import Employees from "./pages/Employees";
 import Inventory from "./pages/Inventory";
+import Billing from "./pages/Billing";
 
 import "./App.css";
 
@@ -33,9 +34,11 @@ function App() {
 
         <Route path="/admin/repairs" element={<Repairs />} />
 
-        <Route path="/admin/technicians" element={<Technicians />} />
-
+        <Route path="/admin/employees" element={<Employees />} />
+        
         <Route path="/admin/inventory" element={<Inventory />} />
+
+        <Route path="/admin/billing" element={<Billing />} />
       </Routes>
     </BrowserRouter>
   );

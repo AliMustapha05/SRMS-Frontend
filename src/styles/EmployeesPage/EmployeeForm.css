@@ -1,0 +1,186 @@
+.employee-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(16, 32, 55, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.employee-modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #102344;
+    border-radius: 13px;
+    box-shadow: 0 20px 60px rgba(16, 32, 55, 0.18);
+}
+
+.employee-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px;
+    border-bottom: 1px solid #e3eaf4;
+}
+
+.employee-modal-header h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+}
+
+.employee-modal-header p {
+    margin: 0;
+    color: #71839f;
+    font-size: 12px;
+}
+
+.employee-modal-header button {
+    border: none;
+    background: transparent;
+    color: #71839f;
+    cursor: pointer;
+}
+
+.employee-modal-body {
+    padding: 22px;
+}
+
+.employee-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.employee-modal label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #102344;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.employee-modal input:not([type="checkbox"]),
+.employee-modal select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #dce5f0;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #102344;
+    font-size: 13px;
+}
+
+.employee-modal input:focus,
+.employee-modal select:focus {
+    border-color: #0879ed;
+}
+
+.employee-modal select:disabled {
+    background: #f3f7fd;
+    color: #637b9e;
+}
+
+.employee-full-width {
+    grid-column: 1 / -1;
+}
+
+.employee-password-input {
+    position: relative;
+}
+
+.employee-password-input input {
+    padding-right: 45px !important;
+}
+
+.employee-password-input button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: #637b9e;
+    cursor: pointer;
+}
+
+.employee-technician-fields {
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid #e3eaf4;
+    border-radius: 8px;
+    background: #f3f7fd;
+}
+
+.employee-technician-fields h3 {
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+
+.employee-modal .employee-active-field {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 15px;
+    border: 1px solid #e3eaf4;
+    border-radius: 8px;
+}
+
+.employee-active-field input {
+    width: 17px;
+    height: 17px;
+    accent-color: #0879ed;
+}
+
+.employee-active-field small {
+    display: block;
+    margin-top: 5px;
+    color: #71839f;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.employee-form-error {
+    padding: 12px;
+    border-radius: 6px;
+    background: #fff0f0;
+    color: #dc2626;
+    font-size: 12px;
+}
+
+.employee-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 22px;
+    border-top: 1px solid #e3eaf4;
+}
+
+@media (max-width: 500px) {
+    .employee-modal-overlay {
+        padding: 10px;
+    }
+
+    .employee-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .employee-modal-body {
+        padding: 16px;
+    }
+}

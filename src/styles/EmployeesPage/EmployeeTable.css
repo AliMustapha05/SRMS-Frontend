@@ -1,0 +1,213 @@
+.employee-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.employee-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.employee-table th {
+    padding: 14px;
+    background: #f6f8fc;
+    color: #637b9e;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.employee-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 12px;
+    color: #102344;
+}
+
+.employee-table td small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8293ac;
+}
+
+.employee-table td strong {
+    font-weight: 500;
+}
+
+.employee-table tbody tr:hover {
+    background: #f7faff;
+}
+
+.employee-table .employee-selected-row {
+    background: #edf5ff;
+}
+
+.employee-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.employee-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #e7f1ff;
+    color: #0879ed;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.employee-name-button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #102344;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.employee-name-button:hover {
+    color: #0879ed;
+}
+
+.employee-role {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.employee-role.admin {
+    background: #f0eaff;
+    color: #8057f5;
+}
+
+.employee-role.cashier {
+    background: #fff3df;
+    color: #d97706;
+}
+
+.employee-role.technician {
+    background: #e7f1ff;
+    color: #0879ed;
+}
+
+.employee-workload {
+    min-width: 80px;
+}
+
+.employee-workload span {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.employee-progress {
+    height: 6px;
+    margin-top: 7px;
+    border-radius: 10px;
+    background: #e3eaf4;
+    overflow: hidden;
+}
+
+.employee-progress div {
+    height: 100%;
+    background: #0879ed;
+    border-radius: 10px;
+}
+
+.employee-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.employee-availability > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.employee-availability.online {
+    color: #16a34a;
+}
+
+.employee-availability.offline {
+    color: #94a3b8;
+}
+
+.employee-toggle {
+    display: flex;
+    align-items: center;
+    width: 34px;
+    height: 19px;
+    padding: 3px;
+    border: none;
+    border-radius: 15px;
+    background: #cbd5e1;
+    cursor: pointer;
+}
+
+.employee-toggle > span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.2s;
+}
+
+.employee-toggle.active {
+    background: #16a34a;
+}
+
+.employee-toggle.active > span {
+    transform: translateX(15px);
+}
+
+.employee-toggle:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.employee-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.employee-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    border: 1px solid #e3eaf4;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #637b9e;
+    cursor: pointer;
+}
+
+.employee-actions button:hover {
+    background: #edf5ff;
+    color: #0879ed;
+}
+
+.employee-table td.employee-empty {
+    padding: 45px;
+    text-align: center;
+    color: #71839f;
+}

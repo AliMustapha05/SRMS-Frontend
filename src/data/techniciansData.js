@@ -1,57 +1,18 @@
 import { repairsData } from "./repairsData";
 
-export const techniciansData = [
-  {
-    id: "T001",
-    name: "Omar Khaled",
-    email: "omar@example.com",
-    phone: "+961 71 987 654",
-    role: "Technician",
-    status: "Online",
-    active: true,
-    capacity: 6
-  },
-  {
-    id: "T002",
-    name: "Ali Rahman",
-    email: "ali@example.com",
-    phone: "+961 76 555 777",
-    role: "Senior Technician",
-    status: "Online",
-    active: true,
-    capacity: 6
-  },
-  {
-    id: "T003",
-    name: "Rami Haddad",
-    email: "rami@example.com",
-    phone: "+961 70 222 333",
-    role: "Technician",
-    status: "Online",
-    active: true,
-    capacity: 6
-  },
-  {
-    id: "T004",
-    name: "Sara Ibrahim",
-    email: "sara@example.com",
-    phone: "+961 76 111 222",
-    role: "Technician",
-    status: "Offline",
-    active: false,
-    capacity: 6
-  },
-  {
-    id: "T005",
-    name: "George Nassar",
-    email: "george@example.com",
-    phone: "+961 76 888 999",
-    role: "Technician",
-    status: "Online",
-    active: true,
-    capacity: 6
-  }
-];
+import {
+  employeesData,
+  getEmployeesByRole
+} from "./employeesData";
+
+// Retrieve technicians from the centralized employee data
+export const techniciansData = getEmployeesByRole(
+  "Technician",
+  employeesData
+).map((employee) => ({
+  ...employee,
+  role: employee.specialization || "Technician"
+}));
 
 export const technicianRoles = [
   "Technician",
@@ -74,7 +35,9 @@ export const getTechnicianRepairs = (technicianId) => {
 };
 
 // Get active repair tickets
-export const getActiveTechnicianRepairs = (technicianId) => {
+export const getActiveTechnicianRepairs = (
+  technicianId
+) => {
   return getTechnicianRepairs(technicianId).filter(
     (repair) =>
       !["Completed", "Cancelled"].includes(repair.status)
@@ -82,8 +45,12 @@ export const getActiveTechnicianRepairs = (technicianId) => {
 };
 
 // Calculate technician workload
-export const getTechnicianWorkload = (technicianId) => {
-  return getActiveTechnicianRepairs(technicianId).length;
+export const getTechnicianWorkload = (
+  technicianId
+) => {
+  return getActiveTechnicianRepairs(
+    technicianId
+  ).length;
 };
 
 // Calculate workload percentage
@@ -130,7 +97,8 @@ export const getTechnicianStats = (
 
   const completionTimes = completedRepairs
     .filter(
-      (repair) => repair.receivedAt && repair.completedAt
+      (repair) =>
+        repair.receivedAt && repair.completedAt
     )
     .map((repair) => {
       const start = new Date(repair.receivedAt);

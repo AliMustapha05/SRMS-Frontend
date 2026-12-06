@@ -24,6 +24,7 @@ export const repairsData = [
     problem: "The device does not charge properly.",
     receivedAt: "2026-12-04T10:24:00",
     updatedAt: "2026-12-05T12:30:00",
+    completedAt: null,
 
     aiSuggestions: [
       "Check the charger and power adapter.",
@@ -85,6 +86,11 @@ export const repairsData = [
       problem: item[4],
       receivedAt,
       updatedAt,
+
+      completedAt:
+        item[2] === "Completed"
+          ? updatedAt
+          : null,
 
       aiSuggestions: [],
 
