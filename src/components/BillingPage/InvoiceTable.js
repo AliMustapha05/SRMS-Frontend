@@ -18,11 +18,14 @@ function InvoiceTable({
   payments,
   selectedId,
   onView,
-  onPayment
+  onPayment,
+  canManageBilling = false
 }) {
   return (
     <div className="billing-table-wrapper">
+
       <table className="billing-table">
+
         <thead>
           <tr>
             <th>Invoice ID</th>
@@ -37,6 +40,7 @@ function InvoiceTable({
         </thead>
 
         <tbody>
+
           {invoices.map((invoice) => (
             <tr
               key={invoice.id}
@@ -46,8 +50,10 @@ function InvoiceTable({
                   : ""
               }
             >
+
               <td>
                 <button
+                  type="button"
                   className="billing-id-button"
                   onClick={() => onView(invoice.id)}
                 >
@@ -86,11 +92,18 @@ function InvoiceTable({
                 </span>
               </td>
 
-              <td>{formatBillingDate(invoice.createdAt)}</td>
+              <td>
+                {formatBillingDate(invoice.createdAt)}
+              </td>
 
               <td>
+
                 <div className="billing-table-actions">
+
+                  {/* View Invoice - Admin and Cashier */}
+
                   <button
+                    type="button"
                     title="View Invoice"
                     aria-label="View Invoice"
                     onClick={() => onView(invoice.id)}
@@ -98,18 +111,26 @@ function InvoiceTable({
                     <Eye size={17} />
                   </button>
 
-                  <button
-                    title="Record Payment"
-                    aria-label="Record Payment"
-                    disabled={
-                      getInvoiceStatus(invoice, payments) === "Paid"
-                    }
-                    onClick={() => onPayment(invoice)}
-                  >
-                    <Wallet size={17} />
-                  </button>
+                  {/* Record Payment - Cashier only */}
+
+                  {canManageBilling && (
+                    <button
+                      type="button"
+                      title="Record Payment"
+                      aria-label="Record Payment"
+                      disabled={
+                        getInvoiceStatus(invoice, payments) === "Paid"
+                      }
+                      onClick={() => onPayment(invoice)}
+                    >
+                      <Wallet size={17} />
+                    </button>
+                  )}
+
                 </div>
+
               </td>
+
             </tr>
           ))}
 
@@ -120,8 +141,11 @@ function InvoiceTable({
               </td>
             </tr>
           )}
+
         </tbody>
+
       </table>
+
     </div>
   );
 }

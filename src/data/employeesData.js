@@ -89,17 +89,19 @@ export const employeesData = [
   }
 ];
 
+// Role permission descriptions
 export const employeePermissions = {
   Admin:
-    "Full access to the system, employees, inventory and billing.",
+    "Monitor customers, devices, repair tickets, invoices and payments. Manage employees, inventory and system settings.",
 
   Cashier:
-    "Manage customers, devices, repair tickets, invoices and payments.",
+    "Register and edit customers and devices, create and edit repair tickets, assign technicians, view inventory, create invoices and record payments.",
 
   Technician:
-    "Manage assigned repairs, update repair status and record parts used."
+    "View assigned repair tickets and related devices, update repair status, view inventory and record parts used during repairs."
 };
 
+// Retrieve employees by role
 export const getEmployeesByRole = (
   role,
   employees = employeesData
@@ -109,12 +111,14 @@ export const getEmployeesByRole = (
   );
 };
 
+// Retrieve employee by ID
 export const getEmployeeById = (id) => {
   return employeesData.find(
     (employee) => employee.id === id
   );
 };
 
+// Calculate employee statistics
 export const getEmployeeStats = (
   employees = employeesData
 ) => {

@@ -21,12 +21,19 @@ import {
 } from "../data/adminDashboardData";
 
 import { customersData } from "../data/customersData";
+import { hasPermission } from "../data/permissionsData";
 
 // CSS
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/CustomersPage/Customers.css";
 
-function Customers() {
+function Customers({ role = "Admin" }) {
+
+  // Permissions
+  const canManageCustomers = hasPermission(
+    role,
+    "manageCustomers"
+  );
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -51,6 +58,8 @@ function Customers() {
 
   // Open Add Customer form
   const handleAddCustomer = () => {
+    if (!canManageCustomers) return;
+
     setEditingCustomer(null);
     setFormMode("add");
     setShowForm(true);
@@ -58,6 +67,8 @@ function Customers() {
 
   // Open Edit Customer form
   const handleEditCustomer = (customer) => {
+    if (!canManageCustomers) return;
+
     setEditingCustomer(customer);
     setFormMode("edit");
     setShowForm(true);
@@ -161,16 +172,23 @@ function Customers() {
 
             <div>
               <h1>Customers</h1>
-              <p>Manage your customers and their information.</p>
+
+              <p>
+                {canManageCustomers
+                  ? "Manage your customers and their information."
+                  : "View customers and their information."}
+              </p>
             </div>
 
-            <button
-              className="add-customer-button"
-              onClick={handleAddCustomer}
-            >
-              <Plus size={19} />
-              Add Customer
-            </button>
+            {canManageCustomers && (
+              <button
+                className="add-customer-button"
+                onClick={handleAddCustomer}
+              >
+                <Plus size={19} />
+                Add Customer
+              </button>
+            )}
 
           </div>
 
@@ -201,6 +219,7 @@ function Customers() {
                   selectedId={selectedCustomer?.id}
                   onView={handleViewCustomer}
                   onEdit={handleEditCustomer}
+                  canEdit={canManageCustomers}
                 />
 
                 <CustomerPagination
@@ -220,6 +239,7 @@ function Customers() {
                 customer={selectedCustomer}
                 onClose={() => setSelectedCustomer(null)}
                 onEdit={handleEditCustomer}
+                canEdit={canManageCustomers}
               />
             )}
 
@@ -230,7 +250,7 @@ function Customers() {
       </div>
 
       {/* Add and Edit Modal */}
-      {showForm && (
+      {canManageCustomers && showForm && (
         <CustomerForm
           mode={formMode}
           customer={editingCustomer}

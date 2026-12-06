@@ -14,7 +14,8 @@ function RepairTable({
   selectedId,
   onView,
   onEdit,
-  onFullDetails
+  onFullDetails,
+  canEdit = false
 }) {
   const [openMenu, setOpenMenu] = useState(null);
 
@@ -109,6 +110,7 @@ function RepairTable({
                 <div className="repair-table-actions">
 
                   <button
+                    type="button"
                     className="repair-view-button"
                     onClick={() => onView(repair)}
                   >
@@ -116,6 +118,7 @@ function RepairTable({
                   </button>
 
                   <button
+                    type="button"
                     className="repair-more-button"
                     aria-label={`Actions for ${repair.id}`}
                     aria-expanded={openMenu === repair.id}
@@ -135,7 +138,10 @@ function RepairTable({
                 {openMenu === repair.id && (
                   <div className="repair-action-menu">
 
+                    {/* Full Details - View permission */}
+
                     <button
+                      type="button"
                       onClick={() => {
                         onFullDetails(repair);
                         setOpenMenu(null);
@@ -145,15 +151,20 @@ function RepairTable({
                       Full Details
                     </button>
 
-                    <button
-                      onClick={() => {
-                        onEdit(repair);
-                        setOpenMenu(null);
-                      }}
-                    >
-                      <Pencil size={14} />
-                      Edit Repair
-                    </button>
+                    {/* Edit Repair - Cashier only */}
+
+                    {canEdit && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onEdit(repair);
+                          setOpenMenu(null);
+                        }}
+                      >
+                        <Pencil size={14} />
+                        Edit Repair
+                      </button>
+                    )}
 
                   </div>
                 )}

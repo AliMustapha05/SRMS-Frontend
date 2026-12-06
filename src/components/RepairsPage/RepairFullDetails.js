@@ -13,7 +13,8 @@ import "../../styles/RepairsPage/RepairFullDetails.css";
 function RepairFullDetails({
   repair,
   onClose,
-  onEdit
+  onEdit,
+  canEdit = false
 }) {
 
   if (!repair) return null;
@@ -59,6 +60,7 @@ function RepairFullDetails({
           </div>
 
           <button
+            type="button"
             className="repair-form-close"
             onClick={onClose}
             aria-label="Close repair information"
@@ -134,19 +136,25 @@ function RepairFullDetails({
         <div className="repair-form-footer">
 
           <button
+            type="button"
             className="repair-cancel-button"
             onClick={onClose}
           >
             Close
           </button>
 
-          <button
-            className="repair-save-button"
-            onClick={() => onEdit(repair)}
-          >
-            <Pencil size={15} />
-            Edit Repair
-          </button>
+          {/* Edit Repair - Cashier only */}
+
+          {canEdit && (
+            <button
+              type="button"
+              className="repair-save-button"
+              onClick={() => onEdit(repair)}
+            >
+              <Pencil size={15} />
+              Edit Repair
+            </button>
+          )}
 
         </div>
 

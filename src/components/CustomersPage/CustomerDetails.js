@@ -37,7 +37,8 @@ const deviceIcons = {
 function CustomerDetails({
   customer,
   onClose,
-  onEdit
+  onEdit,
+  canEdit = false
 }) {
 
   if (!customer) return null;
@@ -66,6 +67,7 @@ function CustomerDetails({
         <h3>Customer Details</h3>
 
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close customer details"
         >
@@ -330,18 +332,21 @@ function CustomerDetails({
 
       </section>
 
-      {/* Edit Customer */}
+      {/* Edit Customer - Cashier only */}
 
-      <button
-        className="customer-details-edit"
-        onClick={() => onEdit(customer)}
-      >
+      {canEdit && (
+        <button
+          type="button"
+          className="customer-details-edit"
+          onClick={() => onEdit(customer)}
+        >
 
-        <Pencil size={16} />
+          <Pencil size={16} />
 
-        Edit Customer
+          Edit Customer
 
-      </button>
+        </button>
+      )}
 
     </aside>
   );

@@ -25,6 +25,7 @@ import { customersData } from "../data/customersData";
 import { devicesData } from "../data/devicesData";
 import { techniciansData } from "../data/techniciansData";
 import { repairsData } from "../data/repairsData";
+import { hasPermission } from "../data/permissionsData";
 
 // CSS
 import "../styles/AdminDashboard/AdminDashboard.css";
@@ -62,7 +63,28 @@ const repairs = repairsData.map((repair) => {
   };
 });
 
-function Repairs() {
+function Repairs({ role = "Admin" }) {
+
+  // Permissions
+  const canCreateRepairs = hasPermission(
+    role,
+    "createRepairs"
+  );
+
+  const canEditRepairs = hasPermission(
+    role,
+    "editRepairs"
+  );
+
+  const canAssignTechnicians = hasPermission(
+    role,
+    "assignTechnicians"
+  );
+
+  const canUpdateRepairs = hasPermission(
+    role,
+    "updateRepairs"
+  );
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -90,6 +112,8 @@ function Repairs() {
 
   // Open Add Repair
   const handleAddRepair = () => {
+    if (!canCreateRepairs) return;
+
     setEditingRepair(null);
     setFormMode("add");
     setShowForm(true);
@@ -97,6 +121,8 @@ function Repairs() {
 
   // Open Edit Repair
   const handleEditRepair = (repair) => {
+    if (!canEditRepairs) return;
+
     setFullDetailsRepair(null);
     setEditingRepair(repair);
     setFormMode("edit");
@@ -188,6 +214,11 @@ function Repairs() {
     startIndex + pageSize
   );
 
+  const canOpenForm =
+    formMode === "add"
+      ? canCreateRepairs
+      : canEditRepairs;
+
   return (
     <div className="admin-dashboard">
 
@@ -225,18 +256,21 @@ function Repairs() {
               <h1>Repair Tickets</h1>
 
               <p>
-                Manage and track all repair tickets
-                in the system.
+                {canCreateRepairs
+                  ? "Manage and track all repair tickets in the system."
+                  : "View and monitor repair tickets in the system."}
               </p>
             </div>
 
-            <button
-              className="add-repair-button"
-              onClick={handleAddRepair}
-            >
-              <Plus size={19} />
-              New Repair Ticket
-            </button>
+            {canCreateRepairs && (
+              <button
+                className="add-repair-button"
+                onClick={handleAddRepair}
+              >
+                <Plus size={19} />
+                New Repair Ticket
+              </button>
+            )}
 
           </div>
 
@@ -265,6 +299,7 @@ function Repairs() {
                 onView={setSelectedRepair}
                 onEdit={handleEditRepair}
                 onFullDetails={setFullDetailsRepair}
+                canEdit={canEditRepairs}
               />
 
               <RepairPagination
@@ -282,6 +317,9 @@ function Repairs() {
                 repair={selectedRepair}
                 onClose={() => setSelectedRepair(null)}
                 onFullDetails={setFullDetailsRepair}
+                canEdit={canEditRepairs}
+                canAssign={canAssignTechnicians}
+                canUpdateStatus={canUpdateRepairs}
               />
             )}
 
@@ -292,13 +330,15 @@ function Repairs() {
       </div>
 
       {/* Add and Edit Form */}
-      {showForm && (
+      {canOpenForm && showForm && (
         <RepairForm
           mode={formMode}
           repair={editingRepair}
           customers={customersData}
           devices={devicesData}
           technicians={techniciansData}
+          canAssign={canAssignTechnicians}
+          canUpdateStatus={canUpdateRepairs}
           onClose={() => setShowForm(false)}
         />
       )}
@@ -309,6 +349,9 @@ function Repairs() {
           repair={fullDetailsRepair}
           onClose={() => setFullDetailsRepair(null)}
           onEdit={handleEditRepair}
+          canEdit={canEditRepairs}
+          canAssign={canAssignTechnicians}
+          canUpdateStatus={canUpdateRepairs}
         />
       )}
 

@@ -29,7 +29,8 @@ function CustomerTable({
   startIndex,
   selectedId,
   onView,
-  onEdit
+  onEdit,
+  canEdit = false
 }) {
   return (
     <div className="customer-table-wrapper">
@@ -88,7 +89,9 @@ function CustomerTable({
               <td>
                 <div className="customer-table-actions">
 
+                  {/* View Customer - Admin and Cashier */}
                   <button
+                    type="button"
                     className="customer-view-button"
                     onClick={() => onView(customer)}
                     title="View customer"
@@ -97,14 +100,18 @@ function CustomerTable({
                     <Eye size={16} />
                   </button>
 
-                  <button
-                    className="customer-edit-button"
-                    onClick={() => onEdit(customer)}
-                    title="Edit customer"
-                    aria-label={`Edit ${customer.name}`}
-                  >
-                    <Pencil size={15} />
-                  </button>
+                  {/* Edit Customer - Cashier only */}
+                  {canEdit && (
+                    <button
+                      type="button"
+                      className="customer-edit-button"
+                      onClick={() => onEdit(customer)}
+                      title="Edit customer"
+                      aria-label={`Edit ${customer.name}`}
+                    >
+                      <Pencil size={15} />
+                    </button>
+                  )}
 
                 </div>
               </td>

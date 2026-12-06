@@ -17,7 +17,8 @@ function DeviceTable({
   customers,
   selectedId,
   onView,
-  onEdit
+  onEdit,
+  canEdit = false
 }) {
   const [openMenu, setOpenMenu] = useState(null);
 
@@ -96,6 +97,7 @@ function DeviceTable({
                   <div className="device-action-container">
 
                     <button
+                      type="button"
                       className="device-action-button"
                       aria-label={`Actions for ${device.id}`}
                       aria-expanded={openMenu === device.id}
@@ -113,7 +115,10 @@ function DeviceTable({
                     {openMenu === device.id && (
                       <div className="device-action-menu">
 
+                        {/* View Device - Admin and Cashier */}
+
                         <button
+                          type="button"
                           onClick={() => {
                             onView(device);
                             setOpenMenu(null);
@@ -123,15 +128,20 @@ function DeviceTable({
                           View Details
                         </button>
 
-                        <button
-                          onClick={() => {
-                            onEdit(device);
-                            setOpenMenu(null);
-                          }}
-                        >
-                          <Pencil size={15} />
-                          Edit Device
-                        </button>
+                        {/* Edit Device - Cashier only */}
+
+                        {canEdit && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onEdit(device);
+                              setOpenMenu(null);
+                            }}
+                          >
+                            <Pencil size={15} />
+                            Edit Device
+                          </button>
+                        )}
 
                       </div>
                     )}

@@ -1,0 +1,74 @@
+.cashier-quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cashier-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  background: #f9fbff;
+  border: 1px solid #e3eaf4;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.cashier-quick-action:hover {
+  background: #f0f6ff;
+  border-color: #87bfff;
+  transform: translateY(-2px);
+}
+
+.cashier-action-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cashier-action-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cashier-action-info strong {
+  color: #102344;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cashier-action-info small {
+  color: #637b9e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cashier-action-arrow {
+  color: #8496af;
+  flex-shrink: 0;
+}
+
+.cashier-quick-action:hover .cashier-action-arrow {
+  color: #0879ed;
+}
+
+@media (max-width: 1400px) {
+  .cashier-quick-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .cashier-quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}

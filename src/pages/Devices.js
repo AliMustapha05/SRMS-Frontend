@@ -22,6 +22,7 @@ import {
 
 import { customersData } from "../data/customersData";
 import { devicesData } from "../data/devicesData";
+import { hasPermission } from "../data/permissionsData";
 
 // CSS
 import "../styles/AdminDashboard/AdminDashboard.css";
@@ -34,7 +35,13 @@ const initialFilters = {
   customer: "all"
 };
 
-function Devices() {
+function Devices({ role = "Admin" }) {
+
+  // Permissions
+  const canManageDevices = hasPermission(
+    role,
+    "manageDevices"
+  );
 
   // Sidebar
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -58,6 +65,8 @@ function Devices() {
 
   // Open Add Device Form
   const handleAddDevice = () => {
+    if (!canManageDevices) return;
+
     setEditingDevice(null);
     setFormMode("add");
     setShowForm(true);
@@ -65,6 +74,8 @@ function Devices() {
 
   // Open Edit Device Form
   const handleEditDevice = (device) => {
+    if (!canManageDevices) return;
+
     setEditingDevice(device);
     setFormMode("edit");
     setShowForm(true);
@@ -176,16 +187,23 @@ function Devices() {
 
             <div>
               <h1>Devices</h1>
-              <p>Manage all devices in the system.</p>
+
+              <p>
+                {canManageDevices
+                  ? "Manage all devices in the system."
+                  : "View all registered devices in the system."}
+              </p>
             </div>
 
-            <button
-              className="add-device-button"
-              onClick={handleAddDevice}
-            >
-              <Plus size={19} />
-              Add Device
-            </button>
+            {canManageDevices && (
+              <button
+                className="add-device-button"
+                onClick={handleAddDevice}
+              >
+                <Plus size={19} />
+                Add Device
+              </button>
+            )}
 
           </div>
 
@@ -213,6 +231,7 @@ function Devices() {
                 selectedId={selectedDevice?.id}
                 onView={handleViewDevice}
                 onEdit={handleEditDevice}
+                canEdit={canManageDevices}
               />
 
               <DevicePagination
@@ -232,6 +251,7 @@ function Devices() {
                 customers={customersData}
                 onClose={() => setSelectedDevice(null)}
                 onEdit={handleEditDevice}
+                canEdit={canManageDevices}
               />
             )}
 
@@ -242,7 +262,7 @@ function Devices() {
       </div>
 
       {/* Add and Edit Device Modal */}
-      {showForm && (
+      {canManageDevices && showForm && (
         <DeviceForm
           mode={formMode}
           device={editingDevice}

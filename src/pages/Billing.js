@@ -31,10 +31,22 @@ import {
   getInvoiceStatus
 } from "../data/billingData";
 
+import { hasPermission } from "../data/permissionsData";
+
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/BillingPage/Billing.css";
 
-function Billing() {
+function Billing({
+  role = "Admin",
+  employee = adminInfo
+}) {
+
+  // Permissions
+  const canManageBilling = hasPermission(
+    role,
+    "manageBilling"
+  );
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [invoices, setInvoices] = useState(invoicesData);
@@ -64,13 +76,14 @@ function Billing() {
   const searchValue = search.trim().toLowerCase();
 
   const filteredInvoices = invoices.filter((invoice) => {
+
     const matchesSearch = [
       invoice.id,
       invoice.repairId,
       invoice.customerName,
       invoice.deviceName
     ].some((value) =>
-      String(value).toLowerCase().includes(searchValue)
+      String(value || "").toLowerCase().includes(searchValue)
     );
 
     const matchesFilter =
@@ -81,6 +94,7 @@ function Billing() {
   });
 
   const filteredPayments = payments.filter((payment) => {
+
     const invoice = invoices.find(
       (item) => item.id === payment.invoiceId
     );
@@ -92,7 +106,7 @@ function Billing() {
       payment.receivedBy,
       invoice?.customerName || ""
     ].some((value) =>
-      String(value).toLowerCase().includes(searchValue)
+      String(value || "").toLowerCase().includes(searchValue)
     );
 
     const matchesFilter =
@@ -115,26 +129,41 @@ function Billing() {
     setSelectedId(invoiceId);
   };
 
+  // Open invoice form
+  const handleNewInvoice = () => {
+    if (!canManageBilling) return;
+
+    setInvoiceFormOpen(true);
+  };
+
+  // Open payment form
   const handlePayment = (invoice) => {
+    if (!canManageBilling) return;
+
     setPaymentInvoiceId(invoice.id);
   };
 
   const generateId = (prefix, records) => {
+
     const maxId = records.reduce((maximum, record) => {
+
       const number = Number(record.id.split("-").pop());
 
       return Math.max(maximum, number || 0);
+
     }, 0);
 
     return `${prefix}-${String(maxId + 1).padStart(3, "0")}`;
   };
 
   const handleSaveInvoice = (formData) => {
+    if (!canManageBilling) return;
+
     const newInvoice = {
       ...formData,
       id: generateId("INV", invoices),
       createdAt: new Date().toISOString(),
-      createdBy: adminInfo.name
+      createdBy: employee.name
     };
 
     setInvoices((previous) => [
@@ -148,11 +177,13 @@ function Billing() {
   };
 
   const handleSavePayment = (formData) => {
+    if (!canManageBilling) return;
+
     const newPayment = {
       ...formData,
       id: generateId("PAY", payments),
       date: new Date().toISOString(),
-      receivedBy: adminInfo.name
+      receivedBy: employee.name
     };
 
     setPayments((previous) => [
@@ -166,6 +197,7 @@ function Billing() {
 
   return (
     <div className="admin-dashboard">
+
       <Sidebar
         navigation={dashboardNavigation}
         open={sidebarOpen}
@@ -173,8 +205,9 @@ function Billing() {
       />
 
       <div className="admin-main">
+
         <Header
-          admin={adminInfo}
+          admin={employee}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           search={search}
           onSearchChange={setSearch}
@@ -182,6 +215,7 @@ function Billing() {
         />
 
         <main className="billing-page">
+
           <div className="billing-breadcrumb">
             <Link to="/admin">Dashboard</Link>
             <ChevronRight size={15} />
@@ -189,21 +223,27 @@ function Billing() {
           </div>
 
           <div className="billing-page-heading">
+
             <div>
               <h1>Invoices & Payments</h1>
 
               <p>
-                Manage repair invoices and customer payments.
+                {canManageBilling
+                  ? "Manage repair invoices and customer payments."
+                  : "View repair invoices and monitor customer payments."}
               </p>
             </div>
 
-            <button
-              className="billing-primary-button"
-              onClick={() => setInvoiceFormOpen(true)}
-            >
-              <Plus size={19} />
-              New Invoice
-            </button>
+            {canManageBilling && (
+              <button
+                className="billing-primary-button"
+                onClick={handleNewInvoice}
+              >
+                <Plus size={19} />
+                New Invoice
+              </button>
+            )}
+
           </div>
 
           <BillingStats
@@ -216,8 +256,11 @@ function Billing() {
               selectedInvoice ? "with-details" : ""
             }`}
           >
+
             <section className="billing-main-panel">
+
               <div className="billing-tabs">
+
                 <button
                   className={
                     activeTab === "invoices" ? "active" : ""
@@ -241,6 +284,7 @@ function Billing() {
 
                   <span>{payments.length}</span>
                 </button>
+
               </div>
 
               <BillingFilters
@@ -253,19 +297,24 @@ function Billing() {
               />
 
               {activeTab === "invoices" ? (
+
                 <InvoiceTable
                   invoices={filteredInvoices}
                   payments={payments}
                   selectedId={selectedId}
                   onView={handleView}
                   onPayment={handlePayment}
+                  canManageBilling={canManageBilling}
                 />
+
               ) : (
+
                 <PaymentTable
                   payments={filteredPayments}
                   invoices={invoices}
                   onView={handleView}
                 />
+
               )}
 
               <div className="billing-table-footer">
@@ -279,6 +328,7 @@ function Billing() {
                   : payments.length}{" "}
                 records
               </div>
+
             </section>
 
             {selectedInvoice && (
@@ -287,13 +337,17 @@ function Billing() {
                 payments={payments}
                 onClose={() => setSelectedId(null)}
                 onPayment={handlePayment}
+                canManageBilling={canManageBilling}
               />
             )}
+
           </div>
+
         </main>
+
       </div>
 
-      {invoiceFormOpen && (
+      {canManageBilling && invoiceFormOpen && (
         <InvoiceForm
           invoices={invoices}
           onClose={() => setInvoiceFormOpen(false)}
@@ -301,7 +355,7 @@ function Billing() {
         />
       )}
 
-      {paymentInvoice && (
+      {canManageBilling && paymentInvoice && (
         <PaymentForm
           key={paymentInvoice.id}
           invoice={paymentInvoice}
@@ -310,6 +364,7 @@ function Billing() {
           onSave={handleSavePayment}
         />
       )}
+
     </div>
   );
 }

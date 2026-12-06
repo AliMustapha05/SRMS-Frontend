@@ -3,7 +3,8 @@ import { X, Wrench, Pencil } from "lucide-react";
 
 import {
   repairPriorities,
-  repairStatuses
+  repairStatuses,
+  getRepairClass
 } from "../../data/repairsData";
 
 import "../../styles/RepairsPage/RepairForm.css";
@@ -14,7 +15,9 @@ function RepairForm({
   customers,
   devices,
   technicians,
-  onClose
+  onClose,
+  canAssign = false,
+  canUpdateStatus = false
 }) {
 
   const isEdit = mode === "edit";
@@ -25,7 +28,9 @@ function RepairForm({
     technicianId: repair?.technicianId || "",
     problem: repair?.problem || "",
     priority: repair?.priority || "Medium",
-    status: repair?.status || "Received"
+    status: isEdit
+      ? repair?.status || "Received"
+      : "Received"
   });
 
   const customerDevices = devices.filter(
@@ -33,9 +38,28 @@ function RepairForm({
       device.customerId === formData.customerId
   );
 
+  // Retrieve assigned technician
+  const assignedTechnician = technicians.find(
+    (technician) =>
+      technician.id === formData.technicianId
+  );
+
   const handleChange = (e) => {
 
     const { name, value } = e.target;
+
+    // Prevent unauthorized technician assignment
+    if (name === "technicianId" && !canAssign) {
+      return;
+    }
+
+    // Prevent unauthorized status updates
+    if (
+      name === "status" &&
+      (!canUpdateStatus || !isEdit)
+    ) {
+      return;
+    }
 
     setFormData((previous) => ({
       ...previous,
@@ -106,6 +130,7 @@ function RepairForm({
           </div>
 
           <button
+            type="button"
             className="repair-form-close"
             onClick={onClose}
             aria-label="Close form"
@@ -118,6 +143,8 @@ function RepairForm({
         <form onSubmit={(e) => e.preventDefault()}>
 
           <div className="repair-form-body">
+
+            {/* Customer */}
 
             <div className="repair-form-group">
 
@@ -147,6 +174,8 @@ function RepairForm({
               </select>
 
             </div>
+
+            {/* Device */}
 
             <div className="repair-form-group">
 
@@ -189,6 +218,8 @@ function RepairForm({
 
             </div>
 
+            {/* Problem Description */}
+
             <div className="repair-form-group full-width">
 
               <label htmlFor="repair-problem">
@@ -206,6 +237,8 @@ function RepairForm({
               />
 
             </div>
+
+            {/* Priority */}
 
             <div className="repair-form-group">
 
@@ -231,35 +264,70 @@ function RepairForm({
 
             </div>
 
+            {/* Technician Assignment */}
+
             <div className="repair-form-group">
 
               <label htmlFor="repair-technician">
-                Assign Technician
+                {canAssign
+                  ? "Assign Technician"
+                  : "Assigned Technician"}
               </label>
 
-              <select
-                id="repair-technician"
-                name="technicianId"
-                value={formData.technicianId}
-                onChange={handleChange}
-              >
+              {canAssign ? (
 
-                <option value="">Unassigned</option>
+                <select
+                  id="repair-technician"
+                  name="technicianId"
+                  value={formData.technicianId}
+                  onChange={handleChange}
+                >
 
-                {technicians.map((technician) => (
-                  <option
-                    key={technician.id}
-                    value={technician.id}
-                  >
-                    {technician.name}
-                  </option>
-                ))}
+                  <option value="">Unassigned</option>
 
-              </select>
+                  {technicians
+                    .filter(
+                      (technician) =>
+                        technician.active !== false ||
+                        technician.id === formData.technicianId
+                    )
+                    .map((technician) => (
+                      <option
+                        key={technician.id}
+                        value={technician.id}
+                        disabled={technician.active === false}
+                      >
+                        {technician.name}
+                        {technician.active === false
+                          ? " (Inactive)"
+                          : ""}
+                      </option>
+                    ))}
+
+                </select>
+
+              ) : (
+
+                <input
+                  id="repair-technician"
+                  type="text"
+                  value={
+                    assignedTechnician?.name ||
+                    (formData.technicianId
+                      ? "Unknown technician"
+                      : "Unassigned")
+                  }
+                  readOnly
+                />
+
+              )}
 
             </div>
 
-            {isEdit ? (
+            {/* Repair Status */}
+
+            {isEdit && canUpdateStatus ? (
+
               <div className="repair-form-group full-width">
 
                 <label htmlFor="repair-status">
@@ -282,16 +350,27 @@ function RepairForm({
                 </select>
 
               </div>
+
             ) : (
+
               <div className="repair-initial-status full-width">
 
-                <span>Initial Repair Status</span>
+                <span>
+                  {isEdit
+                    ? "Current Repair Status"
+                    : "Initial Repair Status"}
+                </span>
 
-                <span className="repair-status received">
-                  Received
+                <span
+                  className={`repair-status ${
+                    getRepairClass(formData.status)
+                  }`}
+                >
+                  {formData.status}
                 </span>
 
               </div>
+
             )}
 
             <p className="repair-form-notice full-width">
