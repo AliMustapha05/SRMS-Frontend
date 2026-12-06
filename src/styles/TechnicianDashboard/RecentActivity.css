@@ -1,0 +1,59 @@
+.technician-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.technician-activity-item {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+
+.technician-activity-item:last-child {
+  padding-bottom: 0;
+}
+
+.technician-activity-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 0;
+  left: 16px;
+  width: 2px;
+  background: #e3eaf4;
+}
+
+.technician-activity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e7f1ff;
+  color: #0879ed;
+}
+
+.technician-activity-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.technician-activity-content strong {
+  color: #102344;
+  font-size: 13px;
+}
+
+.technician-activity-content span {
+  color: #526987;
+  font-size: 12px;
+}
+
+.technician-activity-content small {
+  color: #8496af;
+  font-size: 11px;
+}

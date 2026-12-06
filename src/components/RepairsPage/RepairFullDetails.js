@@ -8,21 +8,43 @@ import RepairUpdates from "./RepairUpdates";
 import { formatCustomerDate } from "../../data/customersData";
 import { getRepairClass } from "../../data/repairsData";
 
+import {
+  getRepairParts,
+  formatInventoryPrice
+} from "../../data/inventoryData";
+
 import "../../styles/RepairsPage/RepairFullDetails.css";
 
 function RepairFullDetails({
   repair,
   onClose,
-  onEdit
+  onEdit,
+  canEdit = false,
+  showCustomer = true,
+  showAISuggestions = true,
+  parts
 }) {
 
   if (!repair) return null;
 
+  // Customer information is hidden from technicians
+  const customerInformation = showCustomer
+    ? [
+        ["Customer", repair.customer?.name],
+        ["Phone", repair.customer?.phone],
+        ["Email", repair.customer?.email]
+      ]
+    : [];
+
+  const partsUsed = getRepairParts(
+    repair.partsUsed,
+    parts
+  );
+
   const information = [
-    ["Customer", repair.customer?.name],
-    ["Phone", repair.customer?.phone],
-    ["Email", repair.customer?.email],
+    ...customerInformation,
     ["Device ID", repair.device?.id],
+    ["Device Type", repair.device?.type],
     ["Brand", repair.device?.brand],
     ["Model", repair.device?.model],
     ["Serial Number", repair.device?.serialNumber],
@@ -59,6 +81,7 @@ function RepairFullDetails({
           </div>
 
           <button
+            type="button"
             className="repair-form-close"
             onClick={onClose}
             aria-label="Close repair information"
@@ -113,15 +136,59 @@ function RepairFullDetails({
 
           <section className="repair-full-section">
 
+            <h3>Diagnosis & Repair Notes</h3>
+
+            <p>
+              <strong>Diagnosis: </strong>
+              {repair.diagnosis || "Not diagnosed yet."}
+            </p>
+
+            {repair.repairNotes && (
+              <p>
+                <strong>Notes: </strong>
+                {repair.repairNotes}
+              </p>
+            )}
+
+          </section>
+
+          <section className="repair-full-section">
+
+            <h3>Parts Used</h3>
+
+            {partsUsed.length > 0 ? (
+              <ul className="repair-full-parts">
+                {partsUsed.map((part) => (
+                  <li key={part.partId}>
+                    <span>
+                      {part.name} × {part.quantity}
+                    </span>
+
+                    <strong>
+                      {formatInventoryPrice(part.total)}
+                    </strong>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No parts recorded for this repair.</p>
+            )}
+
+          </section>
+
+          <section className="repair-full-section">
+
             <h3>Repair Progress</h3>
 
             <RepairTimeline repair={repair} />
 
           </section>
 
-          <RepairAISuggestion
-            suggestions={repair.aiSuggestions}
-          />
+          {showAISuggestions && (
+            <RepairAISuggestion
+              suggestions={repair.aiSuggestions}
+            />
+          )}
 
           <section className="repair-full-section">
 
@@ -134,19 +201,25 @@ function RepairFullDetails({
         <div className="repair-form-footer">
 
           <button
+            type="button"
             className="repair-cancel-button"
             onClick={onClose}
           >
             Close
           </button>
 
-          <button
-            className="repair-save-button"
-            onClick={() => onEdit(repair)}
-          >
-            <Pencil size={15} />
-            Edit Repair
-          </button>
+          {/* Edit Repair - Cashier only */}
+
+          {canEdit && (
+            <button
+              type="button"
+              className="repair-save-button"
+              onClick={() => onEdit(repair)}
+            >
+              <Pencil size={15} />
+              Edit Repair
+            </button>
+          )}
 
         </div>
 

@@ -1,0 +1,178 @@
+.inventory-details-panel {
+    min-width: 0;
+    padding: 20px 17px;
+    background: white;
+    border: 1px solid #e3eaf4;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(20, 45, 80, 0.025);
+}
+
+.inventory-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.inventory-details-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #102344;
+}
+
+.inventory-details-header button {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    color: #71839f;
+    border: none;
+    cursor: pointer;
+}
+
+.inventory-details-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 23px;
+}
+
+.inventory-details-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    background: #e6f1ff;
+    color: #0879ed;
+    flex-shrink: 0;
+}
+
+.inventory-details-profile h3 {
+    margin: 0 0 7px;
+    color: #102344;
+    font-size: 17px;
+}
+
+.inventory-details-profile p {
+    margin: 0 0 8px;
+    color: #71839f;
+    font-size: 12px;
+}
+
+.inventory-details-section {
+    border-top: 1px solid #edf1f6;
+    padding: 20px 0;
+}
+
+.inventory-details-section h4 {
+    margin: 0 0 18px;
+    color: #102344;
+    font-size: 13px;
+}
+
+.inventory-information-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 12px;
+}
+
+.inventory-information-row:last-child {
+    margin-bottom: 0;
+}
+
+.inventory-information-row span {
+    color: #71839f;
+}
+
+.inventory-information-row strong {
+    color: #304665;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.inventory-stock-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.inventory-stock-alert.low-stock {
+    background: #fff4e3;
+    color: #b45309;
+}
+
+.inventory-stock-alert.out-of-stock {
+    background: #fff0f1;
+    color: #dc2626;
+}
+
+.inventory-stock-alert svg {
+    flex-shrink: 0;
+}
+
+.inventory-stock-alert strong {
+    font-size: 12px;
+}
+
+.inventory-stock-alert p {
+    margin: 6px 0 0;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.inventory-last-updated {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #71839f;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.inventory-details-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.inventory-edit-button,
+.inventory-restock-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex: 1;
+    padding: 11px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.inventory-edit-button {
+    background: white;
+    border: 1px solid #dce5f0;
+    color: #0879ed;
+}
+
+.inventory-restock-button {
+    background: #0879ed;
+    border: 1px solid #0879ed;
+    color: white;
+}
+
+.inventory-edit-button:hover {
+    background: #edf5ff;
+}
+
+.inventory-restock-button:hover {
+    background: #0565c9;
+}

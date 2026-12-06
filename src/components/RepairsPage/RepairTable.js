@@ -14,9 +14,17 @@ function RepairTable({
   selectedId,
   onView,
   onEdit,
-  onFullDetails
+  onFullDetails,
+  canEdit = false,
+  showCustomer = true,
+  showTechnician = true,
+  emptyMessage = "No repair tickets found."
 }) {
   const [openMenu, setOpenMenu] = useState(null);
+
+  // Columns adapt to the employee's role
+  const columnCount =
+    7 + (showCustomer ? 1 : 0) + (showTechnician ? 1 : 0);
 
   return (
     <div className="repair-table-wrapper">
@@ -28,8 +36,8 @@ function RepairTable({
             <th>#</th>
             <th>Repair Number</th>
             <th>Device</th>
-            <th>Customer</th>
-            <th>Technician</th>
+            {showCustomer && <th>Customer</th>}
+            {showTechnician && <th>Technician</th>}
             <th>Status</th>
             <th>Priority</th>
             <th>Received Date</th>
@@ -76,13 +84,17 @@ function RepairTable({
                 </div>
               </td>
 
-              <td>
-                {repair.customer?.name || "Unknown"}
-              </td>
+              {showCustomer && (
+                <td>
+                  {repair.customer?.name || "Unknown"}
+                </td>
+              )}
 
-              <td>
-                {repair.technician?.name || "Unassigned"}
-              </td>
+              {showTechnician && (
+                <td>
+                  {repair.technician?.name || "Unassigned"}
+                </td>
+              )}
 
               <td>
                 <span className={`repair-status ${
@@ -109,6 +121,7 @@ function RepairTable({
                 <div className="repair-table-actions">
 
                   <button
+                    type="button"
                     className="repair-view-button"
                     onClick={() => onView(repair)}
                   >
@@ -116,6 +129,7 @@ function RepairTable({
                   </button>
 
                   <button
+                    type="button"
                     className="repair-more-button"
                     aria-label={`Actions for ${repair.id}`}
                     aria-expanded={openMenu === repair.id}
@@ -135,7 +149,10 @@ function RepairTable({
                 {openMenu === repair.id && (
                   <div className="repair-action-menu">
 
+                    {/* Full Details - View permission */}
+
                     <button
+                      type="button"
                       onClick={() => {
                         onFullDetails(repair);
                         setOpenMenu(null);
@@ -145,15 +162,20 @@ function RepairTable({
                       Full Details
                     </button>
 
-                    <button
-                      onClick={() => {
-                        onEdit(repair);
-                        setOpenMenu(null);
-                      }}
-                    >
-                      <Pencil size={14} />
-                      Edit Repair
-                    </button>
+                    {/* Edit Repair - Cashier only */}
+
+                    {canEdit && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onEdit(repair);
+                          setOpenMenu(null);
+                        }}
+                      >
+                        <Pencil size={14} />
+                        Edit Repair
+                      </button>
+                    )}
 
                   </div>
                 )}
@@ -165,8 +187,11 @@ function RepairTable({
 
           {repairs.length === 0 && (
             <tr>
-              <td colSpan={9} className="repair-empty-table">
-                No repair tickets found.
+              <td
+                colSpan={columnCount}
+                className="repair-empty-table"
+              >
+                {emptyMessage}
               </td>
             </tr>
           )}

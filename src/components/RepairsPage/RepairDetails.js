@@ -22,7 +22,10 @@ import "../../styles/RepairsPage/RepairDetails.css";
 function RepairDetails({
   repair,
   onClose,
-  onFullDetails
+  onFullDetails,
+  showCustomer = true,
+  showAISuggestions = true,
+  title = "Repair Details"
 }) {
 
   if (!repair) return null;
@@ -35,11 +38,18 @@ function RepairDetails({
       }`,
       icon: Laptop
     },
-    {
-      label: "Customer",
-      value: repair.customer?.name || "Unknown",
-      icon: UserRound
-    },
+
+    // Customer information is hidden from technicians
+    ...(showCustomer
+      ? [
+          {
+            label: "Customer",
+            value: repair.customer?.name || "Unknown",
+            icon: UserRound
+          }
+        ]
+      : []),
+
     {
       label: "Technician",
       value: repair.technician?.name || "Unassigned",
@@ -56,7 +66,7 @@ function RepairDetails({
     <aside className="repair-details-panel">
 
       <div className="repair-details-header">
-        <h3>Repair Details</h3>
+        <h3>{title}</h3>
 
         <button
           onClick={onClose}
@@ -127,19 +137,41 @@ function RepairDetails({
 
       <section className="repair-details-section">
 
+        <h4>Reported Problem</h4>
+
+        <p className="repair-details-text">
+          {repair.problem || "No problem description."}
+        </p>
+
+        {repair.diagnosis && (
+          <>
+            <h4>Diagnosis</h4>
+
+            <p className="repair-details-text">
+              {repair.diagnosis}
+            </p>
+          </>
+        )}
+
+      </section>
+
+      <section className="repair-details-section">
+
         <h4>Current Status</h4>
 
         <RepairTimeline repair={repair} />
 
       </section>
 
-      <section className="repair-details-section">
+      {showAISuggestions && (
+        <section className="repair-details-section">
 
-        <RepairAISuggestion
-          suggestions={repair.aiSuggestions}
-        />
+          <RepairAISuggestion
+            suggestions={repair.aiSuggestions}
+          />
 
-      </section>
+        </section>
+      )}
 
       <section className="repair-details-section">
 

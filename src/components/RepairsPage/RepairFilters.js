@@ -10,9 +10,12 @@ import "../../styles/RepairsPage/RepairFilters.css";
 
 function RepairFilters({
   filters,
-  technicians,
+  technicians = [],
   onFilterChange,
-  onReset
+  onReset,
+  statuses = repairStatuses,
+  showTechnicianFilter = true,
+  searchPlaceholder = "Search by repair number, customer, phone or device..."
 }) {
   return (
     <div className="repair-filters">
@@ -22,7 +25,7 @@ function RepairFilters({
 
         <input
           type="search"
-          placeholder="Search by repair number, customer, phone or device..."
+          placeholder={searchPlaceholder}
           value={filters.search}
           onChange={(e) =>
             onFilterChange("search", e.target.value)
@@ -39,7 +42,7 @@ function RepairFilters({
       >
         <option value="all">All Statuses</option>
 
-        {repairStatuses.map((status) => (
+        {statuses.map((status) => (
           <option key={status} value={status}>
             {status}
           </option>
@@ -62,25 +65,29 @@ function RepairFilters({
         ))}
       </select>
 
-      <select
-        aria-label="Technician"
-        value={filters.technician}
-        onChange={(e) =>
-          onFilterChange("technician", e.target.value)
-        }
-      >
-        <option value="all">All Technicians</option>
-        <option value="unassigned">Unassigned</option>
+      {/* Technician filter - hidden on technician pages */}
 
-        {technicians.map((technician) => (
-          <option
-            key={technician.id}
-            value={technician.id}
-          >
-            {technician.name}
-          </option>
-        ))}
-      </select>
+      {showTechnicianFilter && (
+        <select
+          aria-label="Technician"
+          value={filters.technician}
+          onChange={(e) =>
+            onFilterChange("technician", e.target.value)
+          }
+        >
+          <option value="all">All Technicians</option>
+          <option value="unassigned">Unassigned</option>
+
+          {technicians.map((technician) => (
+            <option
+              key={technician.id}
+              value={technician.id}
+            >
+              {technician.name}
+            </option>
+          ))}
+        </select>
+      )}
 
       <div className="repair-date-filter">
 

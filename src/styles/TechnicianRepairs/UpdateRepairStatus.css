@@ -1,0 +1,18 @@
+.update-status-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f5f8fc;
+    color: #58749a;
+    font-size: 12px;
+}
+
+.update-status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}

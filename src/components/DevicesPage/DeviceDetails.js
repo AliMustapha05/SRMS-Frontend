@@ -27,7 +27,8 @@ function DeviceDetails({
   device,
   customers = [],
   onClose,
-  onEdit
+  onEdit,
+  canEdit = false
 }) {
 
   const [showHistory, setShowHistory] = useState(false);
@@ -89,6 +90,7 @@ function DeviceDetails({
         <h3>Device Details</h3>
 
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close device details"
         >
@@ -251,6 +253,7 @@ function DeviceDetails({
 
       {deviceRepairs.length > 2 && (
         <button
+          type="button"
           className="device-history-button"
           onClick={() =>
             setShowHistory((previous) => !previous)
@@ -266,18 +269,21 @@ function DeviceDetails({
         </button>
       )}
 
-      {/* Edit Device */}
+      {/* Edit Device - Cashier only */}
 
-      <button
-        className="device-details-edit"
-        onClick={() => onEdit(device)}
-      >
+      {canEdit && (
+        <button
+          type="button"
+          className="device-details-edit"
+          onClick={() => onEdit(device)}
+        >
 
-        <Pencil size={15} />
+          <Pencil size={15} />
 
-        Edit Device
+          Edit Device
 
-      </button>
+        </button>
+      )}
 
     </aside>
   );

@@ -190,3 +190,33 @@
     width: min(285px, 85vw);
   }
 }
+
+.admin-dropdown-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-top: 1px solid #edf2f8;
+  background: transparent;
+  color: #1677ff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-dropdown-action:hover {
+  color: #0562cc;
+}
+
+.admin-dropdown-action.logout {
+  color: #e34d60;
+}
+
+.admin-dropdown-action.logout:hover {
+  color: #c53045;
+}

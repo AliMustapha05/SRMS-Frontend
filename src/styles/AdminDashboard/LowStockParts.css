@@ -1,0 +1,137 @@
+.low-stock-panel {
+    background: #ffffff;
+    border: 1px solid #e3eaf4;
+    border-radius: 10px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.low-stock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.low-stock-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.low-stock-title svg {
+    color: #d97706;
+}
+
+.low-stock-title h3 {
+    margin: 0;
+    color: #102344;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.low-stock-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: #fff1db;
+    color: #d97706;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.low-stock-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.low-stock-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.low-stock-item:last-child {
+    border-bottom: none;
+}
+
+.low-stock-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #edf5ff;
+    color: #0879ed;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.low-stock-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.low-stock-info strong {
+    display: block;
+    font-size: 12px;
+    color: #102344;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.low-stock-info p {
+    margin: 5px 0 0;
+    font-size: 10px;
+    color: #71839f;
+}
+
+.low-stock-status {
+    padding: 5px 8px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.low-stock-status.low-stock {
+    background: #fff1db;
+    color: #d97706;
+}
+
+.low-stock-status.out-of-stock {
+    background: #ffe5e7;
+    color: #dc2626;
+}
+
+.low-stock-empty {
+    padding: 20px 0;
+    text-align: center;
+    color: #71839f;
+    font-size: 12px;
+}
+
+.low-stock-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 15px;
+    margin-top: 10px;
+    border-top: 1px solid #edf1f6;
+    color: #0879ed;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.low-stock-view-all:hover {
+    color: #0565c9;
+}

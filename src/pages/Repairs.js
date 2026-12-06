@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Plus, ChevronRight } from "lucide-react";
 
-// Shared Admin Components
+// Shared Layout Components
 import Sidebar from "../components/AdminDashboard/Sidebar";
 import Header from "../components/AdminDashboard/Header";
 
@@ -16,15 +16,17 @@ import RepairFullDetails from "../components/RepairsPage/RepairFullDetails";
 import RepairPagination from "../components/RepairsPage/RepairPagination";
 
 // Data
-import {
-  adminInfo,
-  dashboardNavigation
-} from "../data/adminDashboardData";
+import { useAuth } from "../context/AuthContext";
 
 import { customersData } from "../data/customersData";
 import { devicesData } from "../data/devicesData";
 import { techniciansData } from "../data/techniciansData";
-import { repairsData } from "../data/repairsData";
+import {
+  repairsData,
+  generateRepairId,
+  createRepairUpdate
+} from "../data/repairsData";
+import { hasPermission } from "../data/permissionsData";
 
 // CSS
 import "../styles/AdminDashboard/AdminDashboard.css";
@@ -39,8 +41,8 @@ const initialFilters = {
   toDate: ""
 };
 
-// Connect all mock data
-const repairs = repairsData.map((repair) => {
+// Connect a repair with its device, customer and technician
+const connectRepair = (repair) => {
 
   const device = devicesData.find(
     (device) => device.id === repair.deviceId
@@ -60,9 +62,50 @@ const repairs = repairsData.map((repair) => {
     customer,
     technician
   };
-});
+};
 
-function Repairs() {
+// Connect all mock data
+const initialRepairs = repairsData.map(connectRepair);
+
+function Repairs({ role = "Admin" }) {
+
+  // Permissions
+  const canCreateRepairs = hasPermission(
+    role,
+    "createRepairs"
+  );
+
+  const canEditRepairs = hasPermission(
+    role,
+    "editRepairs"
+  );
+
+  const canAssignTechnicians = hasPermission(
+    role,
+    "assignTechnicians"
+  );
+
+  const canUpdateRepairs = hasPermission(
+    role,
+    "updateRepairs"
+  );
+
+  const canViewAISuggestions = hasPermission(
+    role,
+    "viewAISuggestions"
+  );
+
+  // Logged-in employee
+  const {
+    currentEmployee,
+    navigation,
+    dashboardPath
+  } = useAuth();
+
+  const location = useLocation();
+
+  // Repair tickets for this session (mock data)
+  const [repairs, setRepairs] = useState(initialRepairs);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -74,15 +117,17 @@ function Repairs() {
 
   // Right-side details panel
   const [selectedRepair, setSelectedRepair] = useState(
-    repairs[0] || null
+    initialRepairs[0] || null
   );
 
   // Full details modal
   const [fullDetailsRepair, setFullDetailsRepair] =
     useState(null);
 
-  // Add and Edit modal
-  const [showForm, setShowForm] = useState(false);
+  // Add and Edit modal - opened directly from cashier quick actions
+  const [showForm, setShowForm] = useState(
+    canCreateRepairs && location.state?.action === "add"
+  );
 
   const [formMode, setFormMode] = useState("add");
 
@@ -90,6 +135,8 @@ function Repairs() {
 
   // Open Add Repair
   const handleAddRepair = () => {
+    if (!canCreateRepairs) return;
+
     setEditingRepair(null);
     setFormMode("add");
     setShowForm(true);
@@ -97,10 +144,115 @@ function Repairs() {
 
   // Open Edit Repair
   const handleEditRepair = (repair) => {
+    if (!canEditRepairs) return;
+
     setFullDetailsRepair(null);
     setEditingRepair(repair);
     setFormMode("edit");
     setShowForm(true);
+  };
+
+  // Save new or edited repair ticket
+  const handleSaveRepair = (formData) => {
+    const isEdit = formMode === "edit" && editingRepair;
+
+    if (isEdit ? !canEditRepairs : !canCreateRepairs) return;
+
+    const now = new Date().toISOString();
+    const employeeName = currentEmployee?.name || role;
+
+    // Only employees allowed to assign can change the technician
+    const technicianId = canAssignTechnicians
+      ? formData.technicianId
+      : editingRepair?.technicianId || "";
+
+    const technician = techniciansData.find(
+      (item) => item.id === technicianId
+    );
+
+    let savedRepair;
+
+    if (isEdit) {
+      const updates = [...(editingRepair.updates || [])];
+
+      if (technicianId !== editingRepair.technicianId) {
+        updates.push(
+          createRepairUpdate(
+            { updates },
+            technician
+              ? `Technician assigned: ${technician.name}`
+              : "Technician unassigned",
+            employeeName
+          )
+        );
+      }
+
+      updates.push(
+        createRepairUpdate(
+          { updates },
+          "Repair ticket updated",
+          employeeName
+        )
+      );
+
+      savedRepair = connectRepair({
+        ...editingRepair,
+        deviceId: formData.deviceId,
+        problem: formData.problem.trim(),
+        priority: formData.priority,
+        technicianId,
+        updatedAt: now,
+        updates
+      });
+
+      setRepairs((previous) =>
+        previous.map((repair) =>
+          repair.id === savedRepair.id ? savedRepair : repair
+        )
+      );
+    } else {
+      const updates = [
+        {
+          id: 1,
+          title: "Repair ticket created",
+          date: now,
+          by: employeeName,
+          status: "Received"
+        }
+      ];
+
+      if (technician) {
+        updates.push({
+          id: 2,
+          title: `Technician assigned: ${technician.name}`,
+          date: now,
+          by: employeeName
+        });
+      }
+
+      savedRepair = connectRepair({
+        id: generateRepairId(repairs),
+        deviceId: formData.deviceId,
+        technicianId,
+        status: "Received",
+        priority: formData.priority,
+        problem: formData.problem.trim(),
+        diagnosis: "",
+        repairNotes: "",
+        partsUsed: [],
+        receivedAt: now,
+        updatedAt: now,
+        completedAt: null,
+        aiSuggestions: [],
+        updates
+      });
+
+      setRepairs((previous) => [savedRepair, ...previous]);
+      handleReset();
+    }
+
+    setSelectedRepair(savedRepair);
+    setShowForm(false);
   };
 
   // Update filters
@@ -188,11 +340,16 @@ function Repairs() {
     startIndex + pageSize
   );
 
+  const canOpenForm =
+    formMode === "add"
+      ? canCreateRepairs
+      : canEditRepairs;
+
   return (
     <div className="admin-dashboard">
 
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
@@ -200,7 +357,7 @@ function Repairs() {
       <div className="admin-main">
 
         <Header
-          admin={adminInfo}
+          employee={currentEmployee}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           search={filters.search}
           onSearchChange={(value) =>
@@ -213,7 +370,7 @@ function Repairs() {
 
           {/* Breadcrumb */}
           <div className="repairs-breadcrumb">
-            <Link to="/admin">Dashboard</Link>
+            <Link to={dashboardPath}>Dashboard</Link>
             <ChevronRight size={15} />
             <span>Repairs</span>
           </div>
@@ -225,18 +382,21 @@ function Repairs() {
               <h1>Repair Tickets</h1>
 
               <p>
-                Manage and track all repair tickets
-                in the system.
+                {canCreateRepairs
+                  ? "Manage and track all repair tickets in the system."
+                  : "View and monitor repair tickets in the system."}
               </p>
             </div>
 
-            <button
-              className="add-repair-button"
-              onClick={handleAddRepair}
-            >
-              <Plus size={19} />
-              New Repair Ticket
-            </button>
+            {canCreateRepairs && (
+              <button
+                className="add-repair-button"
+                onClick={handleAddRepair}
+              >
+                <Plus size={19} />
+                New Repair Ticket
+              </button>
+            )}
 
           </div>
 
@@ -265,6 +425,7 @@ function Repairs() {
                 onView={setSelectedRepair}
                 onEdit={handleEditRepair}
                 onFullDetails={setFullDetailsRepair}
+                canEdit={canEditRepairs}
               />
 
               <RepairPagination
@@ -282,6 +443,10 @@ function Repairs() {
                 repair={selectedRepair}
                 onClose={() => setSelectedRepair(null)}
                 onFullDetails={setFullDetailsRepair}
+                canEdit={canEditRepairs}
+                canAssign={canAssignTechnicians}
+                canUpdateStatus={canUpdateRepairs}
+                showAISuggestions={canViewAISuggestions}
               />
             )}
 
@@ -292,14 +457,17 @@ function Repairs() {
       </div>
 
       {/* Add and Edit Form */}
-      {showForm && (
+      {canOpenForm && showForm && (
         <RepairForm
           mode={formMode}
           repair={editingRepair}
           customers={customersData}
           devices={devicesData}
           technicians={techniciansData}
+          canAssign={canAssignTechnicians}
+          canUpdateStatus={canUpdateRepairs}
           onClose={() => setShowForm(false)}
+          onSave={handleSaveRepair}
         />
       )}
 
@@ -309,6 +477,10 @@ function Repairs() {
           repair={fullDetailsRepair}
           onClose={() => setFullDetailsRepair(null)}
           onEdit={handleEditRepair}
+          canEdit={canEditRepairs}
+          canAssign={canAssignTechnicians}
+          canUpdateStatus={canUpdateRepairs}
+          showAISuggestions={canViewAISuggestions}
         />
       )}
 

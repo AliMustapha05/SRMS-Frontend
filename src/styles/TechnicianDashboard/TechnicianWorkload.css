@@ -1,0 +1,132 @@
+.technician-workload-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.technician-workload-summary strong {
+  display: block;
+  color: #102344;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.technician-workload-summary small {
+  color: #637b9e;
+  font-size: 12px;
+}
+
+.technician-workload-level {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.technician-workload-level.low {
+  background: #e4f8ef;
+  color: #159b68;
+}
+
+.technician-workload-level.medium {
+  background: #fff2df;
+  color: #d4860f;
+}
+
+.technician-workload-level.high {
+  background: #ffebee;
+  color: #e34d60;
+}
+
+.technician-workload-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf2f8;
+}
+
+.technician-workload-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #1677ff, #0899ad);
+  transition: width 0.3s ease;
+}
+
+.technician-workload-fill.medium {
+  background: linear-gradient(90deg, #e89a20, #f2b544);
+}
+
+.technician-workload-fill.high {
+  background: linear-gradient(90deg, #e34d60, #f07a89);
+}
+
+.technician-workload-caption {
+  margin: 9px 0 20px;
+  color: #8496af;
+  font-size: 11px;
+}
+
+.technician-workload-group h4 {
+  margin: 0 0 10px;
+  color: #29496f;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.technician-workload-group + .technician-workload-group {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #edf1f7;
+}
+
+.technician-workload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  color: #526987;
+  font-size: 12px;
+}
+
+.technician-workload-row span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.technician-workload-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #0879ed;
+}
+
+.technician-workload-dot.pending-inspection,
+.technician-workload-dot.medium {
+  background: #e89a20;
+}
+
+.technician-workload-dot.in-progress,
+.technician-workload-dot.low {
+  background: #159b68;
+}
+
+.technician-workload-dot.waiting-for-parts {
+  background: #8057e8;
+}
+
+.technician-workload-dot.high {
+  background: #e34d60;
+}
+
+.technician-workload-row strong {
+  color: #102344;
+  font-size: 13px;
+}

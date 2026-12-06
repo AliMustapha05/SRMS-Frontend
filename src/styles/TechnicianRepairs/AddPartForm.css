@@ -1,0 +1,256 @@
+.add-part-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 27, 48, 0.55);
+    backdrop-filter: blur(3px);
+    animation: addPartFadeIn 0.2s ease;
+}
+
+.add-part-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: addPartSlideIn 0.25s ease;
+}
+
+.add-part-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #e3ebf6;
+}
+
+.add-part-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.add-part-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #e4f8ef;
+    color: #159b68;
+}
+
+.add-part-heading h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    color: #102344;
+}
+
+.add-part-heading p {
+    margin: 0;
+    color: #7890ae;
+    font-size: 12px;
+}
+
+.add-part-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #6583aa;
+    cursor: pointer;
+}
+
+.add-part-close:hover {
+    background: #edf3fb;
+    color: #102344;
+}
+
+.add-part-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+}
+
+.add-part-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.add-part-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #29496f;
+}
+
+.add-part-group label span {
+    color: #ef4444;
+}
+
+.add-part-group select,
+.add-part-group input {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #dbe6f5;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #102344;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.add-part-group select:focus,
+.add-part-group input:focus {
+    border-color: #1677ff;
+    box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.09);
+}
+
+.add-part-warning {
+    color: #d97706;
+    font-size: 11px;
+}
+
+.add-part-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #f5f8fc;
+}
+
+.add-part-summary small {
+    display: block;
+    margin-bottom: 5px;
+    color: #7894b8;
+    font-size: 11px;
+}
+
+.add-part-summary strong {
+    color: #102344;
+    font-size: 13px;
+}
+
+.add-part-stock {
+    display: inline-flex;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.add-part-stock.in-stock {
+    background: #e4f8ef;
+    color: #159b68;
+}
+
+.add-part-stock.low-stock {
+    background: #fff2df;
+    color: #d4860f;
+}
+
+.add-part-stock.out-of-stock {
+    background: #ffebee;
+    color: #e34d60;
+}
+
+.add-part-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #ffebee;
+    color: #c53045;
+    font-size: 12px;
+}
+
+.add-part-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 24px;
+    border-top: 1px solid #e3ebf6;
+}
+
+.add-part-cancel,
+.add-part-save {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-part-cancel {
+    border: 1px solid #dbe6f5;
+    background: white;
+    color: #29496f;
+}
+
+.add-part-cancel:hover {
+    background: #f5f8fc;
+}
+
+.add-part-save {
+    border: 1px solid #159b68;
+    background: #159b68;
+    color: white;
+}
+
+.add-part-save:hover:not(:disabled) {
+    background: #118457;
+}
+
+.add-part-save:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@keyframes addPartFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes addPartSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .add-part-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .add-part-footer {
+        flex-direction: column-reverse;
+    }
+
+    .add-part-cancel,
+    .add-part-save {
+        width: 100%;
+    }
+}

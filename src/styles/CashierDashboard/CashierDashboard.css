@@ -1,0 +1,174 @@
+.cashier-dashboard {
+  min-height: 100vh;
+  background: #f3f7fd;
+  color: #102344;
+}
+
+.cashier-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cashier-breadcrumb {
+  font-size: 13px;
+  color: #637b9e;
+}
+
+.cashier-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.cashier-welcome h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #102344;
+}
+
+.cashier-welcome p {
+  margin: 0;
+  color: #637b9e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cashier-date {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 1px solid #e3eaf4;
+  background: #ffffff;
+  border-radius: 9px;
+  color: #526987;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cashier-panel {
+  background: #ffffff;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+  box-shadow: 0 3px 12px rgba(16, 35, 68, 0.035);
+}
+
+.cashier-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.cashier-panel-header h3 {
+  margin: 0 0 6px;
+  color: #102344;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.cashier-panel-header p {
+  margin: 0;
+  color: #637b9e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cashier-view-all {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #0879ed;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cashier-view-all:hover {
+  color: #005ebd;
+}
+
+.cashier-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.cashier-panel-footer-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #e3eaf4;
+  color: #0879ed;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cashier-empty-state {
+  padding: 30px 15px;
+  color: #8496af;
+  font-size: 13px;
+  text-align: center;
+}
+
+.cashier-dashboard .blue {
+  background: #e7f1ff;
+  color: #0879ed;
+}
+
+.cashier-dashboard .purple {
+  background: #f0eaff;
+  color: #8057e8;
+}
+
+.cashier-dashboard .green {
+  background: #e4f8ef;
+  color: #159b68;
+}
+
+.cashier-dashboard .orange {
+  background: #fff2df;
+  color: #e89a20;
+}
+
+.cashier-dashboard .red {
+  background: #ffebee;
+  color: #e34d60;
+}
+
+@media (max-width: 1100px) {
+  .cashier-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .cashier-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cashier-welcome h1 {
+    font-size: 24px;
+  }
+
+  .cashier-panel {
+    padding: 16px;
+  }
+
+  .cashier-content {
+    gap: 18px;
+  }
+}

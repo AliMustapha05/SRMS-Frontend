@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Plus, ChevronRight } from "lucide-react";
 
-// Shared Admin Components
+// Shared Layout Components
 import Sidebar from "../components/AdminDashboard/Sidebar";
 import Header from "../components/AdminDashboard/Header";
 
@@ -15,18 +15,34 @@ import CustomerForm from "../components/CustomersPage/CustomerForm";
 import CustomerPagination from "../components/CustomersPage/CustomerPagination";
 
 // Mock Data
-import {
-  adminInfo,
-  dashboardNavigation
-} from "../data/adminDashboardData";
+import { useAuth } from "../context/AuthContext";
 
 import { customersData } from "../data/customersData";
+import { hasPermission } from "../data/permissionsData";
 
 // CSS
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/CustomersPage/Customers.css";
 
-function Customers() {
+function Customers({ role = "Admin" }) {
+
+  // Permissions
+  const canManageCustomers = hasPermission(
+    role,
+    "manageCustomers"
+  );
+
+  // Logged-in employee
+  const {
+    currentEmployee,
+    navigation,
+    dashboardPath
+  } = useAuth();
+
+  const location = useLocation();
+
+  // Customers for this session (mock data)
+  const [customers, setCustomers] = useState(customersData);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -45,12 +61,17 @@ function Customers() {
   );
 
   // Add and Edit form
-  const [showForm, setShowForm] = useState(false);
+  // Opened directly from the cashier quick actions
+  const [showForm, setShowForm] = useState(
+    canManageCustomers && location.state?.action === "add"
+  );
   const [formMode, setFormMode] = useState("add");
   const [editingCustomer, setEditingCustomer] = useState(null);
 
   // Open Add Customer form
   const handleAddCustomer = () => {
+    if (!canManageCustomers) return;
+
     setEditingCustomer(null);
     setFormMode("add");
     setShowForm(true);
@@ -58,9 +79,60 @@ function Customers() {
 
   // Open Edit Customer form
   const handleEditCustomer = (customer) => {
+    if (!canManageCustomers) return;
+
     setEditingCustomer(customer);
     setFormMode("edit");
     setShowForm(true);
+  };
+
+  // Save new or edited customer
+  const handleSaveCustomer = (formData) => {
+    if (!canManageCustomers) return;
+
+    const now = new Date().toISOString();
+
+    if (formMode === "edit" && editingCustomer) {
+      const updatedCustomer = {
+        ...editingCustomer,
+        ...formData,
+        updatedAt: now
+      };
+
+      setCustomers((previous) =>
+        previous.map((customer) =>
+          customer.id === updatedCustomer.id
+            ? updatedCustomer
+            : customer
+        )
+      );
+
+      setSelectedCustomer(updatedCustomer);
+    } else {
+      const maximumId = customers.reduce(
+        (maximum, customer) =>
+          Math.max(
+            maximum,
+            Number(customer.id.split("-").pop()) || 0
+          ),
+        0
+      );
+
+      const newCustomer = {
+        ...formData,
+        id: `CUS-${String(maximumId + 1).padStart(3, "0")}`,
+        whatsappSent: false,
+        emailSent: false,
+        createdAt: now,
+        updatedAt: now
+      };
+
+      setCustomers((previous) => [newCustomer, ...previous]);
+      setSelectedCustomer(newCustomer);
+      handleReset();
+    }
+
+    setShowForm(false);
   };
 
   // Open customer details
@@ -95,7 +167,7 @@ function Customers() {
   };
 
   // Filter customer data
-  const filteredCustomers = customersData.filter((customer) => {
+  const filteredCustomers = customers.filter((customer) => {
 
     const query = search.trim().toLowerCase();
 
@@ -133,7 +205,7 @@ function Customers() {
     <div className="admin-dashboard">
 
       <Sidebar
-        navigation={dashboardNavigation}
+        navigation={navigation}
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
@@ -141,7 +213,7 @@ function Customers() {
       <div className="admin-main">
 
         <Header
-          admin={adminInfo}
+          employee={currentEmployee}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           search={search}
           onSearchChange={handleSearchChange}
@@ -151,7 +223,7 @@ function Customers() {
 
           {/* Breadcrumb */}
           <div className="customers-breadcrumb">
-            <Link to="/admin">Dashboard</Link>
+            <Link to={dashboardPath}>Dashboard</Link>
             <ChevronRight size={15} />
             <span>Customers</span>
           </div>
@@ -161,16 +233,23 @@ function Customers() {
 
             <div>
               <h1>Customers</h1>
-              <p>Manage your customers and their information.</p>
+
+              <p>
+                {canManageCustomers
+                  ? "Manage your customers and their information."
+                  : "View customers and their information."}
+              </p>
             </div>
 
-            <button
-              className="add-customer-button"
-              onClick={handleAddCustomer}
-            >
-              <Plus size={19} />
-              Add Customer
-            </button>
+            {canManageCustomers && (
+              <button
+                className="add-customer-button"
+                onClick={handleAddCustomer}
+              >
+                <Plus size={19} />
+                Add Customer
+              </button>
+            )}
 
           </div>
 
@@ -181,7 +260,7 @@ function Customers() {
 
             <div className="customers-main-content">
 
-              <CustomerStats customers={customersData} />
+              <CustomerStats customers={customers} />
 
               <div className="customers-directory">
 
@@ -201,6 +280,7 @@ function Customers() {
                   selectedId={selectedCustomer?.id}
                   onView={handleViewCustomer}
                   onEdit={handleEditCustomer}
+                  canEdit={canManageCustomers}
                 />
 
                 <CustomerPagination
@@ -220,6 +300,7 @@ function Customers() {
                 customer={selectedCustomer}
                 onClose={() => setSelectedCustomer(null)}
                 onEdit={handleEditCustomer}
+                canEdit={canManageCustomers}
               />
             )}
 
@@ -230,11 +311,12 @@ function Customers() {
       </div>
 
       {/* Add and Edit Modal */}
-      {showForm && (
+      {canManageCustomers && showForm && (
         <CustomerForm
           mode={formMode}
           customer={editingCustomer}
           onClose={() => setShowForm(false)}
+          onSave={handleSaveCustomer}
         />
       )}
 

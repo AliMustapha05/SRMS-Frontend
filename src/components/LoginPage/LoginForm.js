@@ -1,6 +1,10 @@
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useLocation
+} from "react-router-dom";
 
 import {
   Mail,
@@ -14,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { loginPageData } from "../../data/loginPageData";
+import { useAuth } from "../../context/AuthContext";
 import "../../styles/LoginPage/LoginForm.css";
 
 const iconMap = {
@@ -30,7 +35,17 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
-  const { shop, branding, features, form: formContent } = loginPageData;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+
+  const {
+    shop,
+    branding,
+    features,
+    form: formContent,
+    demoAccounts
+  } = loginPageData;
 
   const handleChange = (e) => {
     setForm({
@@ -48,7 +63,32 @@ function LoginForm() {
       return;
     }
 
-    alert("Login UI ready. Authentication will be connected later.");
+    const result = login(form.email, form.password);
+
+    if (!result.success) {
+      setError(result.message);
+      return;
+    }
+
+    // Return to the requested page if it belongs to this role
+    const requestedPath = location.state?.from;
+
+    const redirectPath =
+      requestedPath &&
+      requestedPath.startsWith(result.redirectTo)
+        ? requestedPath
+        : result.redirectTo;
+
+    navigate(redirectPath, { replace: true });
+  };
+
+  // Fill demo account credentials
+  const handleDemoAccount = (account) => {
+    setForm({
+      email: account.email,
+      password: account.password,
+    });
+    setError("");
   };
 
   return (
@@ -194,6 +234,25 @@ function LoginForm() {
               <ArrowRight size={19} />
             </button>
           </form>
+
+          {/* Demo accounts - frontend testing only */}
+          <div className="fixtech-auth-demo">
+            <h3>{demoAccounts.title}</h3>
+            <p>{demoAccounts.description}</p>
+
+            <div className="fixtech-auth-demo-list">
+              {demoAccounts.accounts.map((account) => (
+                <button
+                  key={account.id}
+                  type="button"
+                  onClick={() => handleDemoAccount(account)}
+                >
+                  <strong>{account.role}</strong>
+                  <small>{account.email}</small>
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="fixtech-auth-help">
             <ShieldCheck size={17} />
