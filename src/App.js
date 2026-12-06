@@ -10,6 +10,7 @@ import Repairs from "./pages/Repairs";
 import Employees from "./pages/Employees";
 import Inventory from "./pages/Inventory";
 import Billing from "./pages/Billing";
+import Settings from "./pages/Settings";
 
 import "./App.css";
 
@@ -35,10 +36,13 @@ function App() {
         <Route path="/admin/repairs" element={<Repairs />} />
 
         <Route path="/admin/employees" element={<Employees />} />
-        
+
         <Route path="/admin/inventory" element={<Inventory />} />
 
         <Route path="/admin/billing" element={<Billing />} />
+
+        <Route path="/admin/settings" element={<Settings />} />
+
       </Routes>
     </BrowserRouter>
   );
