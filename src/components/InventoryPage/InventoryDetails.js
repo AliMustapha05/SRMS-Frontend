@@ -23,7 +23,8 @@ function InventoryDetails({
   part,
   onClose,
   onEdit,
-  onRestock
+  onRestock,
+  canManageInventory
 }) {
   if (!part) return null;
 
@@ -179,25 +180,28 @@ function InventoryDetails({
 
       </section>
 
-      <div className="inventory-details-buttons">
+      {/* Edit and Restock - Admin only */}
+      {canManageInventory && (
+        <div className="inventory-details-buttons">
 
-        <button
-          className="inventory-edit-button"
-          onClick={() => onEdit(part)}
-        >
-          <Pencil size={15} />
-          Edit Part
-        </button>
+          <button
+            className="inventory-edit-button"
+            onClick={() => onEdit(part)}
+          >
+            <Pencil size={15} />
+            Edit Part
+          </button>
 
-        <button
-          className="inventory-restock-button"
-          onClick={() => onRestock(part)}
-        >
-          <PackagePlus size={16} />
-          Restock
-        </button>
+          <button
+            className="inventory-restock-button"
+            onClick={() => onRestock(part)}
+          >
+            <PackagePlus size={16} />
+            Restock
+          </button>
 
-      </div>
+        </div>
+      )}
 
     </aside>
   );
