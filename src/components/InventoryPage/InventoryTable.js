@@ -22,7 +22,8 @@ function InventoryTable({
   selectedId,
   onView,
   onEdit,
-  onRestock
+  onRestock,
+  canManageInventory
 }) {
 
   const [openMenu, setOpenMenu] = useState(null);
@@ -139,25 +140,30 @@ function InventoryTable({
                       View Details
                     </button>
 
-                    <button
-                      onClick={() => {
-                        onEdit(part);
-                        setOpenMenu(null);
-                      }}
-                    >
-                      <Pencil size={15} />
-                      Edit Part
-                    </button>
+                    {/* Edit and Restock - Admin only */}
+                    {canManageInventory && (
+                      <>
+                        <button
+                          onClick={() => {
+                            onEdit(part);
+                            setOpenMenu(null);
+                          }}
+                        >
+                          <Pencil size={15} />
+                          Edit Part
+                        </button>
 
-                    <button
-                      onClick={() => {
-                        onRestock(part);
-                        setOpenMenu(null);
-                      }}
-                    >
-                      <PackagePlus size={15} />
-                      Restock
-                    </button>
+                        <button
+                          onClick={() => {
+                            onRestock(part);
+                            setOpenMenu(null);
+                          }}
+                        >
+                          <PackagePlus size={15} />
+                          Restock
+                        </button>
+                      </>
+                    )}
 
                   </div>
 
