@@ -18,6 +18,7 @@ import {
 
 import "../../styles/InventoryPage/InventoryDetails.css";
 
+// Inventory Details component
 function InventoryDetails({
   part,
   onClose,

@@ -14,7 +14,9 @@ const icons = {
   CreditCard,
 };
 
+// Bottom Stats component
 function BottomStats({ metrics }) {
+  // Format a stat value for display
   const formatValue = (metric) => {
     if (metric.format === "currency") {
       return `$ ${metric.value.toLocaleString()}`;

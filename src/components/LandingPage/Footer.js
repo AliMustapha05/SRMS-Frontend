@@ -21,6 +21,7 @@ const footerLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+// Footer component
 function Footer({ shop = {}, contact = {} }) {
   const year = new Date().getFullYear();
 

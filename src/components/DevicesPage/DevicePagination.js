@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import "../../styles/DevicesPage/DevicePagination.css";
 
+// Device Pagination component
 function DevicePagination({
   currentPage,
   totalDevices,

@@ -9,6 +9,7 @@ import {
   notificationOptions
 } from "../../data/settingsData";
 
+// Notification Settings component
 function NotificationSettings({
   data,
   onChange

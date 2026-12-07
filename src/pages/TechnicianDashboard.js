@@ -22,6 +22,7 @@ import { useAuth } from "../context/AuthContext";
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/TechnicianDashboard/TechnicianDashboard.css";
 
+// Technician Dashboard page
 function TechnicianDashboard() {
 
   // Logged-in technician

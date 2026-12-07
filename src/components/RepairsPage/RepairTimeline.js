@@ -5,6 +5,7 @@ import { formatCustomerDate } from "../../data/customersData";
 
 import "../../styles/RepairsPage/RepairTimeline.css";
 
+// Repair Timeline component
 function RepairTimeline({ repair }) {
 
   const steps = [

@@ -13,6 +13,7 @@ import {
 
 import "../../styles/TechniciansPage/TechnicianStats.css";
 
+// Technician Stats component
 function TechnicianStats({ technicians }) {
   const stats = getTechnicianStats(technicians);
 

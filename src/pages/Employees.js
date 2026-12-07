@@ -27,6 +27,7 @@ import {
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/EmployeesPage/Employees.css";
 
+// Employees page
 function Employees() {
 
   // Logged-in employee
@@ -115,21 +116,25 @@ function Employees() {
     safePage * pageSize
   );
 
+  // Handle search change
   const handleSearchChange = (value) => {
     setSearch(value);
     setCurrentPage(1);
   };
 
+  // Handle role change
   const handleRoleChange = (value) => {
     setRole(value);
     setCurrentPage(1);
   };
 
+  // Handle status change
   const handleStatusChange = (value) => {
     setStatus(value);
     setCurrentPage(1);
   };
 
+  // Clear search and filters
   const handleReset = () => {
     setSearch("");
     setRole("all");
@@ -137,25 +142,30 @@ function Employees() {
     setCurrentPage(1);
   };
 
+  // Open the add form
   const handleAdd = () => {
     setEditingEmployee(null);
     setFormOpen(true);
   };
 
+  // Open the edit form
   const handleEdit = (employee) => {
     setEditingEmployee(employee);
     setFormOpen(true);
   };
 
+  // Close the add/edit form
   const handleCloseForm = () => {
     setFormOpen(false);
     setEditingEmployee(null);
   };
 
+  // Show the selected record in the details panel
   const handleView = (employee) => {
     setSelectedId(employee.id);
   };
 
+  // Activate or deactivate an employee
   const handleToggleActive = (id) => {
     if (id === "EMP-001") return;
 
@@ -176,6 +186,7 @@ function Employees() {
     );
   };
 
+  // Generate employee id
   const generateEmployeeId = (employeeRole) => {
     const prefix =
       employeeRole === "Technician"
@@ -199,6 +210,7 @@ function Employees() {
     ).padStart(3, "0")}`;
   };
 
+  // Handle save employee
   const handleSaveEmployee = (formData) => {
     if (editingEmployee) {
       const updatedEmployee = {

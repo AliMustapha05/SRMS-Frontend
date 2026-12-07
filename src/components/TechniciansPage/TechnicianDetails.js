@@ -25,6 +25,7 @@ import {
 
 import "../../styles/TechniciansPage/TechnicianDetails.css";
 
+// Technician Details component
 function TechnicianDetails({
   technician,
   onClose,

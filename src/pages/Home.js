@@ -12,6 +12,7 @@ import Footer from "../components/LandingPage/Footer";
 
 import { getLandingPageData } from "../services/landingPageService";
 
+// Home page
 function Home() {
   const [pageData, setPageData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,6 +21,7 @@ function Home() {
   useEffect(() => {
     let isMounted = true;
 
+  // Load landing page data
   async function loadLandingPage() {
       try {
         const data = await getLandingPageData();

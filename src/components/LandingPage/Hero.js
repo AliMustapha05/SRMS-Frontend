@@ -8,6 +8,7 @@ import {
 
 import "../../styles/LandingPage/Hero.css";
 
+// Hero component
 function Hero({ hero = {} }) {
   return (
     <section

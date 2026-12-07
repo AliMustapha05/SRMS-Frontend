@@ -14,6 +14,7 @@ import {
 
 import "../../styles/AdminDashboard/LowStockParts.css";
 
+// Low Stock Parts component
 function LowStockParts({ parts = [] }) {
 
   const lowStockParts = parts

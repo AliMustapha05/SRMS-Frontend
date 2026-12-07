@@ -41,6 +41,7 @@ const iconMap = {
   History
 };
 
+// Sidebar component
 function Sidebar({
   navigation,
   open,
@@ -57,6 +58,7 @@ function Sidebar({
   // Navigation adapts to the logged-in employee's role
   const currentNavigation = navigation || roleNavigation;
 
+  // Log out and return to the login page
   const handleLogout = () => {
     closeSidebar?.();
     logout();

@@ -22,6 +22,7 @@ const icons = {
   Clock3
 };
 
+// Cashier Stats component
 function CashierStats({ stats = [] }) {
   return (
     <div className="cashier-stats-grid">

@@ -15,6 +15,7 @@ import {
 
 import "../../styles/InventoryPage/InventoryStats.css";
 
+// Inventory Stats component
 function InventoryStats({ parts }) {
 
   const stats = getInventoryStats(parts);

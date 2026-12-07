@@ -12,6 +12,7 @@ import {
 
 import "../../styles/LandingPage/Contact.css";
 
+// Contact component
 function Contact({ contact = {} }) {
   const phone = contact.phone?.trim();
   const whatsapp = contact.whatsapp?.trim();

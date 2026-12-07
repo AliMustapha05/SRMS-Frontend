@@ -20,6 +20,7 @@ const icons = {
   CircleCheck
 };
 
+// Technician Stats component
 function TechnicianStats({ stats = [] }) {
   return (
     <div className="technician-stats-grid">

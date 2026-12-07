@@ -11,6 +11,7 @@ import {
 
 import "../../styles/RepairsPage/RepairStats.css";
 
+// Repair Stats component
 function RepairStats({ repairs }) {
 
   const stats = [

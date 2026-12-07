@@ -16,6 +16,7 @@ import {
 
 import "../../styles/EmployeesPage/EmployeeForm.css";
 
+// Employee Form component
 function EmployeeForm({
   employee,
   employees,
@@ -44,6 +45,7 @@ function EmployeeForm({
   const isTechnician =
     formData.role === "Technician";
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -55,6 +57,7 @@ function EmployeeForm({
     setError("");
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

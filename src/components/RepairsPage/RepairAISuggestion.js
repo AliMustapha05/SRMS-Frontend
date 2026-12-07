@@ -3,6 +3,7 @@ import { BrainCircuit } from "lucide-react";
 
 import "../../styles/RepairsPage/RepairAISuggestion.css";
 
+// Repair AI Suggestion component
 function RepairAISuggestion({ suggestions = [] }) {
 
   return (

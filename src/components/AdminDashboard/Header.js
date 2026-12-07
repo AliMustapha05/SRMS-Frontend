@@ -33,6 +33,7 @@ const roleIcons = {
   Technician: Wrench
 };
 
+// Header component
 function Header({
   admin,
   employee,
@@ -77,6 +78,7 @@ function Header({
   const [showProfile, setShowProfile] =
     useState(false);
 
+  // Log out and return to the login page
   const handleLogout = () => {
     setShowProfile(false);
     logout();
@@ -90,6 +92,7 @@ function Header({
   // Keyboard shortcuts
   useEffect(() => {
 
+    // Handle keyboard shortcuts
     const handleKeyDown = (e) => {
 
       if (

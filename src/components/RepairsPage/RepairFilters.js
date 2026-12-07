@@ -8,6 +8,7 @@ import {
 
 import "../../styles/RepairsPage/RepairFilters.css";
 
+// Repair Filters component
 function RepairFilters({
   filters,
   technicians = [],

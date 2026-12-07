@@ -14,6 +14,7 @@ import {
 
 import "../../styles/CashierDashboard/RecentPayments.css";
 
+// Recent Payments component
 function RecentPayments({ payments = [] }) {
   return (
     <section className="cashier-panel">

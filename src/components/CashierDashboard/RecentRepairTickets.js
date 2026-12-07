@@ -15,6 +15,7 @@ import {
 
 import "../../styles/CashierDashboard/RecentRepairTickets.css";
 
+// Recent Repair Tickets component
 function RecentRepairTickets({ repairs = [] }) {
   return (
     <section className="cashier-panel">

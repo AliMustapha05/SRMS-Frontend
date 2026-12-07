@@ -8,6 +8,7 @@ import {
 
 import "../../styles/TechnicianRepairs/DiagnosisForm.css";
 
+// Diagnosis Form component
 function DiagnosisForm({
   repair,
   onSave,
@@ -35,6 +36,7 @@ function DiagnosisForm({
     formData.diagnosis.trim() &&
     hasChanges;
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -46,6 +48,7 @@ function DiagnosisForm({
     setMessage("");
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

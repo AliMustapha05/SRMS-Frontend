@@ -9,6 +9,7 @@ import {
 
 import "../../styles/TechnicianRepairs/UpdateRepairStatus.css";
 
+// Update Repair Status component
 function UpdateRepairStatus({
   repair,
   onUpdateStatus,
@@ -30,6 +31,7 @@ function UpdateRepairStatus({
     status !== repair.status &&
     technicianStatuses.includes(status);
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

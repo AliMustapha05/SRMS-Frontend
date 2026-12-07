@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import "../../styles/CustomersPage/CustomerPagination.css";
 
+// Customer Pagination component
 function CustomerPagination({
   currentPage,
   totalCustomers,

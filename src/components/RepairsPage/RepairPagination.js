@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import "../../styles/RepairsPage/RepairPagination.css";
 
+// Repair Pagination component
 function RepairPagination({
   currentPage,
   totalRepairs,

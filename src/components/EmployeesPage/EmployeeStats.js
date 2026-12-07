@@ -15,6 +15,7 @@ import {
 
 import "../../styles/EmployeesPage/EmployeeStats.css";
 
+// Employee Stats component
 function EmployeeStats({ employees }) {
   const stats = getEmployeeStats(employees);
 

@@ -6,6 +6,7 @@ import { deviceTypes } from "../../data/devicesData";
 
 import "../../styles/DevicesPage/DeviceStats.css";
 
+// Device Stats component
 function DeviceStats({ devices }) {
   const total = devices.length;
 

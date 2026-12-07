@@ -67,6 +67,7 @@ const connectRepair = (repair) => {
 // Connect all mock data
 const initialRepairs = repairsData.map(connectRepair);
 
+// Repairs page
 function Repairs({ role = "Admin" }) {
 
   // Permissions

@@ -5,6 +5,7 @@ import { formatMoney } from "../../data/billingData";
 
 import "../../styles/BillingPage/BillingForm.css";
 
+// Invoice Form component
 function InvoiceForm({ onClose, onSave, invoices }) {
   const [formData, setFormData] = useState({
     repairId: "",
@@ -34,6 +35,7 @@ function InvoiceForm({ onClose, onSave, invoices }) {
     subtotal - Number(formData.discount || 0)
   );
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -45,6 +47,7 @@ function InvoiceForm({ onClose, onSave, invoices }) {
     setError("");
   };
 
+  // Update one invoice line item
   const handleItemChange = (index, field, value) => {
     setItems((previous) =>
       previous.map((item, i) =>
@@ -55,6 +58,7 @@ function InvoiceForm({ onClose, onSave, invoices }) {
     );
   };
 
+  // Add an empty invoice line item
   const addItem = () => {
     setItems((previous) => [
       ...previous,
@@ -66,6 +70,7 @@ function InvoiceForm({ onClose, onSave, invoices }) {
     ]);
   };
 
+  // Remove an invoice line item
   const removeItem = (index) => {
     if (items.length === 1) return;
 
@@ -74,6 +79,7 @@ function InvoiceForm({ onClose, onSave, invoices }) {
     );
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

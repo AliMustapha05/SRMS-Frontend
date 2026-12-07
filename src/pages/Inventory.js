@@ -32,6 +32,7 @@ import {
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/InventoryPage/Inventory.css";
 
+// Inventory page
 function Inventory({
   role = "Admin"
 }) {

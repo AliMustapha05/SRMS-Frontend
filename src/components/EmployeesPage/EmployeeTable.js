@@ -11,6 +11,7 @@ import {
 
 import "../../styles/EmployeesPage/EmployeeTable.css";
 
+// Employee Table component
 function EmployeeTable({
   employees,
   selectedId,
@@ -18,6 +19,7 @@ function EmployeeTable({
   onEdit,
   onToggleActive
 }) {
+  // Get initials from a full name
   const getInitials = (name) => {
     return name
       .split(" ")

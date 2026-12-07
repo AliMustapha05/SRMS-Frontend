@@ -25,6 +25,7 @@ const serviceIcons = {
   "Screen Replacement": MonitorSmartphone,
 };
 
+// Services component
 function Services({ services = [] }) {
   return (
     <section className="services-section" id="services">

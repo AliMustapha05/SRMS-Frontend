@@ -7,6 +7,7 @@ import {
 
 import "../../styles/TechniciansPage/TechnicianFilters.css";
 
+// Technician Filters component
 function TechnicianFilters({
   search,
   setSearch,

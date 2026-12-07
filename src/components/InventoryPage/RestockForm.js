@@ -12,6 +12,7 @@ import {
 
 import "../../styles/InventoryPage/InventoryForm.css";
 
+// Restock Form component
 function RestockForm({ part, onClose }) {
 
   const [quantity, setQuantity] = useState(1);
@@ -37,6 +38,7 @@ function RestockForm({ part, onClose }) {
   const totalCost =
     addedQuantity * (Number(unitCost) || 0);
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
 
     e.preventDefault();

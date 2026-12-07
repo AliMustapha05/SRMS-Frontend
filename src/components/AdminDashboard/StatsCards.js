@@ -11,6 +11,7 @@ const icons = {
   Wrench, Clock3, Settings, Package, Check, Truck
 };
 
+// Stats Cards component
 function StatsCards({ stats }) {
   return (
     <div className="admin-stats-grid">

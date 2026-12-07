@@ -13,6 +13,7 @@ import {
 
 import "../../styles/TechnicianRepairs/PartsUsed.css";
 
+// Parts Used component
 function PartsUsed({
   repair,
   parts,

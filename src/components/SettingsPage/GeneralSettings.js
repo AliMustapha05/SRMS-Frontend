@@ -5,8 +5,10 @@ import {
   Clock3
 } from "lucide-react";
 
+// General Settings component
 function GeneralSettings({ data, onChange }) {
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     onChange(e.target.name, e.target.value);
   };

@@ -8,6 +8,7 @@ import {
 
 import "../../styles/BillingPage/BillingTable.css";
 
+// Payment Table component
 function PaymentTable({
   payments,
   invoices,

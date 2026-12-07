@@ -23,6 +23,7 @@ import { getRepairsByDevice } from "../../data/repairsData";
 
 import "../../styles/DevicesPage/DeviceDetails.css";
 
+// Device Details component
 function DeviceDetails({
   device,
   customers = [],

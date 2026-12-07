@@ -11,6 +11,7 @@ import {
 
 import "../../styles/TechnicianRepairs/AddPartForm.css";
 
+// Add Part Form component
 function AddPartForm({
   repair,
   parts = [],
@@ -31,6 +32,7 @@ function AddPartForm({
     (part) => part.id === formData.partId
   );
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -42,6 +44,7 @@ function AddPartForm({
     setError("");
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -71,6 +74,7 @@ function AddPartForm({
   };
 
   useEffect(() => {
+    // Close the form when Escape is pressed
     const handleEscape = (e) => {
       if (e.key === "Escape") {
         onClose();

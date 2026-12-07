@@ -43,6 +43,7 @@ const getStoredEmployeeId = () => {
   }
 };
 
+// Auth Provider component
 export function AuthProvider({ children }) {
 
   // Local copy so account changes last for this session
@@ -185,6 +186,7 @@ export function AuthProvider({ children }) {
   );
 }
 
+// Hook to access the auth context
 export const useAuth = () => {
   const context = useContext(AuthContext);
 

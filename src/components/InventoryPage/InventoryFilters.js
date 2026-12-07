@@ -7,6 +7,7 @@ import {
 
 import "../../styles/InventoryPage/InventoryFilters.css";
 
+// Inventory Filters component
 function InventoryFilters({
   search,
   onSearchChange,

@@ -5,6 +5,7 @@ import { formatCustomerDate } from "../../data/customersData";
 
 import "../../styles/RepairsPage/RepairUpdates.css";
 
+// Repair Updates component
 function RepairUpdates({ updates = [] }) {
 
   const sortedUpdates = [...updates].sort(

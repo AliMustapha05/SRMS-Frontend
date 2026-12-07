@@ -16,6 +16,7 @@ import {
 
 import "../../styles/CashierDashboard/ReadyForPickup.css";
 
+// Ready For Pickup component
 function ReadyForPickup({ repairs = [] }) {
   return (
     <section className="cashier-panel">

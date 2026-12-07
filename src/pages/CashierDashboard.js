@@ -23,6 +23,7 @@ import { useAuth } from "../context/AuthContext";
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/CashierDashboard/CashierDashboard.css";
 
+// Cashier Dashboard page
 function CashierDashboard() {
 
   // Logged-in cashier
@@ -44,6 +45,7 @@ function CashierDashboard() {
 
   const searchValue = search.trim().toLowerCase();
 
+  // Check if a repair matches the search text
   const matchesRepair = (repair) => {
     return [
       repair.id,

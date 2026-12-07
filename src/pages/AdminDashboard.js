@@ -30,6 +30,7 @@ import { useAuth } from "../context/AuthContext";
 
 import "../styles/AdminDashboard/AdminDashboard.css";
 
+// Admin Dashboard page
 function AdminDashboard() {
 
   // Logged-in employee
@@ -38,6 +39,7 @@ function AdminDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
 
+  // Get status count
   const getStatusCount = (name) =>
     repairStatuses.find((item) => item.name === name)?.value || 0;
 

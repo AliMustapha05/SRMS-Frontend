@@ -11,6 +11,7 @@ import {
 
 import "../../styles/CustomersPage/CustomerForm.css";
 
+// Customer Form component
 function CustomerForm({ mode, customer, onClose, onSave }) {
 
   const isEdit = mode === "edit";
@@ -22,6 +23,7 @@ function CustomerForm({ mode, customer, onClose, onSave }) {
     address: customer?.address || ""
   });
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 

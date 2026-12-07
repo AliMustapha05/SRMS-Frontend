@@ -5,6 +5,7 @@ import {
   ChevronRight
 } from "lucide-react";
 
+// Technician Pagination component
 function TechnicianPagination({
   currentPage,
   totalItems,

@@ -23,6 +23,7 @@ const deviceIcons = {
   "other devices": Headphones,
 };
 
+// Supported Devices component
 function SupportedDevices({ devices = [], imageUrl }) {
   return (
     <section className="devices-section" id="devices">

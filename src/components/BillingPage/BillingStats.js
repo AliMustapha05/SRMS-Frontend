@@ -14,6 +14,7 @@ import {
 
 import "../../styles/BillingPage/BillingStats.css";
 
+// Billing Stats component
 function BillingStats({ invoices, payments }) {
   const stats = getBillingStats(invoices, payments);
 

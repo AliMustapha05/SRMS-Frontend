@@ -6,6 +6,7 @@ import {
 
 import "../../styles/AdminDashboard/Charts.css";
 
+// Repair Status Chart component
 function RepairStatusChart({ data }) {
   const total = data.reduce((sum, item) => sum + item.value, 0);
 

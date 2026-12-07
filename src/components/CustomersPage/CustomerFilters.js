@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 
 import "../../styles/CustomersPage/CustomerFilters.css";
 
+// Customer Filters component
 function CustomerFilters({
   search,
   onSearchChange,

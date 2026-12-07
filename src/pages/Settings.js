@@ -29,6 +29,7 @@ import {
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/SettingsPage/Settings.css";
 
+// Settings page
 function Settings() {
 
   // Logged-in employee

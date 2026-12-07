@@ -15,6 +15,7 @@ const icons = {
   Other: Gamepad2
 };
 
+// Device Icon component
 function DeviceIcon({ type, size = 24 }) {
   const Icon = icons[type] || Gamepad2;
 

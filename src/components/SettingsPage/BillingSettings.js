@@ -7,12 +7,15 @@ import {
   paymentMethods
 } from "../../data/settingsData";
 
+// Billing Settings component
 function BillingSettings({ data, onChange }) {
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     onChange(e.target.name, e.target.value);
   };
 
+  // Toggle an accepted payment method
   const handlePaymentMethod = (method) => {
     onChange("paymentMethods", {
       ...data.paymentMethods,

@@ -10,6 +10,7 @@ import { formatCustomerDate } from "../../data/customersData";
 
 import "../../styles/CustomersPage/CustomerTable.css";
 
+// Notification Indicator component
 function NotificationIndicator({ sent }) {
   return (
     <span
@@ -24,6 +25,7 @@ function NotificationIndicator({ sent }) {
   );
 }
 
+// Customer Table component
 function CustomerTable({
   customers,
   startIndex,

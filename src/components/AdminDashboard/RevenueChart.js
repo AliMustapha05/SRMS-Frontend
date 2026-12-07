@@ -7,6 +7,7 @@ import {
 
 import "../../styles/AdminDashboard/Charts.css";
 
+// Revenue Chart component
 function RevenueChart({ data }) {
   return (
     <div className="admin-panel">

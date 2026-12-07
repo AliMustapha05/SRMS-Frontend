@@ -4,6 +4,7 @@ import WhyChooseUs from "./WhyChooseUs";
 
 import "../../styles/LandingPage/About.css";
 
+// About component
 function About({ about = {}, benefits = [] }) {
   return (
     <section className="about-section" id="about">
