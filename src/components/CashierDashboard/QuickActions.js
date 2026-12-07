@@ -23,6 +23,7 @@ const icons = {
   ReceiptText
 };
 
+// Quick Actions component
 function QuickActions() {
   return (
     <section className="cashier-panel">

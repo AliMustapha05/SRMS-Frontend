@@ -105,6 +105,7 @@ export const getTechnicianDashboardStats = (
     repairs
   );
 
+  // Count active repairs with the given statuses
   const countStatus = (...statuses) =>
     activeRepairs.filter((repair) =>
       statuses.includes(repair.status)

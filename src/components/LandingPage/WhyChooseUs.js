@@ -15,6 +15,7 @@ const benefitIcons = {
   "Expert Technicians": Wrench,
 };
 
+// Why Choose Us component
 function WhyChooseUs({ benefits = [] }) {
   return (
     <div className="why-choose-us">

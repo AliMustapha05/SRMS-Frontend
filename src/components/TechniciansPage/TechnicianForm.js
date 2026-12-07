@@ -13,6 +13,7 @@ import {
 
 import "../../styles/TechniciansPage/TechnicianForm.css";
 
+// Technician Form component
 function TechnicianForm({ technician, onClose }) {
   const isEditing = Boolean(technician);
 
@@ -29,6 +30,7 @@ function TechnicianForm({ technician, onClose }) {
 
   const [message, setMessage] = useState("");
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -43,6 +45,7 @@ function TechnicianForm({ technician, onClose }) {
     }));
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

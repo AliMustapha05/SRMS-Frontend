@@ -54,6 +54,7 @@ const initialFilters = {
 // Statuses shown on the My Repairs page
 const myRepairStatuses = ["Received", ...technicianStatuses];
 
+// My Repairs page
 function MyRepairs() {
 
   // Logged-in technician

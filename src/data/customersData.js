@@ -36,6 +36,7 @@ export const customersData = [
   }))
 ];
 
+// Format customer date
 export const formatCustomerDate = (
   date,
   includeTime = false

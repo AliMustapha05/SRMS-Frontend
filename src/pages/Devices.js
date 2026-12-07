@@ -32,6 +32,7 @@ const initialFilters = {
   customer: "all"
 };
 
+// Devices page
 function Devices({ role = "Admin" }) {
 
   // Permissions

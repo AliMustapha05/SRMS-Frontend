@@ -8,6 +8,7 @@ import {
   LockKeyhole
 } from "lucide-react";
 
+// Security Settings component
 function SecuritySettings() {
 
   const [passwords, setPasswords] = useState({
@@ -40,6 +41,7 @@ function SecuritySettings() {
     }
   ];
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     setPasswords((previous) => ({
       ...previous,
@@ -51,6 +53,7 @@ function SecuritySettings() {
     setMessage("");
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

@@ -9,6 +9,7 @@ import {
 
 import "../../styles/RepairsPage/RepairForm.css";
 
+// Repair Form component
 function RepairForm({
   mode,
   repair,
@@ -45,6 +46,7 @@ function RepairForm({
       technician.id === formData.technicianId
   );
 
+  // Update form data when an input changes
   const handleChange = (e) => {
 
     const { name, value } = e.target;
@@ -85,6 +87,7 @@ function RepairForm({
 
   useEffect(() => {
 
+    // Close the form when Escape is pressed
     const handleEscape = (e) => {
       if (e.key === "Escape") {
         onClose();

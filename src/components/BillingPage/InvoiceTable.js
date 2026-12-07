@@ -13,6 +13,7 @@ import {
 
 import "../../styles/BillingPage/BillingTable.css";
 
+// Invoice Table component
 function InvoiceTable({
   invoices,
   payments,

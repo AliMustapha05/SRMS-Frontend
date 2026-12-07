@@ -15,6 +15,7 @@ import {
 
 import "../../styles/RepairsPage/RepairFullDetails.css";
 
+// Repair Full Details component
 function RepairFullDetails({
   repair,
   onClose,

@@ -34,6 +34,7 @@ const deviceIcons = {
   Other: Wrench
 };
 
+// Customer Details component
 function CustomerDetails({
   customer,
   onClose,

@@ -33,6 +33,7 @@ const fields = [
   }
 ];
 
+// Change Password component
 function ChangePassword({ onChangePassword }) {
 
   const [formData, setFormData] = useState(initialForm);
@@ -40,6 +41,7 @@ function ChangePassword({ onChangePassword }) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -52,6 +54,7 @@ function ChangePassword({ onChangePassword }) {
     setMessage("");
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

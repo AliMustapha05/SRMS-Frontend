@@ -24,6 +24,7 @@ import { hasPermission } from "../data/permissionsData";
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/CustomersPage/Customers.css";
 
+// Customers page
 function Customers({ role = "Admin" }) {
 
   // Permissions

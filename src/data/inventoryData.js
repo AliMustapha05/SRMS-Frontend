@@ -113,6 +113,7 @@ export const getPartById = (partId) => {
   );
 };
 
+// Format inventory date
 export const formatInventoryDate = (date, includeTime = false) => {
   if (!date) return "—";
 

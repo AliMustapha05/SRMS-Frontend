@@ -10,6 +10,7 @@ import { deviceTypes } from "../../data/devicesData";
 
 import "../../styles/DevicesPage/DeviceForm.css";
 
+// Device Form component
 function DeviceForm({
   mode,
   device,
@@ -29,6 +30,7 @@ function DeviceForm({
     color: device?.color || ""
   });
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -53,6 +55,7 @@ function DeviceForm({
   };
 
   useEffect(() => {
+    // Close the form when Escape is pressed
     const handleEscape = (e) => {
       if (e.key === "Escape") {
         onClose();

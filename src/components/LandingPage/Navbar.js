@@ -20,9 +20,11 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+// Navbar component
 function Navbar({ shop = {} }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Close the mobile menu
   const closeMenu = () => setMenuOpen(false);
 
   return (

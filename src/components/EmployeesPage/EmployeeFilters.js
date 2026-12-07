@@ -9,6 +9,7 @@ import {
   employeeRoles
 } from "../../data/employeesData";
 
+// Employee Filters component
 function EmployeeFilters({
   search,
   setSearch,

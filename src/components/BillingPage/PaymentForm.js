@@ -11,6 +11,7 @@ import {
 
 import "../../styles/BillingPage/BillingForm.css";
 
+// Payment Form component
 function PaymentForm({
   invoice,
   payments,
@@ -30,6 +31,7 @@ function PaymentForm({
     balance - paymentAmount
   );
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

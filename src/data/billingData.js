@@ -114,6 +114,7 @@ export const paymentsData = [
   }
 ];
 
+// Format money
 export const formatMoney = (amount) => {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -121,6 +122,7 @@ export const formatMoney = (amount) => {
   }).format(amount);
 };
 
+// Format billing date
 export const formatBillingDate = (date) => {
   if (!date) return "—";
 
@@ -135,6 +137,7 @@ export const formatBillingDate = (date) => {
   });
 };
 
+// Get invoice subtotal
 export const getInvoiceSubtotal = (invoice) => {
   return invoice.items.reduce(
     (total, item) => total + item.quantity * item.price,
@@ -142,6 +145,7 @@ export const getInvoiceSubtotal = (invoice) => {
   );
 };
 
+// Get invoice total
 export const getInvoiceTotal = (invoice) => {
   return Math.max(
     0,
@@ -149,6 +153,7 @@ export const getInvoiceTotal = (invoice) => {
   );
 };
 
+// Get invoice payments
 export const getInvoicePayments = (
   invoiceId,
   payments = paymentsData
@@ -158,6 +163,7 @@ export const getInvoicePayments = (
   );
 };
 
+// Get invoice paid
 export const getInvoicePaid = (
   invoiceId,
   payments = paymentsData
@@ -168,6 +174,7 @@ export const getInvoicePaid = (
   );
 };
 
+// Get invoice balance
 export const getInvoiceBalance = (
   invoice,
   payments = paymentsData
@@ -179,6 +186,7 @@ export const getInvoiceBalance = (
   );
 };
 
+// Get invoice status
 export const getInvoiceStatus = (
   invoice,
   payments = paymentsData
@@ -192,6 +200,7 @@ export const getInvoiceStatus = (
   return "Partially Paid";
 };
 
+// Get invoice status class
 export const getInvoiceStatusClass = (
   invoice,
   payments = paymentsData
@@ -201,6 +210,7 @@ export const getInvoiceStatusClass = (
     .replaceAll(" ", "-");
 };
 
+// Get billing stats
 export const getBillingStats = (
   invoices = invoicesData,
   payments = paymentsData

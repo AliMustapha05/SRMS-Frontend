@@ -12,6 +12,7 @@ import { formatCustomerDate } from "../../data/customersData";
 
 import "../../styles/DevicesPage/DeviceTable.css";
 
+// Device Table component
 function DeviceTable({
   devices,
   customers,

@@ -5,6 +5,7 @@ import { deviceTypes } from "../../data/devicesData";
 
 import "../../styles/DevicesPage/DeviceFilters.css";
 
+// Device Filters component
 function DeviceFilters({
   devices,
   customers,

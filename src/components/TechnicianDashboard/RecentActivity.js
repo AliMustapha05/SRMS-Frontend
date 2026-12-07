@@ -8,6 +8,7 @@ import {
 
 import "../../styles/TechnicianDashboard/RecentActivity.css";
 
+// Recent Activity component
 function RecentActivity({ activities = [] }) {
   return (
     <section className="technician-panel">

@@ -6,8 +6,10 @@ import {
   repairPriorities
 } from "../../data/repairsData";
 
+// Repair Settings component
 function RepairSettings({ data, onChange }) {
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value, type } = e.target;
 

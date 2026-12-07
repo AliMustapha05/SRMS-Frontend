@@ -43,6 +43,7 @@ const protect = (role, page, element) => (
   </ProtectedRoute>
 );
 
+// App routes
 function App() {
   return (
     <AuthProvider>

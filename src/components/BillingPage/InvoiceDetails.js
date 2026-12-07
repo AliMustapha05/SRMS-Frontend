@@ -22,6 +22,7 @@ import {
 
 import "../../styles/BillingPage/InvoiceDetails.css";
 
+// Invoice Details component
 function InvoiceDetails({
   invoice,
   payments,

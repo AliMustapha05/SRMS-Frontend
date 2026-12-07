@@ -15,6 +15,7 @@ import {
 
 import "../../styles/TechniciansPage/TechnicianTable.css";
 
+// Technician Table component
 function TechnicianTable({
   technicians,
   selectedId,

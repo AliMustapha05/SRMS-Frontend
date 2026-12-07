@@ -8,6 +8,7 @@ import {
 
 import "../../styles/CustomersPage/CustomerStats.css";
 
+// Customer Stats component
 function CustomerStats({ customers }) {
   const now = new Date();
 

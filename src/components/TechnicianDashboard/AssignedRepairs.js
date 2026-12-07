@@ -15,6 +15,7 @@ import {
 
 import "../../styles/TechnicianDashboard/AssignedRepairs.css";
 
+// Assigned Repairs component
 function AssignedRepairs({
   repairs = [],
   limit = 5

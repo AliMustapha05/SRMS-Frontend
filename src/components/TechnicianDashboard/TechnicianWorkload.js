@@ -10,6 +10,7 @@ const levelLabels = {
   high: "Near Capacity"
 };
 
+// Technician Workload component
 function TechnicianWorkload({ workload }) {
 
   if (!workload) return null;

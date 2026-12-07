@@ -9,10 +9,12 @@ import {
 
 import "../../styles/LandingPage/RepairTracking.css";
 
+// Repair Tracking component
 function RepairTracking() {
   const [ticketId, setTicketId] = useState("");
   const [message, setMessage] = useState("");
 
+  // Validate and submit the form
   function handleSubmit(event) {
     event.preventDefault();
 

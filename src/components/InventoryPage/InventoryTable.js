@@ -16,6 +16,7 @@ import {
 
 import "../../styles/InventoryPage/InventoryTable.css";
 
+// Inventory Table component
 function InventoryTable({
   parts,
   selectedId,

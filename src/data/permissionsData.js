@@ -153,6 +153,7 @@ export const pagePermissions = {
   account: "manageAccount"
 };
 
+// Check if a role has the given permission
 export const hasPermission = (role, permission) => {
   return permissions[role]?.[permission] === true;
 };

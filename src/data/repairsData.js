@@ -222,10 +222,12 @@ export const repairsData = [
   })
 ];
 
+// Turn a status value into a CSS class name
 export const getRepairClass = (value) => {
   return value.toLowerCase().replaceAll(" ", "-");
 };
 
+// Get repairs by device
 export const getRepairsByDevice = (deviceId) => {
   return repairsData
     .filter((repair) => repair.deviceId === deviceId)

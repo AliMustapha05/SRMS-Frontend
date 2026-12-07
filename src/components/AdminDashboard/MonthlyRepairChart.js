@@ -7,6 +7,7 @@ import {
 
 import "../../styles/AdminDashboard/Charts.css";
 
+// Monthly Repair Chart component
 function MonthlyRepairChart({ data }) {
   return (
     <div className="admin-panel">

@@ -14,6 +14,7 @@ import { employeePermissions } from "../../data/employeesData";
 
 import "../../styles/AccountPage/AccountInformation.css";
 
+// Account Information component
 function AccountInformation({ employee, onSave }) {
 
   const [editing, setEditing] = useState(false);
@@ -43,6 +44,7 @@ function AccountInformation({ employee, onSave }) {
       : [])
   ];
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -52,6 +54,7 @@ function AccountInformation({ employee, onSave }) {
     }));
   };
 
+  // Reset the form back to the saved values
   const handleCancel = () => {
     setFormData({
       name: employee.name || "",
@@ -61,6 +64,7 @@ function AccountInformation({ employee, onSave }) {
     setEditing(false);
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

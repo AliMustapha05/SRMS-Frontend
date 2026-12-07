@@ -21,6 +21,7 @@ const icons = {
   ShieldCheck
 };
 
+// Settings Navigation component
 function SettingsNavigation({
   activeTab,
   onTabChange

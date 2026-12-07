@@ -13,6 +13,7 @@ const statusClasses = {
   "Cancelled": "cancelled",
 };
 
+// Recent Repairs component
 function RecentRepairs({ repairs }) {
   return (
     <div className="admin-panel admin-table-panel">

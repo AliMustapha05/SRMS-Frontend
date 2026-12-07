@@ -3,6 +3,7 @@ import { Search, RotateCcw } from "lucide-react";
 
 import { paymentMethods } from "../../data/billingData";
 
+// Billing Filters component
 function BillingFilters({
   activeTab,
   search,

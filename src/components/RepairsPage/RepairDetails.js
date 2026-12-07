@@ -19,6 +19,7 @@ import { formatCustomerDate } from "../../data/customersData";
 
 import "../../styles/RepairsPage/RepairDetails.css";
 
+// Repair Details component
 function RepairDetails({
   repair,
   onClose,

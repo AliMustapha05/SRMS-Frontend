@@ -5,6 +5,7 @@ import {
   ChevronRight
 } from "lucide-react";
 
+// Inventory Pagination component
 function InventoryPagination({
   currentPage,
   totalItems,

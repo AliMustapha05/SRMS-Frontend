@@ -33,6 +33,7 @@ import { hasPermission } from "../data/permissionsData";
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/BillingPage/Billing.css";
 
+// Billing page
 function Billing({
   role = "Admin"
 }) {
@@ -128,16 +129,19 @@ function Billing({
     return matchesSearch && matchesFilter;
   });
 
+  // Clear search and filters
   const handleReset = () => {
     setSearch("");
     setFilter("all");
   };
 
+  // Switch tabs and reset the page
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     handleReset();
   };
 
+  // Show the selected record in the details panel
   const handleView = (invoiceId) => {
     setSelectedId(invoiceId);
   };
@@ -156,6 +160,7 @@ function Billing({
     setPaymentInvoiceId(invoice.id);
   };
 
+  // Generate the next id with the given prefix
   const generateId = (prefix, records) => {
 
     const maxId = records.reduce((maximum, record) => {
@@ -169,6 +174,7 @@ function Billing({
     return `${prefix}-${String(maxId + 1).padStart(3, "0")}`;
   };
 
+  // Handle save invoice
   const handleSaveInvoice = (formData) => {
     if (!canManageBilling) return;
 
@@ -189,6 +195,7 @@ function Billing({
     handleTabChange("invoices");
   };
 
+  // Handle save payment
   const handleSavePayment = (formData) => {
     if (!canManageBilling) return;
 

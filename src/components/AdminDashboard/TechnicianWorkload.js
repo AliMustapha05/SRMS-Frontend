@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { UserRound } from "lucide-react";
 import "../../styles/AdminDashboard/Tables.css";
 
+// Technician Workload component
 function TechnicianWorkload({ technicians }) {
   const maxRepairs = Math.max(
     1,

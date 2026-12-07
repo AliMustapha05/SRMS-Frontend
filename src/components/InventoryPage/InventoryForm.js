@@ -8,6 +8,7 @@ import {
 
 import "../../styles/InventoryPage/InventoryForm.css";
 
+// Inventory Form component
 function InventoryForm({ part, onClose }) {
 
   const isEditing = Boolean(part);
@@ -26,6 +27,7 @@ function InventoryForm({ part, onClose }) {
 
   const [message, setMessage] = useState("");
 
+  // Update form data when an input changes
   const handleChange = (e) => {
 
     const { name, value } = e.target;
@@ -37,6 +39,7 @@ function InventoryForm({ part, onClose }) {
 
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
 
     e.preventDefault();

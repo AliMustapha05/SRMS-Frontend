@@ -26,6 +26,7 @@ import {
 import "../styles/AdminDashboard/AdminDashboard.css";
 import "../styles/TechniciansPage/Technicians.css";
 
+// Technicians page
 function Technicians() {
 
   // Logged-in employee

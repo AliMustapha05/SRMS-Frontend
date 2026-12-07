@@ -1,5 +1,6 @@
 import React from "react";
 
+// Technician Avatar component
 function TechnicianAvatar({ name, large = false }) {
   const initials = (name || "")
     .trim()

@@ -8,6 +8,7 @@ import { formatCustomerDate } from "../../data/customersData";
 
 import "../../styles/RepairsPage/RepairTable.css";
 
+// Repair Table component
 function RepairTable({
   repairs,
   startIndex,

@@ -26,6 +26,7 @@ const iconMap = {
   wrench: Wrench,
 };
 
+// Login Form component
 function LoginForm() {
   const [form, setForm] = useState({
     email: "",
@@ -47,6 +48,7 @@ function LoginForm() {
     demoAccounts
   } = loginPageData;
 
+  // Update form data when an input changes
   const handleChange = (e) => {
     setForm({
       ...form,
@@ -55,6 +57,7 @@ function LoginForm() {
     setError("");
   };
 
+  // Validate and submit the form
   const handleSubmit = (e) => {
     e.preventDefault();
 

@@ -20,6 +20,7 @@ import {
 
 import "../../styles/EmployeesPage/EmployeeDetails.css";
 
+// Employee Details component
 function EmployeeDetails({
   employee,
   onClose,
