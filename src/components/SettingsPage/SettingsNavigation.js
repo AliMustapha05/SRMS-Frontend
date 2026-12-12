@@ -5,7 +5,6 @@ import {
   ReceiptText,
   Bell,
   Wrench,
-  ShieldCheck,
   ChevronRight
 } from "lucide-react";
 
@@ -17,8 +16,7 @@ const icons = {
   Building2,
   ReceiptText,
   Bell,
-  Wrench,
-  ShieldCheck
+  Wrench
 };
 
 // Settings Navigation component

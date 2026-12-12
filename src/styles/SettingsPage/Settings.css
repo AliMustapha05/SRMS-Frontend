@@ -342,31 +342,6 @@
     line-height: 1.7;
 }
 
-/* Password Fields */
-
-.settings-password-input {
-    position: relative;
-}
-
-.settings-password-input input {
-    padding-right: 45px;
-}
-
-.settings-password-input button {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    border: none;
-    background: transparent;
-    color: #637b9e;
-    cursor: pointer;
-}
-
 /* Footer */
 
 .settings-panel-footer {

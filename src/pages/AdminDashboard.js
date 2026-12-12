@@ -47,6 +47,22 @@ function AdminDashboard() {
     (sum, item) => sum + item.value, 0
   );
 
+  // Date range: last month until today
+  const formatDate = (date) =>
+    date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    });
+
+  const today = new Date();
+
+  const lastMonth = new Date();
+  lastMonth.setMonth(lastMonth.getMonth() - 1);
+
+  const dateRange =
+    `${formatDate(lastMonth)} - ${formatDate(today)}`;
+
   const stats = [
     {
       id: 1, title: "Total Repair Tickets",
@@ -75,8 +91,7 @@ function AdminDashboard() {
       id: 5, title: "Ready for Pickup",
       value: getStatusCount("Ready for Pickup"),
       icon: "Check", color: "green",
-      ...dashboardTrends.pickup
-    },
+      ...dashboardTrends.pickup  },
     {
       id: 6, title: "Delivered",
       value: getStatusCount("Completed"),
@@ -116,7 +131,7 @@ function AdminDashboard() {
 
             <div className="admin-date-display">
               <CalendarDays size={17} />
-              <span>Apr 15, 2026 - Apr 22, 2026</span>
+              <span>{dateRange}</span>
               <ChevronDown size={16} />
             </div>
           </div>
