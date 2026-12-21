@@ -128,7 +128,16 @@ function Contact({ contact = {} }) {
           </div>
 
           <div className="contact-map">
-            {contact.mapImageUrl ? (
+            {contact.mapEmbedUrl ? (
+              <iframe
+                src={contact.mapEmbedUrl}
+                title="FixTech shop location map"
+                className="contact-map-frame"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            ) : contact.mapImageUrl ? (
               <img
                 src={contact.mapImageUrl}
                 alt="FixTech shop location map"

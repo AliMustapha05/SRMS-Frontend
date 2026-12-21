@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CalendarDays, ChevronDown
 } from "lucide-react";
@@ -16,15 +16,15 @@ import TechnicianWorkload from "../components/AdminDashboard/TechnicianWorkload"
 import BottomStats from "../components/AdminDashboard/BottomStats";
 
 import {
-  repairStatuses,
-  recentRepairs,
-  inventoryParts,
-  technicians,
-  monthlyRepairVolume,
-  weeklyRevenue,
-  dashboardTrends,
-  businessMetrics
-} from "../data/adminDashboardData";
+  getRepairStatusChart,
+  getTechnicianWorkloadChart,
+  getRecentRepairRows,
+  getAdminStats,
+  getBusinessMetrics
+} from "../utils/adminDashboardHelpers";
+
+import { getAdminDashboard } from "../services/dashboardService";
+import { getErrorMessage } from "../services/api";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -39,51 +39,61 @@ function AdminDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  // Get status count
-  const getStatusCount = (name) =>
-    repairStatuses.find((item) => item.name === name)?.value || 0;
+  // Dashboard data from the backend
+  const [dashboard, setDashboard] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const totalRepairs = repairStatuses.reduce(
-    (sum, item) => sum + item.value, 0
-  );
+  useEffect(() => {
+    let isMounted = true;
 
-  const stats = [
-    {
-      id: 1, title: "Total Repair Tickets",
-      value: totalRepairs, icon: "Wrench",
-      color: "blue", ...dashboardTrends.total
-    },
-    {
-      id: 2, title: "Awaiting Inspection",
-      value: getStatusCount("Pending Inspection"),
-      icon: "Clock3", color: "orange",
-      ...dashboardTrends.pending
-    },
-    {
-      id: 3, title: "In Progress",
-      value: getStatusCount("In Progress"),
-      icon: "Settings", color: "blue",
-      ...dashboardTrends.progress
-    },
-    {
-      id: 4, title: "Waiting for Parts",
-      value: getStatusCount("Waiting for Parts"),
-      icon: "Package", color: "purple",
-      ...dashboardTrends.parts
-    },
-    {
-      id: 5, title: "Ready for Pickup",
-      value: getStatusCount("Ready for Pickup"),
-      icon: "Check", color: "green",
-      ...dashboardTrends.pickup
-    },
-    {
-      id: 6, title: "Delivered",
-      value: getStatusCount("Completed"),
-      icon: "Truck", color: "teal",
-      ...dashboardTrends.delivered
+    // Load dashboard data
+    async function loadDashboard() {
+      try {
+        const data = await getAdminDashboard();
+
+        if (isMounted) {
+          setDashboard(data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            getErrorMessage(err, "Unable to load the dashboard.")
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
     }
-  ];
+
+    loadDashboard();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Date range: last month until today
+  const formatDate = (date) =>
+    date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    });
+
+  const today = new Date();
+
+  const lastMonth = new Date();
+  lastMonth.setMonth(lastMonth.getMonth() - 1);
+
+  const dateRange =
+    `${formatDate(lastMonth)} - ${formatDate(today)}`;
+
+  const recentRepairs = dashboard
+    ? getRecentRepairRows(dashboard.recentRepairs)
+    : [];
 
   const filteredRepairs = recentRepairs.filter((repair) =>
     Object.values(repair).some((value) =>
@@ -105,6 +115,7 @@ function AdminDashboard() {
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           search={search}
           onSearchChange={setSearch}
+          notifications={dashboard?.notifications || []}
         />
 
         <main className="admin-content">
@@ -116,26 +127,50 @@ function AdminDashboard() {
 
             <div className="admin-date-display">
               <CalendarDays size={17} />
-              <span>Apr 15, 2026 - Apr 22, 2026</span>
+              <span>{dateRange}</span>
               <ChevronDown size={16} />
             </div>
           </div>
 
-          <StatsCards stats={stats} />
+          {loading && (
+            <p className="dashboard-status-message">
+              Loading dashboard...
+            </p>
+          )}
 
-          <div className="admin-charts-grid">
-            <RepairStatusChart data={repairStatuses} />
-            <MonthlyRepairChart data={monthlyRepairVolume} />
-            <RevenueChart data={weeklyRevenue} />
-          </div>
+          {error && (
+            <p className="dashboard-status-message error" role="alert">
+              {error}
+            </p>
+          )}
 
-          <div className="admin-details-grid">
-            <RecentRepairs repairs={filteredRepairs} />
-            <LowStockParts parts={inventoryParts} />
-            <TechnicianWorkload technicians={technicians} />
-          </div>
+          {dashboard && (
+            <>
+              <StatsCards stats={getAdminStats(dashboard)} />
 
-          <BottomStats metrics={businessMetrics} />
+              <div className="admin-charts-grid">
+                <RepairStatusChart
+                  data={getRepairStatusChart(dashboard.statusCounts)}
+                />
+                <MonthlyRepairChart data={dashboard.monthlyRepairs} />
+                <RevenueChart data={dashboard.weeklyRevenue} />
+              </div>
+
+              <div className="admin-details-grid">
+                <RecentRepairs repairs={filteredRepairs} />
+                <LowStockParts parts={dashboard.lowStockParts} />
+                <TechnicianWorkload
+                  technicians={getTechnicianWorkloadChart(
+                    dashboard.technicianWorkload
+                  )}
+                />
+              </div>
+
+              <BottomStats
+                metrics={getBusinessMetrics(dashboard.metrics)}
+              />
+            </>
+          )}
         </main>
       </div>
     </div>

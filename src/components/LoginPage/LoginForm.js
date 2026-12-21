@@ -35,6 +35,7 @@ function LoginForm() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -58,7 +59,7 @@ function LoginForm() {
   };
 
   // Validate and submit the form
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!form.email.trim() || !form.password) {
@@ -66,7 +67,11 @@ function LoginForm() {
       return;
     }
 
-    const result = login(form.email, form.password);
+    setLoading(true);
+
+    const result = await login(form.email, form.password);
+
+    setLoading(false);
 
     if (!result.success) {
       setError(result.message);
@@ -232,8 +237,9 @@ function LoginForm() {
             <button
               type="submit"
               className="fixtech-auth-submit"
+              disabled={loading}
             >
-              {formContent.submitText}
+              {loading ? "Signing in..." : formContent.submitText}
               <ArrowRight size={19} />
             </button>
           </form>

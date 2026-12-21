@@ -77,10 +77,6 @@
     gap: 18px;
 }
 
-.technicians-layout.with-details {
-    grid-template-columns: minmax(0, 1fr) 320px;
-}
-
 .technicians-main-content {
     min-width: 0;
 }
@@ -155,12 +151,6 @@
 .technician-pagination-buttons button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-}
-
-@media (max-width: 1250px) {
-    .technicians-layout.with-details {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }
 
 @media (max-width: 600px) {

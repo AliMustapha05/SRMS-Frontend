@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { CalendarDays } from "lucide-react";
 
@@ -11,12 +11,10 @@ import RecentRepairTickets from "../components/CashierDashboard/RecentRepairTick
 import ReadyForPickup from "../components/CashierDashboard/ReadyForPickup";
 import RecentPayments from "../components/CashierDashboard/RecentPayments";
 
-import {
-  getCashierStats,
-  getRecentCashierRepairs,
-  getReadyForPickup,
-  getRecentCashierPayments
-} from "../data/cashierDashboardData";
+import { getCashierStats } from "../utils/cashierDashboardHelpers";
+
+import { getCashierDashboard } from "../services/dashboardService";
+import { getErrorMessage } from "../services/api";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -35,13 +33,47 @@ function CashierDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  const stats = getCashierStats();
+  // Dashboard data from the backend
+  const [dashboard, setDashboard] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const recentRepairs = getRecentCashierRepairs();
+  useEffect(() => {
+    let isMounted = true;
 
-  const readyRepairs = getReadyForPickup();
+    // Load dashboard data
+    async function loadDashboard() {
+      try {
+        const data = await getCashierDashboard();
 
-  const recentPayments = getRecentCashierPayments();
+        if (isMounted) {
+          setDashboard(data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            getErrorMessage(err, "Unable to load the dashboard.")
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadDashboard();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const recentRepairs = dashboard?.recentRepairs || [];
+
+  const readyRepairs = dashboard?.readyForPickup || [];
+
+  const recentPayments = dashboard?.recentPayments || [];
 
   const searchValue = search.trim().toLowerCase();
 
@@ -143,25 +175,43 @@ function CashierDashboard() {
 
           </div>
 
-          <CashierStats stats={stats} />
+          {loading && (
+            <p className="dashboard-status-message">
+              Loading dashboard...
+            </p>
+          )}
+
+          {error && (
+            <p className="dashboard-status-message error" role="alert">
+              {error}
+            </p>
+          )}
+
+          {dashboard && (
+            <CashierStats stats={getCashierStats(dashboard.summary)} />
+          )}
 
           <QuickActions />
 
-          <RecentRepairTickets
-            repairs={filteredRepairs}
-          />
+          {dashboard && (
+            <>
+              <RecentRepairTickets
+                repairs={filteredRepairs}
+              />
 
-          <div className="cashier-bottom-grid">
+              <div className="cashier-bottom-grid">
 
-            <ReadyForPickup
-              repairs={filteredReadyRepairs}
-            />
+                <ReadyForPickup
+                  repairs={filteredReadyRepairs}
+                />
 
-            <RecentPayments
-              payments={filteredPayments}
-            />
+                <RecentPayments
+                  payments={filteredPayments}
+                />
 
-          </div>
+              </div>
+            </>
+          )}
 
         </div>
 

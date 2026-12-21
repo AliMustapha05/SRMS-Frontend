@@ -14,6 +14,7 @@ import EmployeeStats from "../components/EmployeesPage/EmployeeStats";
 import EmployeeFilters from "../components/EmployeesPage/EmployeeFilters";
 import EmployeeTable from "../components/EmployeesPage/EmployeeTable";
 import EmployeeDetails from "../components/EmployeesPage/EmployeeDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import EmployeeForm from "../components/EmployeesPage/EmployeeForm";
 
 import TechnicianPagination from "../components/TechniciansPage/TechnicianPagination";
@@ -47,7 +48,7 @@ function Employees() {
   const [status, setStatus] = useState("all");
 
   const [selectedId, setSelectedId] = useState(
-    employeesData[0]?.id || null
+    null
   );
 
   const [formOpen, setFormOpen] = useState(false);
@@ -310,9 +311,7 @@ function Employees() {
           <EmployeeStats employees={employees} />
 
           <div
-            className={`employees-layout ${
-              selectedEmployee ? "with-details" : ""
-            }`}
+            className="employees-layout"
           >
             <div className="employee-main-panel">
 
@@ -374,11 +373,13 @@ function Employees() {
             </div>
 
             {selectedEmployee && (
-              <EmployeeDetails
-                employee={selectedEmployee}
-                onClose={() => setSelectedId(null)}
-                onEdit={handleEdit}
-              />
+              <DetailsModal onClose={() => setSelectedId(null)}>
+                <EmployeeDetails
+                  employee={selectedEmployee}
+                  onClose={() => setSelectedId(null)}
+                  onEdit={handleEdit}
+                />
+              </DetailsModal>
             )}
 
           </div>

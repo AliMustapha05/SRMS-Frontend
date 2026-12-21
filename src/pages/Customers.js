@@ -11,6 +11,7 @@ import CustomerStats from "../components/CustomersPage/CustomerStats";
 import CustomerFilters from "../components/CustomersPage/CustomerFilters";
 import CustomerTable from "../components/CustomersPage/CustomerTable";
 import CustomerDetails from "../components/CustomersPage/CustomerDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import CustomerForm from "../components/CustomersPage/CustomerForm";
 import CustomerPagination from "../components/CustomersPage/CustomerPagination";
 
@@ -58,7 +59,7 @@ function Customers({ role = "Admin" }) {
 
   // Customer details panel
   const [selectedCustomer, setSelectedCustomer] = useState(
-    customersData[0] || null
+    null
   );
 
   // Add and Edit form
@@ -255,9 +256,7 @@ function Customers({ role = "Admin" }) {
           </div>
 
           {/* Main Layout */}
-          <div className={`customers-layout ${
-            selectedCustomer ? "with-details" : ""
-          }`}>
+          <div className="customers-layout">
 
             <div className="customers-main-content">
 
@@ -295,14 +294,16 @@ function Customers({ role = "Admin" }) {
 
             </div>
 
-            {/* Right-side Details */}
+            {/* Details Pop-up */}
             {selectedCustomer && (
-              <CustomerDetails
-                customer={selectedCustomer}
-                onClose={() => setSelectedCustomer(null)}
-                onEdit={handleEditCustomer}
-                canEdit={canManageCustomers}
-              />
+              <DetailsModal onClose={() => setSelectedCustomer(null)}>
+                <CustomerDetails
+                  customer={selectedCustomer}
+                  onClose={() => setSelectedCustomer(null)}
+                  onEdit={handleEditCustomer}
+                  canEdit={canManageCustomers}
+                />
+              </DetailsModal>
             )}
 
           </div>

@@ -91,10 +91,6 @@
     gap: 20px;
 }
 
-.employees-layout.with-details {
-    grid-template-columns: minmax(0, 1fr) 320px;
-}
-
 .employee-main-panel {
     background: #ffffff;
     border: 1px solid #e3eaf4;
@@ -168,12 +164,6 @@
 .employee-muted {
     color: #8293ac;
     font-size: 12px;
-}
-
-@media (max-width: 1250px) {
-    .employees-layout.with-details {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }
 
 @media (max-width: 600px) {

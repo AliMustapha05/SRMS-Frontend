@@ -48,11 +48,11 @@ function Footer({ shop = {}, contact = {} }) {
 
               <div>
                 <span className="fixtech-footer-brand-name">
-                  {shop.name || "FixTech"}
+                  {shop.name}
                 </span>
 
                 <span className="fixtech-footer-tagline">
-                  {shop.tagline || "Repair & Support"}
+                  {shop.tagline}
                 </span>
               </div>
             </a>
@@ -153,7 +153,7 @@ function Footer({ shop = {}, contact = {} }) {
 
         <div className="fixtech-footer-bottom">
           <p>
-            © {year} {shop.name || "FixTech"}.
+            © {year} {shop.name}.
             All rights reserved.
           </p>
 

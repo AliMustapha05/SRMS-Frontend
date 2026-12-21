@@ -17,6 +17,7 @@ import BillingFilters from "../components/BillingPage/BillingFilters";
 import InvoiceTable from "../components/BillingPage/InvoiceTable";
 import PaymentTable from "../components/BillingPage/PaymentTable";
 import InvoiceDetails from "../components/BillingPage/InvoiceDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import InvoiceForm from "../components/BillingPage/InvoiceForm";
 import PaymentForm from "../components/BillingPage/PaymentForm";
 
@@ -68,7 +69,7 @@ function Billing({
   const [filter, setFilter] = useState("all");
 
   const [selectedId, setSelectedId] = useState(
-    invoicesData[0]?.id || null
+    null
   );
 
   // Opened directly from the cashier quick actions
@@ -272,9 +273,7 @@ function Billing({
           />
 
           <div
-            className={`billing-layout ${
-              selectedInvoice ? "with-details" : ""
-            }`}
+            className="billing-layout"
           >
 
             <section className="billing-main-panel">
@@ -352,14 +351,16 @@ function Billing({
             </section>
 
             {selectedInvoice && (
-              <InvoiceDetails
-                invoice={selectedInvoice}
-                payments={payments}
-                onClose={() => setSelectedId(null)}
-                onPayment={handlePayment}
-                canManageBilling={canManageBilling}
-                canPrint={canPrintInvoices}
-              />
+              <DetailsModal onClose={() => setSelectedId(null)}>
+                <InvoiceDetails
+                  invoice={selectedInvoice}
+                  payments={payments}
+                  onClose={() => setSelectedId(null)}
+                  onPayment={handlePayment}
+                  canManageBilling={canManageBilling}
+                  canPrint={canPrintInvoices}
+                />
+              </DetailsModal>
             )}
 
           </div>

@@ -17,7 +17,6 @@ import GeneralSettings from "../components/SettingsPage/GeneralSettings";
 import BillingSettings from "../components/SettingsPage/BillingSettings";
 import NotificationSettings from "../components/SettingsPage/NotificationSettings";
 import RepairSettings from "../components/SettingsPage/RepairSettings";
-import SecuritySettings from "../components/SettingsPage/SecuritySettings";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -57,7 +56,6 @@ function Settings() {
   const [error, setError] = useState("");
 
   const isDirty =
-    activeTab !== "security" &&
     JSON.stringify(settings[activeTab]) !==
       JSON.stringify(savedSettings[activeTab]);
 
@@ -310,68 +308,60 @@ function Settings() {
 
             <div className="settings-content-panel">
 
-              {activeTab === "security" ? (
+              <form onSubmit={handleSave}>
 
-                <SecuritySettings />
+                {renderSettings()}
 
-              ) : (
-
-                <form onSubmit={handleSave}>
-
-                  {renderSettings()}
-
-                  {error && (
-                    <div
-                      className="settings-error-message"
-                      role="alert"
-                    >
-                      {error}
-                    </div>
-                  )}
-
-                  {message && (
-                    <div
-                      className="settings-success-message"
-                      role="status"
-                    >
-                      <CheckCircle2 size={18} />
-
-                      {message}
-                    </div>
-                  )}
-
-                  <div className="settings-panel-footer">
-
-                    {isDirty && (
-                      <span className="settings-unsaved">
-                        Unsaved changes
-                      </span>
-                    )}
-
-                    <button
-                      type="button"
-                      className="settings-secondary-button"
-                      onClick={handleReset}
-                      disabled={!isDirty}
-                    >
-                      <RotateCcw size={17} />
-                      Discard Changes
-                    </button>
-
-                    <button
-                      type="submit"
-                      className="settings-primary-button"
-                      disabled={!isDirty}
-                    >
-                      <Save size={17} />
-                      Save Changes
-                    </button>
-
+                {error && (
+                  <div
+                    className="settings-error-message"
+                    role="alert"
+                  >
+                    {error}
                   </div>
+                )}
 
-                </form>
+                {message && (
+                  <div
+                    className="settings-success-message"
+                    role="status"
+                  >
+                    <CheckCircle2 size={18} />
 
-              )}
+                    {message}
+                  </div>
+                )}
+
+                <div className="settings-panel-footer">
+
+                  {isDirty && (
+                    <span className="settings-unsaved">
+                      Unsaved changes
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    className="settings-secondary-button"
+                    onClick={handleReset}
+                    disabled={!isDirty}
+                  >
+                    <RotateCcw size={17} />
+                    Discard Changes
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="settings-primary-button"
+                    disabled={!isDirty}
+                  >
+                    <Save size={17} />
+                    Save Changes
+                  </button>
+
+                </div>
+
+              </form>
 
             </div>
 

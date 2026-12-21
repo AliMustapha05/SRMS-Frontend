@@ -14,6 +14,7 @@ import InventoryStats from "../components/InventoryPage/InventoryStats";
 import InventoryFilters from "../components/InventoryPage/InventoryFilters";
 import InventoryTable from "../components/InventoryPage/InventoryTable";
 import InventoryDetails from "../components/InventoryPage/InventoryDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import InventoryForm from "../components/InventoryPage/InventoryForm";
 import RestockForm from "../components/InventoryPage/RestockForm";
 import InventoryPagination from "../components/InventoryPage/InventoryPagination";
@@ -67,7 +68,7 @@ function Inventory({
     useState("all");
 
   const [selectedId, setSelectedId] = useState(
-    inventoryData[0]?.id || null
+    null
   );
 
   const [formOpen, setFormOpen] =
@@ -295,9 +296,7 @@ function Inventory({
 
           <InventoryStats parts={inventoryData} />
 
-          <div className={`inventory-layout ${
-            selectedPart ? "with-details" : ""
-          }`}>
+          <div className="inventory-layout">
 
             <div className="inventory-main-content">
 
@@ -335,13 +334,15 @@ function Inventory({
 
             {selectedPart && (
 
-              <InventoryDetails
-                part={selectedPart}
-                onClose={() => setSelectedId(null)}
-                onEdit={handleEdit}
-                onRestock={handleRestock}
-                canManageInventory={canManageInventory}
-              />
+              <DetailsModal onClose={() => setSelectedId(null)}>
+                <InventoryDetails
+                  part={selectedPart}
+                  onClose={() => setSelectedId(null)}
+                  onEdit={handleEdit}
+                  onRestock={handleRestock}
+                  canManageInventory={canManageInventory}
+                />
+              </DetailsModal>
 
             )}
 

@@ -30,13 +30,16 @@ function StatsCards({ stats }) {
             <h2>{stat.value}</h2>
             <p>{stat.title}</p>
 
-            <div className="admin-stat-footer">
-              <span className="admin-stat-trend">
-                <TrendIcon size={15} />
-                {stat.change}%
-              </span>
-              <small>vs. last week</small>
-            </div>
+            {/* Trend is shown only when it can be calculated */}
+            {stat.change !== undefined && (
+              <div className="admin-stat-footer">
+                <span className="admin-stat-trend">
+                  <TrendIcon size={15} />
+                  {stat.change}%
+                </span>
+                <small>vs. last week</small>
+              </div>
+            )}
           </div>
         );
       })}

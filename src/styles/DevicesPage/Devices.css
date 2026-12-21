@@ -80,10 +80,6 @@
     margin-top: 18px;
 }
 
-.devices-layout.with-details {
-    grid-template-columns: minmax(0, 1fr) 320px;
-}
-
 .devices-directory {
     min-width: 0;
     padding: 14px;
@@ -91,18 +87,6 @@
     border: 1px solid #dfe9f6;
     border-radius: 9px;
     box-shadow: 0 3px 15px rgba(20, 45, 80, 0.025);
-}
-
-@media (max-width: 1250px) {
-    .devices-layout.with-details {
-        grid-template-columns: minmax(0, 1fr) 290px;
-    }
-}
-
-@media (max-width: 1100px) {
-    .devices-layout.with-details {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }
 
 @media (max-width: 650px) {

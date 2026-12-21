@@ -44,17 +44,23 @@ function BottomStats({ metrics }) {
 
               <div className="admin-bottom-value">
                 <strong>{formatValue(metric)}</strong>
-                <span className={
-                  metric.direction === "down"
-                    ? "trend-down"
-                    : "trend-up"
-                }>
-                  <TrendIcon size={14} />
-                  {metric.change}%
-                </span>
+
+                {/* Trend is shown only when it can be calculated */}
+                {metric.change !== undefined && (
+                  <span className={
+                    metric.direction === "down"
+                      ? "trend-down"
+                      : "trend-up"
+                  }>
+                    <TrendIcon size={14} />
+                    {metric.change}%
+                  </span>
+                )}
               </div>
 
-              <small>vs. last month</small>
+              {metric.change !== undefined && (
+                <small>vs. last month</small>
+              )}
             </div>
           </div>
         );

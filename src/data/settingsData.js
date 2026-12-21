@@ -22,12 +22,6 @@ export const settingsNavigation = [
     label: "Repair Settings",
     description: "Repair ticket preferences",
     icon: "Wrench"
-  },
-  {
-    id: "security",
-    label: "Account & Security",
-    description: "Password management",
-    icon: "ShieldCheck"
   }
 ];
 

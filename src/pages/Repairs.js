@@ -11,6 +11,7 @@ import RepairStats from "../components/RepairsPage/RepairStats";
 import RepairFilters from "../components/RepairsPage/RepairFilters";
 import RepairTable from "../components/RepairsPage/RepairTable";
 import RepairDetails from "../components/RepairsPage/RepairDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import RepairForm from "../components/RepairsPage/RepairForm";
 import RepairFullDetails from "../components/RepairsPage/RepairFullDetails";
 import RepairPagination from "../components/RepairsPage/RepairPagination";
@@ -118,7 +119,7 @@ function Repairs({ role = "Admin" }) {
 
   // Right-side details panel
   const [selectedRepair, setSelectedRepair] = useState(
-    initialRepairs[0] || null
+    null
   );
 
   // Full details modal
@@ -405,9 +406,7 @@ function Repairs({ role = "Admin" }) {
           <RepairStats repairs={repairs} />
 
           {/* Main Layout */}
-          <div className={`repairs-layout ${
-            selectedRepair ? "with-details" : ""
-          }`}>
+          <div className="repairs-layout">
 
             <div className="repairs-directory">
 
@@ -438,17 +437,19 @@ function Repairs({ role = "Admin" }) {
 
             </div>
 
-            {/* Right-side Details Panel */}
+            {/* Details Pop-up */}
             {selectedRepair && (
-              <RepairDetails
-                repair={selectedRepair}
-                onClose={() => setSelectedRepair(null)}
-                onFullDetails={setFullDetailsRepair}
-                canEdit={canEditRepairs}
-                canAssign={canAssignTechnicians}
-                canUpdateStatus={canUpdateRepairs}
-                showAISuggestions={canViewAISuggestions}
-              />
+              <DetailsModal onClose={() => setSelectedRepair(null)}>
+                <RepairDetails
+                  repair={selectedRepair}
+                  onClose={() => setSelectedRepair(null)}
+                  onFullDetails={setFullDetailsRepair}
+                  canEdit={canEditRepairs}
+                  canAssign={canAssignTechnicians}
+                  canUpdateStatus={canUpdateRepairs}
+                  showAISuggestions={canViewAISuggestions}
+                />
+              </DetailsModal>
             )}
 
           </div>
