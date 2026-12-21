@@ -148,6 +148,14 @@ a.contact-info-card:hover {
   object-fit: cover;
 }
 
+.contact-map-frame {
+  display: block;
+  width: 100%;
+  min-height: 350px;
+  flex: 1;
+  border: 0;
+}
+
 .contact-map-placeholder {
   display: flex;
   flex: 1;

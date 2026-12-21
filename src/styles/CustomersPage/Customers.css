@@ -79,10 +79,6 @@
     gap: 14px;
 }
 
-.customers-layout.with-details {
-    grid-template-columns: minmax(0, 1fr) 320px;
-}
-
 .customers-main-content {
     min-width: 0;
 }
@@ -94,18 +90,6 @@
     border-radius: 9px;
     padding: 14px;
     box-shadow: 0 3px 15px rgba(20, 45, 80, 0.025);
-}
-
-@media (max-width: 1250px) {
-    .customers-layout.with-details {
-        grid-template-columns: minmax(0, 1fr) 290px;
-    }
-}
-
-@media (max-width: 1100px) {
-    .customers-layout.with-details {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }
 
 @media (max-width: 650px) {

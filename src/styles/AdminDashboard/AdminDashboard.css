@@ -173,3 +173,19 @@
     font-size: 23px;
   }
 }
+
+/* Loading and error message while dashboard data loads */
+.dashboard-status-message {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--admin-muted);
+}
+
+.dashboard-status-message.error {
+  border-color: #ffc9d1;
+  background: #fff1f3;
+  color: #d92d4a;
+}

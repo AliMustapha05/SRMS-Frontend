@@ -11,6 +11,7 @@ import TechnicianStats from "../components/TechnicianDashboard/TechnicianStats";
 import RepairFilters from "../components/RepairsPage/RepairFilters";
 import RepairTable from "../components/RepairsPage/RepairTable";
 import RepairDetails from "../components/RepairsPage/RepairDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import RepairFullDetails from "../components/RepairsPage/RepairFullDetails";
 import RepairPagination from "../components/RepairsPage/RepairPagination";
 
@@ -19,7 +20,7 @@ import { finishedRepairStatuses } from "../data/repairsData";
 
 import {
   getTechnicianCompletedRepairs
-} from "../data/technicianDashboardData";
+} from "../data/technicianRepairsData";
 
 import { hasPermission } from "../data/permissionsData";
 import { useAuth } from "../context/AuthContext";
@@ -65,7 +66,7 @@ function RepairHistory() {
   );
 
   const [selectedId, setSelectedId] = useState(
-    completedRepairs[0]?.id || null
+    null
   );
 
   const [fullDetailsId, setFullDetailsId] = useState(null);
@@ -246,9 +247,7 @@ function RepairHistory() {
           </div>
 
           {/* Main Layout */}
-          <div className={`repair-history-layout ${
-            selectedRepair ? "with-details" : ""
-          }`}>
+          <div className="repair-history-layout">
 
             <div className="repair-history-directory">
 
@@ -284,15 +283,17 @@ function RepairHistory() {
             </div>
 
             {selectedRepair && (
-              <RepairDetails
-                repair={selectedRepair}
-                onClose={() => setSelectedId(null)}
-                onFullDetails={(repair) =>
-                  setFullDetailsId(repair.id)
-                }
-                showCustomer={false}
-                showAISuggestions={canViewAISuggestions}
-              />
+              <DetailsModal onClose={() => setSelectedId(null)}>
+                <RepairDetails
+                  repair={selectedRepair}
+                  onClose={() => setSelectedId(null)}
+                  onFullDetails={(repair) =>
+                    setFullDetailsId(repair.id)
+                  }
+                  showCustomer={false}
+                  showAISuggestions={canViewAISuggestions}
+                />
+              </DetailsModal>
             )}
 
           </div>

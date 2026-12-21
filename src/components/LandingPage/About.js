@@ -29,7 +29,7 @@ function About({ about = {}, benefits = [] }) {
           </span>
 
           <h2 className="about-heading">
-            {about.title || "Our Commitment"}
+            {about.title}
           </h2>
 
           <p className="about-description">

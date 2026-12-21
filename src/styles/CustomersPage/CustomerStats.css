@@ -70,21 +70,9 @@
     color: #7793b8;
 }
 
-@media (max-width: 1450px) {
-    .customers-layout.with-details .customer-stat-card {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
 @media (max-width: 1250px) {
     .customer-stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .customers-layout.with-details .customer-stat-card {
-        flex-direction: row;
-        align-items: center;
     }
 }
 

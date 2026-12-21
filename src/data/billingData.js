@@ -17,12 +17,12 @@ export const invoicesData = [
       { description: "Diagnostic fee", quantity: 1, price: 10 }
     ],
     discount: 0,
-    createdAt: "2026-12-01",
-    createdBy: "Admin"
+    createdAt: "2026-12-05",
+    createdBy: "Mohamed Khaled"
   },
   {
     id: "INV-002",
-    repairId: "REP-2026-000126",
+    repairId: "REP-2026-000124",
     customerName: "Omar Khaled",
     deviceName: "Dell Inspiron 15",
     items: [
@@ -31,11 +31,11 @@ export const invoicesData = [
     ],
     discount: 0,
     createdAt: "2026-12-02",
-    createdBy: "Admin"
+    createdBy: "Mohamed Khaled"
   },
   {
     id: "INV-003",
-    repairId: "REP-2026-000127",
+    repairId: "REP-2026-000123",
     customerName: "Ali Rahman",
     deviceName: "HP Pavilion",
     items: [
@@ -43,23 +43,24 @@ export const invoicesData = [
     ],
     discount: 0,
     createdAt: "2026-12-03",
-    createdBy: "Admin"
+    createdBy: "Mohamed Khaled"
   },
   {
     id: "INV-004",
-    repairId: "REP-2026-000128",
-    customerName: "Rami Haddad",
-    deviceName: "Samsung Galaxy Tab S9",
+    repairId: "REP-2026-000118",
+    customerName: "Hassan Fadel",
+    deviceName: "Asus ROG G15",
     items: [
-      { description: "Screen replacement", quantity: 1, price: 120 }
+      { description: "Power supply replacement", quantity: 1, price: 35 },
+      { description: "Repair labor", quantity: 1, price: 85 }
     ],
     discount: 0,
     createdAt: "2026-12-04",
-    createdBy: "Admin"
+    createdBy: "Mohamed Khaled"
   },
   {
     id: "INV-005",
-    repairId: "REP-2026-000129",
+    repairId: "REP-2026-000121",
     customerName: "Lina Karam",
     deviceName: "Samsung Galaxy S24",
     items: [
@@ -67,7 +68,7 @@ export const invoicesData = [
     ],
     discount: 0,
     createdAt: "2026-12-05",
-    createdBy: "Admin"
+    createdBy: "Mohamed Khaled"
   }
 ];
 
@@ -77,8 +78,8 @@ export const paymentsData = [
     invoiceId: "INV-001",
     amount: 40,
     method: "Cash",
-    date: "2026-12-01",
-    receivedBy: "Admin"
+    date: "2026-12-05",
+    receivedBy: "Mohamed Khaled"
   },
   {
     id: "PAY-002",
@@ -86,7 +87,7 @@ export const paymentsData = [
     amount: 100,
     method: "Cash",
     date: "2026-12-02",
-    receivedBy: "Admin"
+    receivedBy: "Mohamed Khaled"
   },
   {
     id: "PAY-003",
@@ -94,7 +95,7 @@ export const paymentsData = [
     amount: 50,
     method: "Credit Card",
     date: "2026-12-03",
-    receivedBy: "Admin"
+    receivedBy: "Mohamed Khaled"
   },
   {
     id: "PAY-004",
@@ -102,7 +103,7 @@ export const paymentsData = [
     amount: 120,
     method: "Whish Money",
     date: "2026-12-04",
-    receivedBy: "Admin"
+    receivedBy: "Mohamed Khaled"
   },
   {
     id: "PAY-005",
@@ -110,7 +111,7 @@ export const paymentsData = [
     amount: 20,
     method: "Cash",
     date: "2026-12-05",
-    receivedBy: "Admin"
+    receivedBy: "Mohamed Khaled"
   }
 ];
 

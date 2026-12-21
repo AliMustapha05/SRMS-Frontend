@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { CalendarDays } from "lucide-react";
 
@@ -10,12 +10,10 @@ import AssignedRepairs from "../components/TechnicianDashboard/AssignedRepairs";
 import TechnicianWorkload from "../components/TechnicianDashboard/TechnicianWorkload";
 import RecentActivity from "../components/TechnicianDashboard/RecentActivity";
 
-import {
-  getTechnicianDashboardStats,
-  getTechnicianActiveRepairs,
-  getTechnicianWorkloadSummary,
-  getTechnicianActivity
-} from "../data/technicianDashboardData";
+import { getTechnicianStats } from "../utils/technicianDashboardHelpers";
+
+import { getTechnicianDashboard } from "../services/dashboardService";
+import { getErrorMessage } from "../services/api";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -34,13 +32,43 @@ function TechnicianDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  const stats = getTechnicianDashboardStats(employee.id);
+  // Dashboard data from the backend
+  const [dashboard, setDashboard] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const activeRepairs = getTechnicianActiveRepairs(employee.id);
+  useEffect(() => {
+    let isMounted = true;
 
-  const workload = getTechnicianWorkloadSummary(employee);
+    // Load dashboard data
+    async function loadDashboard() {
+      try {
+        const data = await getTechnicianDashboard(employee.id);
 
-  const activities = getTechnicianActivity(employee.id);
+        if (isMounted) {
+          setDashboard(data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            getErrorMessage(err, "Unable to load the dashboard.")
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadDashboard();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [employee.id]);
+
+  const activeRepairs = dashboard?.activeRepairs || [];
 
   const searchValue = search.trim().toLowerCase();
 
@@ -131,17 +159,35 @@ function TechnicianDashboard() {
 
           </div>
 
-          <TechnicianStats stats={stats} />
+          {loading && (
+            <p className="dashboard-status-message">
+              Loading dashboard...
+            </p>
+          )}
 
-          <div className="technician-main-grid">
+          {error && (
+            <p className="dashboard-status-message error" role="alert">
+              {error}
+            </p>
+          )}
 
-            <AssignedRepairs repairs={filteredRepairs} />
+          {dashboard && (
+            <>
+              <TechnicianStats
+                stats={getTechnicianStats(dashboard.summary)}
+              />
 
-            <TechnicianWorkload workload={workload} />
+              <div className="technician-main-grid">
 
-          </div>
+                <AssignedRepairs repairs={filteredRepairs} />
 
-          <RecentActivity activities={activities} />
+                <TechnicianWorkload workload={dashboard.workload} />
+
+              </div>
+
+              <RecentActivity activities={dashboard.activities} />
+            </>
+          )}
 
         </div>
 

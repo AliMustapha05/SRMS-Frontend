@@ -1,0 +1,136 @@
+/* Pop-up for the details panels (same look as the Add / Edit forms) */
+.details-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 27, 48, 0.55);
+    backdrop-filter: blur(3px);
+    animation: detailsFadeIn 0.2s ease;
+}
+
+.details-modal {
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e3ebf6;
+
+    /* Scroll up and down without showing the scroll bar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: detailsSlideIn 0.25s ease;
+}
+
+.details-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* The details panel fills the pop-up
+   (zoom makes the text bigger than the old side panel,
+   width auto keeps it inside the pop-up) */
+.details-modal-overlay .details-modal > * {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0 21px 22px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    zoom: 1.15;
+}
+
+/* Header - like the Add / Edit form header, stays on top while scrolling */
+.details-modal-overlay .details-modal > * > :first-child {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 -21px 19px;
+    padding: 17px 21px;
+    background: #ffffff;
+    border-bottom: 1px solid #e3ebf6;
+}
+
+.details-modal-overlay .details-modal > * > :first-child h2,
+.details-modal-overlay .details-modal > * > :first-child h3 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 750;
+    color: #102344;
+}
+
+/* Blue accent before the title */
+.details-modal-overlay .details-modal > * > :first-child h2::before,
+.details-modal-overlay .details-modal > * > :first-child h3::before {
+    content: "";
+    width: 4px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    background: #1677ff;
+}
+
+/* Close button */
+.details-modal-overlay .details-modal > * > :first-child button[aria-label^="Close"] {
+    padding: 6px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.details-modal-overlay .details-modal > * > :first-child button[aria-label^="Close"]:hover {
+    background: #edf3fb;
+}
+
+@keyframes detailsFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes detailsSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .details-modal-overlay {
+        padding: 12px;
+    }
+
+    .details-modal-overlay .details-modal > * > :first-child {
+        margin: 0 -18px 16px;
+        padding: 16px 18px;
+    }
+
+    .details-modal-overlay .details-modal > * {
+        zoom: 1;
+        padding: 0 18px 18px;
+    }
+}

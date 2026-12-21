@@ -11,6 +11,7 @@ import DeviceStats from "../components/DevicesPage/DeviceStats";
 import DeviceFilters from "../components/DevicesPage/DeviceFilters";
 import DeviceTable from "../components/DevicesPage/DeviceTable";
 import DeviceDetails from "../components/DevicesPage/DeviceDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import DeviceForm from "../components/DevicesPage/DeviceForm";
 import DevicePagination from "../components/DevicesPage/DevicePagination";
 
@@ -65,7 +66,7 @@ function Devices({ role = "Admin" }) {
 
   // Device Details
   const [selectedDevice, setSelectedDevice] = useState(
-    devicesData[0] || null
+    null
   );
 
   // Add and Edit Form
@@ -271,9 +272,7 @@ function Devices({ role = "Admin" }) {
           <DeviceStats devices={devices} />
 
           {/* Devices Layout */}
-          <div className={`devices-layout ${
-            selectedDevice ? "with-details" : ""
-          }`}>
+          <div className="devices-layout">
 
             <div className="devices-directory">
 
@@ -303,16 +302,18 @@ function Devices({ role = "Admin" }) {
 
             </div>
 
-            {/* Right-side Details Panel */}
+            {/* Details Pop-up */}
             {selectedDevice && (
-              <DeviceDetails
-                key={selectedDevice.id}
-                device={selectedDevice}
-                customers={customersData}
-                onClose={() => setSelectedDevice(null)}
-                onEdit={handleEditDevice}
-                canEdit={canManageDevices}
-              />
+              <DetailsModal onClose={() => setSelectedDevice(null)}>
+                <DeviceDetails
+                  key={selectedDevice.id}
+                  device={selectedDevice}
+                  customers={customersData}
+                  onClose={() => setSelectedDevice(null)}
+                  onEdit={handleEditDevice}
+                  canEdit={canManageDevices}
+                />
+              </DetailsModal>
             )}
 
           </div>

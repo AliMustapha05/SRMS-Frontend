@@ -18,9 +18,7 @@ import {
   LogOut
 } from "lucide-react";
 
-import {
-  dashboardNotifications
-} from "../../data/adminDashboardData";
+import { getAdminNotifications } from "../../services/dashboardService";
 
 import { useAuth } from "../../context/AuthContext";
 
@@ -63,9 +61,36 @@ function Header({
     employeeRole === "Admin" ||
     employeeRole === "Administrator";
 
+  // Admin notifications loaded from the server on pages
+  // that do not pass their own notifications
+  const [adminNotifications, setAdminNotifications] =
+    useState([]);
+
+  const loadAdminNotifications =
+    isAdmin && notifications === undefined;
+
+  useEffect(() => {
+    if (!loadAdminNotifications) return;
+
+    let isMounted = true;
+
+    getAdminNotifications()
+      .then((data) => {
+        if (isMounted) {
+          setAdminNotifications(data);
+        }
+      })
+      .catch((err) => {
+        console.log("Unable to load notifications:", err.message);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [loadAdminNotifications]);
+
   const currentNotifications =
-    notifications ??
-    (isAdmin ? dashboardNotifications : []);
+    notifications ?? adminNotifications;
 
   const RoleIcon =
     roleIcons[employeeRole] || UserRound;

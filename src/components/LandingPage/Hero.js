@@ -30,17 +30,16 @@ function Hero({ hero = {} }) {
         <div className="hero-content">
           <h1 className="hero-title">
             <span className="hero-title-main">
-              {hero.title || "Reliable Electronics Repair,"}
+              {hero.title}
             </span>
 
             <span className="hero-highlight">
-              {hero.highlight || "Made Smarter."}
+              {hero.highlight}
             </span>
           </h1>
 
           <p className="hero-description">
-            {hero.description ||
-              "Professional repair services for laptops, computers, smartphones, tablets and other electronic devices."}
+            {hero.description}
           </p>
 
           <div className="hero-buttons">

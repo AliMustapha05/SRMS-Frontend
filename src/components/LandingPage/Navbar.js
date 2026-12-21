@@ -49,11 +49,11 @@ function Navbar({ shop = {} }) {
 
           <div className="fixtech-brand-text">
             <span className="fixtech-brand-name">
-              {shop.name || "FixTech"}
+              {shop.name}
             </span>
 
             <span className="fixtech-brand-tagline">
-              {shop.tagline || "Repair & Support"}
+              {shop.tagline}
             </span>
           </div>
         </a>

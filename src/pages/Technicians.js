@@ -14,6 +14,7 @@ import TechnicianStats from "../components/TechniciansPage/TechnicianStats";
 import TechnicianFilters from "../components/TechniciansPage/TechnicianFilters";
 import TechnicianTable from "../components/TechniciansPage/TechnicianTable";
 import TechnicianDetails from "../components/TechniciansPage/TechnicianDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import TechnicianForm from "../components/TechniciansPage/TechnicianForm";
 import TechnicianPagination from "../components/TechniciansPage/TechnicianPagination";
 
@@ -49,7 +50,7 @@ function Technicians() {
   const [status, setStatus] = useState("all");
 
   const [selectedId, setSelectedId] = useState(
-    techniciansData[0]?.id || null
+    null
   );
 
   const [formOpen, setFormOpen] = useState(false);
@@ -249,11 +250,7 @@ function Technicians() {
           {/* Main Layout */}
 
           <div
-            className={`technicians-layout ${
-              selectedTechnician
-                ? "with-details"
-                : ""
-            }`}
+            className="technicians-layout"
           >
 
             <div className="technicians-main-content">
@@ -294,11 +291,13 @@ function Technicians() {
             </div>
 
             {selectedTechnician && (
-              <TechnicianDetails
-                technician={selectedTechnician}
-                onClose={() => setSelectedId(null)}
-                onEdit={handleEdit}
-              />
+              <DetailsModal onClose={() => setSelectedId(null)}>
+                <TechnicianDetails
+                  technician={selectedTechnician}
+                  onClose={() => setSelectedId(null)}
+                  onEdit={handleEdit}
+                />
+              </DetailsModal>
             )}
 
           </div>

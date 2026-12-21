@@ -11,6 +11,7 @@ import RepairFilters from "../components/RepairsPage/RepairFilters";
 import RepairTable from "../components/RepairsPage/RepairTable";
 import RepairDetails from "../components/RepairsPage/RepairDetails";
 import RepairFullDetails from "../components/RepairsPage/RepairFullDetails";
+import DetailsModal from "../components/Shared/DetailsModal";
 import RepairPagination from "../components/RepairsPage/RepairPagination";
 
 // Technician Repair Components
@@ -34,7 +35,7 @@ import {
 import {
   getTechnicianAssignedRepairs,
   sortRepairsByPriority
-} from "../data/technicianDashboardData";
+} from "../data/technicianRepairsData";
 
 import { hasPermission } from "../data/permissionsData";
 import { useAuth } from "../context/AuthContext";
@@ -98,6 +99,10 @@ function MyRepairs() {
   const [selectedId, setSelectedId] = useState(
     location.state?.repairId || myRepairs[0]?.id || null
   );
+
+  // Device & Problem pop-up (closing it keeps the repair
+  // selected in the Repair Workspace)
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const [fullDetailsId, setFullDetailsId] = useState(null);
   const [addPartOpen, setAddPartOpen] = useState(false);
@@ -353,9 +358,7 @@ function MyRepairs() {
           </div>
 
           {/* Main Layout */}
-          <div className={`my-repairs-layout ${
-            selectedRepair ? "with-details" : ""
-          }`}>
+          <div className="my-repairs-layout">
 
             <div className="my-repairs-directory">
 
@@ -372,7 +375,10 @@ function MyRepairs() {
                 repairs={displayedRepairs}
                 startIndex={startIndex}
                 selectedId={selectedRepair?.id}
-                onView={(repair) => setSelectedId(repair.id)}
+                onView={(repair) => {
+                  setSelectedId(repair.id);
+                  setDetailsOpen(true);
+                }}
                 onFullDetails={(repair) =>
                   setFullDetailsId(repair.id)
                 }
@@ -390,18 +396,20 @@ function MyRepairs() {
 
             </div>
 
-            {/* Device and problem information */}
-            {selectedRepair && (
-              <RepairDetails
-                repair={selectedRepair}
-                title="Device & Problem"
-                onClose={() => setSelectedId(null)}
-                onFullDetails={(repair) =>
-                  setFullDetailsId(repair.id)
-                }
-                showCustomer={false}
-                showAISuggestions={canViewAISuggestions}
-              />
+            {/* Device and problem information (pop-up) */}
+            {selectedRepair && detailsOpen && (
+              <DetailsModal onClose={() => setDetailsOpen(false)}>
+                <RepairDetails
+                  repair={selectedRepair}
+                  title="Device & Problem"
+                  onClose={() => setDetailsOpen(false)}
+                  onFullDetails={(repair) =>
+                    setFullDetailsId(repair.id)
+                  }
+                  showCustomer={false}
+                  showAISuggestions={canViewAISuggestions}
+                />
+              </DetailsModal>
             )}
 
           </div>

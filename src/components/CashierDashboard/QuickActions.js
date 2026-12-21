@@ -12,7 +12,7 @@ import {
 
 import {
   cashierQuickActions
-} from "../../data/cashierDashboardData";
+} from "../../utils/cashierDashboardHelpers";
 
 import "../../styles/CashierDashboard/QuickActions.css";
 

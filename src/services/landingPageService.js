@@ -1,16 +1,19 @@
+import api from "./api";
 
-import landingPageData from "../data/landingPageData";
-
-// Get landing page data
+// Get landing page data from the database
 export async function getLandingPageData() {
-  return landingPageData;
+  const res = await api.get("/landing");
+
+  return res.data;
 }
 
 export const getLandingPage = getLandingPageData;
 
 // Get repair status
 export async function getRepairStatus(ticketId) {
-  throw new Error(
-    "Live repair tracking is not available yet."
+  const res = await api.get(
+    `/landing/track/${encodeURIComponent(ticketId.trim())}`
   );
+
+  return res.data;
 }

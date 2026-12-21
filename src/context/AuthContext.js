@@ -17,120 +17,103 @@ import {
   canAccessPage
 } from "../data/permissionsData";
 
-// Demonstration authentication only.
-// Real authentication, password security and server-side
-// authorization will be implemented in the backend phase.
+import { loginEmployee } from "../services/authService";
+import { getErrorMessage } from "../services/api";
+
+// Login is checked by the backend (email + bcrypt password).
+// Account changes (My Account page) are still frontend demo only
+// until those pages are connected to the backend.
 
 const AuthContext = createContext(null);
 
-const STORAGE_KEY = "fixtech-current-employee";
-
-// Remove the password before sharing employee data
-const getPublicEmployee = (employee) => {
-  if (!employee) return null;
-
-  const { password, ...publicEmployee } = employee;
-
-  return publicEmployee;
-};
+const STORAGE_KEY = "fixtech-employee";
 
 // Restore the logged-in employee after a page refresh
-const getStoredEmployeeId = () => {
+const getStoredEmployee = () => {
   try {
-    return localStorage.getItem(STORAGE_KEY);
+    const storedEmployee = localStorage.getItem(STORAGE_KEY);
+
+    return storedEmployee ? JSON.parse(storedEmployee) : null;
   } catch {
     return null;
+  }
+};
+
+// Save the logged-in employee for the next page refresh
+const saveEmployee = (employee) => {
+  try {
+    if (employee) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(employee));
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch {
+    // Storage is optional
   }
 };
 
 // Auth Provider component
 export function AuthProvider({ children }) {
 
-  // Local copy so account changes last for this session
+  // Employee returned by the server (without password)
+  const [currentEmployee, setCurrentEmployee] =
+    useState(getStoredEmployee);
+
+  // Local copy used by the demo Change Password form
   const [employees, setEmployees] = useState(employeesData);
-
-  const [currentEmployeeId, setCurrentEmployeeId] =
-    useState(getStoredEmployeeId);
-
-  const employeeRecord = employees.find(
-    (employee) =>
-      employee.id === currentEmployeeId &&
-      employee.active
-  );
-
-  const currentEmployee = getPublicEmployee(employeeRecord);
 
   const role = currentEmployee?.role || null;
 
-  // Login with demo credentials
-  const login = (email, password) => {
-
-    const employee = employees.find(
-      (item) =>
-        item.email.toLowerCase() ===
-        email.trim().toLowerCase()
-    );
-
-    if (!employee || employee.password !== password) {
-      return {
-        success: false,
-        message: "Invalid email or password."
-      };
-    }
-
-    if (!employee.active) {
-      return {
-        success: false,
-        message:
-          "Your account is inactive. Please contact your administrator."
-      };
-    }
-
-    setCurrentEmployeeId(employee.id);
-
+  // Login with the backend
+  const login = async (email, password) => {
     try {
-      localStorage.setItem(STORAGE_KEY, employee.id);
-    } catch {
-      // Storage is optional in the demo
-    }
+      const employee = await loginEmployee(
+        email.trim(),
+        password
+      );
 
-    return {
-      success: true,
-      employee: getPublicEmployee(employee),
-      redirectTo: getDashboardPath(employee.role)
-    };
+      setCurrentEmployee(employee);
+      saveEmployee(employee);
+
+      return {
+        success: true,
+        employee,
+        redirectTo: getDashboardPath(employee.role)
+      };
+    } catch (err) {
+      return {
+        success: false,
+        message: getErrorMessage(err, "Unable to sign in.")
+      };
+    }
   };
 
   // Logout
   const logout = () => {
-    setCurrentEmployeeId(null);
-
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Storage is optional in the demo
-    }
+    setCurrentEmployee(null);
+    saveEmployee(null);
   };
 
-  // Update the current employee's account information
+  // Update the current employee's account information (demo only)
   const updateAccount = (formData) => {
-    if (!employeeRecord) return;
+    if (!currentEmployee) return;
 
-    setEmployees((previous) =>
-      previous.map((employee) =>
-        employee.id === employeeRecord.id
-          ? {
-              ...employee,
-              name: formData.name.trim(),
-              phone: formData.phone.trim()
-            }
-          : employee
-      )
-    );
+    const updatedEmployee = {
+      ...currentEmployee,
+      name: formData.name.trim(),
+      phone: formData.phone.trim()
+    };
+
+    setCurrentEmployee(updatedEmployee);
+    saveEmployee(updatedEmployee);
   };
 
   // Change password (demo only)
   const changePassword = (currentPassword, newPassword) => {
+    const employeeRecord = employees.find(
+      (employee) => employee.id === currentEmployee?.id
+    );
+
     if (!employeeRecord) {
       return {
         success: false,
